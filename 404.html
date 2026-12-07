@@ -1,4 +1,4 @@
-1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -74,7 +74,7 @@
   <div id="error-screen" class="state-screen" style="display:none;">
     <h2 style="font-size:1.3rem;">Card မတွေ့ရှိပါ</h2>
     <p class="muted" id="error-msg">ဤ Link သည် ဖျက်လိုက်ပြီးဖြစ်နိုင်သည် သို့မဟုတ် မှားယွင်းနေပါသည်။</p>
-    <a class="btn-home" href="https://epostcardmm.github.io/">ပင်မစာမျက်နှာသို့ သွားမည်</a>
+    <a class="btn-home" href="/">ပင်မစာမျက်နှာသို့ သွားမည်</a>
   </div>
 
   <iframe id="card-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads"></iframe>
@@ -155,7 +155,6 @@
       }
     }
 
-    // Listen for Crush Answer messages from inside the card iframe
     let answerSubmitted = false;
     window.addEventListener("message", async (event) => {
       const msg = event.data;
