@@ -1235,7 +1235,7 @@
     };
 
     const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
-    const PUBLIC_BASE_URL = "https://epostcardmm.github.io";
+    const PUBLIC_BASE_URL = "https://epost.cards/order";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1308,7 +1308,7 @@
     }
 
     function buildPublicUrl(slug) {
-      return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
+      return `${PUBLIC_BASE_URL}/view.html?id=${encodeURIComponent(slug)}`;
     }
 
     // Re-enable edit mode when loading a published template into the inline editor
@@ -1920,7 +1920,7 @@
           const item = {
             id: docSnap.id,
             slug,
-            publicUrl: data.publicUrl || buildPublicUrl(slug),
+            publicUrl: buildPublicUrl(slug),
             ownerEmail: data.ownerEmail || ADMIN_EMAIL,
             title: data.title || "Untitled",
             category: data.category || "Other",
