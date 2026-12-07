@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #f4f6fb;
-      --surface: rgba(255, 255, 255, 0.85);
+      --surface: rgba(255, 255, 255, 0.88);
       --text: #111827;
       --muted: #6b7280;
       --primary: #2563eb;
@@ -58,13 +58,18 @@
     #login-screen h2 { margin-bottom: 10px; }
     #login-screen p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.5; }
 
-    /* Admin Upload Panel */
-    #admin-panel {
-      display: none; background: #fff; padding: 24px; border-radius: var(--radius);
-      border: 1px solid var(--border); margin-bottom: 30px;
+    /* Admin Panels */
+    #admin-section { display: none; margin-bottom: 30px; }
+    .admin-card {
+      background: #fff; padding: 24px; border-radius: var(--radius);
+      border: 1px solid var(--border); margin-bottom: 20px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.04);
     }
-    #admin-panel h3 { margin-bottom: 16px; }
+    .admin-card h3 { margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .status-pill { font-size: 0.78rem; padding: 3px 10px; border-radius: 99px; font-weight: 600; }
+    .status-ok { background: #d1fae5; color: #065f46; }
+    .status-warn { background: #fef3c7; color: #92400e; }
+
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     label { font-size: 0.85rem; font-weight: 600; color: #374151; }
@@ -133,31 +138,57 @@
   <!-- Main App Content -->
   <main id="app-content" class="hidden">
 
-    <!-- Admin Upload Section -->
-    <section id="admin-panel">
-      <h3>HTML File အသစ်တင်ရန် (Admin Only)</h3>
-      <form id="upload-form">
-        <div class="form-grid">
-          <div class="field">
-            <label>Template အမည်</label>
-            <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+    <!-- Admin Section (Admin Only) -->
+    <div id="admin-section">
+
+      <!-- Telegram Bot Settings Card -->
+      <section class="admin-card">
+        <h3>
+          <span>Telegram Bot ချိတ်ဆက်ရန် (Order စာလက်ခံရန်)</span>
+          <span id="tg-status" class="status-pill status-warn">မချိတ်ဆက်ရသေးပါ</span>
+        </h3>
+        <form id="telegram-form">
+          <div class="form-grid">
+            <div class="field">
+              <label>Telegram Bot Token (@BotFather မှရသော Token)</label>
+              <input type="text" id="tg-token" placeholder="ဥပမာ - 7123456789:AAH..." required />
+            </div>
+            <div class="field">
+              <label>Admin Chat ID (@userinfobot မှရသော ID)</label>
+              <input type="text" id="tg-chat-id" placeholder="ဥပမာ - 123456789" required />
+            </div>
+          </div>
+          <button type="submit" id="btn-save-tg" class="btn-outline">Telegram အချက်အလက် သိမ်းမည်</button>
+        </form>
+      </section>
+
+      <!-- HTML Upload Card -->
+      <section class="admin-card">
+        <h3>HTML File အသစ်တင်ရန်</h3>
+        <form id="upload-form">
+          <div class="form-grid">
+            <div class="field">
+              <label>Template အမည်</label>
+              <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+            </div>
+            <div class="field">
+              <label>ဈေးနှုန်း (MMK)</label>
+              <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
+            </div>
+            <div class="field">
+              <label>HTML File ရွေးရန် (.html)</label>
+              <input type="file" id="tpl-file" accept=".html" required />
+            </div>
           </div>
           <div class="field">
-            <label>ဈေးနှုန်း (MMK)</label>
-            <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
+            <label>အကြောင်းအရာ အကျဉ်း</label>
+            <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
           </div>
-          <div class="field">
-            <label>HTML File ရွေးရန် (.html)</label>
-            <input type="file" id="tpl-file" accept=".html" required />
-          </div>
-        </div>
-        <div class="field">
-          <label>အကြောင်းအရာ အကျဉ်း</label>
-          <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
-        </div>
-        <button type="submit" id="btn-upload" class="btn-primary">Upload တင်မည်</button>
-      </form>
-    </section>
+          <button type="submit" id="btn-upload" class="btn-primary">Upload တင်မည်</button>
+        </form>
+      </section>
+
+    </div>
 
     <!-- Templates Gallery -->
     <h3 class="section-title">ရရှိနိုင်သော HTML Template များ</h3>
@@ -206,26 +237,20 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ==========================================
-    // ၁။ သင့် Firebase Config ကို ဒီနေရာမှာ ထည့်ပါ
-    // ==========================================
+    // Your web app's Firebase configuration
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
+      authDomain: "epostcard-order.firebaseapp.com",
+      projectId: "epostcard-order",
+      storageBucket: "epostcard-order.firebasestorage.app",
+      messagingSenderId: "1022837822401",
+      appId: "1:1022837822401:web:6a7f40cf77cc9e3fc7d540",
+      measurementId: "G-RBZKELP0ZZ"
     };
 
-    // ==========================================
-    // ၂။ Admin Email နှင့် Telegram Bot အချက်အလက်
-    // ==========================================
     const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
-    const TELEGRAM_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN";
-    const TELEGRAM_ADMIN_CHAT_ID = "YOUR_TELEGRAM_CHAT_ID";
 
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
@@ -235,17 +260,19 @@
 
     let currentUser = null;
     let selectedTemplate = null;
+    let telegramConfig = { botToken: "", chatId: "" };
 
     // UI Elements
     const loginScreen = document.getElementById("login-screen");
     const appContent = document.getElementById("app-content");
-    const adminPanel = document.getElementById("admin-panel");
+    const adminSection = document.getElementById("admin-section");
     const adminBadge = document.getElementById("admin-badge");
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
     const btnLoginMain = document.getElementById("btn-login-main");
     const btnLogout = document.getElementById("btn-logout");
     const templateListEl = document.getElementById("template-list");
+    const tgStatusEl = document.getElementById("tg-status");
 
     // Login / Logout Handlers
     const handleLogin = () => signInWithPopup(auth, provider).catch(err => alert("Login Error: " + err.message));
@@ -254,7 +281,7 @@
     btnLogout.addEventListener("click", () => signOut(auth));
 
     // Auth State Observer
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
         loginScreen.classList.add("hidden");
@@ -264,10 +291,11 @@
         userEmailEl.textContent = user.email;
 
         const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-        adminPanel.style.display = isAdmin ? "block" : "none";
+        adminSection.style.display = isAdmin ? "block" : "none";
         adminBadge.classList.toggle("hidden", !isAdmin);
 
-        loadTemplates(isAdmin);
+        await loadTelegramConfig(isAdmin);
+        await loadTemplates(isAdmin);
       } else {
         loginScreen.classList.remove("hidden");
         appContent.classList.add("hidden");
@@ -275,6 +303,56 @@
         btnLogout.classList.add("hidden");
         adminBadge.classList.add("hidden");
         userEmailEl.textContent = "";
+      }
+    });
+
+    // Load Telegram Settings from Firestore
+    async function loadTelegramConfig(isAdmin) {
+      try {
+        const snap = await getDoc(doc(db, "settings", "telegram"));
+        if (snap.exists()) {
+          telegramConfig = snap.data();
+          if (isAdmin) {
+            document.getElementById("tg-token").value = telegramConfig.botToken || "";
+            document.getElementById("tg-chat-id").value = telegramConfig.chatId || "";
+            if (telegramConfig.botToken && telegramConfig.chatId) {
+              tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
+              tgStatusEl.className = "status-pill status-ok";
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Telegram config load error:", err);
+      }
+    }
+
+    // Admin: Save Telegram Settings
+    document.getElementById("telegram-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+
+      const botToken = document.getElementById("tg-token").value.trim();
+      const chatId = document.getElementById("tg-chat-id").value.trim();
+      const btnSave = document.getElementById("btn-save-tg");
+
+      btnSave.disabled = true;
+      btnSave.textContent = "သိမ်းနေပါသည်...";
+
+      try {
+        await setDoc(doc(db, "settings", "telegram"), {
+          botToken,
+          chatId,
+          updatedAt: serverTimestamp()
+        });
+        telegramConfig = { botToken, chatId };
+        tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
+        tgStatusEl.className = "status-pill status-ok";
+        alert("Telegram Bot အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ!");
+      } catch (err) {
+        alert("Save Error: " + err.message);
+      } finally {
+        btnSave.disabled = false;
+        btnSave.textContent = "Telegram အချက်အလက် သိမ်းမည်";
       }
     });
 
@@ -406,6 +484,11 @@
       e.preventDefault();
       if (!selectedTemplate || !currentUser) return;
 
+      if (!telegramConfig.botToken || !telegramConfig.chatId) {
+        alert("Admin မှ Telegram Bot မချိတ်ဆက်ရသေးပါ။");
+        return;
+      }
+
       const contact = document.getElementById("order-contact").value.trim();
       const note = document.getElementById("order-note").value.trim();
       const btnSend = document.getElementById("btn-send-order");
@@ -422,11 +505,11 @@
         `📝 <b>Note:</b> ${note}`;
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        const res = await fetch(`https://api.telegram.org/bot${telegramConfig.botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: TELEGRAM_ADMIN_CHAT_ID,
+            chat_id: telegramConfig.chatId,
             text: messageText,
             parse_mode: "HTML"
           })
@@ -450,7 +533,7 @@
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+        "&": "&", "<": "<", ">": ">", '"': "", "'": "'"
       }[m]));
     }
   </script>
