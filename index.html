@@ -1235,7 +1235,7 @@
     };
 
     const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
-    const PUBLIC_BASE_URL = "https://epost.cards/order";
+    const PUBLIC_BASE_URL = "https://epostcardmm.github.io/order";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1308,7 +1308,7 @@
     }
 
     function buildPublicUrl(slug) {
-      return `${PUBLIC_BASE_URL}/view.html?id=${encodeURIComponent(slug)}`;
+      return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
     }
 
     // Re-enable edit mode when loading a published template into the inline editor
