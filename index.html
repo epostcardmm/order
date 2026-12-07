@@ -699,6 +699,7 @@
       align-items: center;
       gap: 10px;
       background: var(--surface);
+      flex-wrap: wrap;
     }
     .preview-header strong {
       font-size: 0.95rem;
@@ -711,6 +712,22 @@
       height: 100%;
       border: none;
       background: #fff;
+    }
+
+    .editor-meta-bar {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid rgba(163, 189, 218, 0.35);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .editor-meta-bar input {
+      flex: 1;
+      min-width: 160px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
     }
 
     .modal-box {
@@ -864,6 +881,7 @@
         <div class="admin-panel-header">
           <div class="admin-tabs" role="tablist">
             <button type="button" class="admin-tab-btn active" data-tab="tab-upload">Template Upload</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-links">Generated Links</button>
             <button type="button" class="admin-tab-btn" data-tab="tab-branding">Website Logo &amp; Name</button>
             <button type="button" class="admin-tab-btn" data-tab="tab-telegram">Telegram Info</button>
           </div>
@@ -945,7 +963,18 @@
           </div>
         </div>
 
-        <!-- Tab 2: Website Logo & Name Settings -->
+        <!-- Tab 2: Generated Customer Links List -->
+        <div id="tab-links" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>Edit ပြီး ထုတ်ထားသော Link များ</h3>
+            <span id="links-count-pill" class="status-pill status-ok">0 Links</span>
+          </div>
+          <div id="generated-links-list" class="answers-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">Link များ မရှိသေးပါ။</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Website Logo & Name Settings -->
         <div id="tab-branding" class="admin-tab-pane">
           <div class="pane-title-row">
             <h3>Website Logo နှင့် Name ပြောင်းလဲရန်</h3>
@@ -976,7 +1005,7 @@
           </form>
         </div>
 
-        <!-- Tab 3: Telegram Info Settings -->
+        <!-- Tab 4: Telegram Info Settings -->
         <div id="tab-telegram" class="admin-tab-pane">
           <div class="pane-title-row">
             <h3>Admin Telegram Info သတ်မှတ်ရန်</h3>
@@ -1017,6 +1046,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
       <span class="dyn-label" id="dyn-toggle-label">Admin Panel</span>
     </button>
+    <button type="button" id="dyn-links" class="dyn-btn" title="Generated Links">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span class="dyn-label">Links</span>
+    </button>
     <button type="button" id="dyn-branding" class="dyn-btn" title="Website Logo & Name">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span class="dyn-label">Site Info</span>
@@ -1030,15 +1063,21 @@
     </button>
   </div>
 
-  <!-- Full Screen Live HTML Editor Modal (for Uploaded File before Generating Link) -->
+  <!-- Full Screen Live HTML Editor Modal (for Uploaded File OR Existing Template -> Generate Link) -->
   <div id="upload-editor-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
-        <strong>Upload HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်</strong>
+        <strong id="upload-editor-title">HTML ကို တိုက်ရိုက်ပြင်ဆင်ပြီး Link ထုတ်ရန်</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
           <button type="button" id="btn-apply-edited-html" class="btn-primary">Edit ပြီးပြီ (သိမ်းမည်)</button>
           <button type="button" id="btn-close-upload-editor" class="btn-neu">ပိတ်မည်</button>
         </div>
+      </div>
+      <!-- Shown when editing an existing template card to generate a new customer link -->
+      <div id="card-editor-meta-bar" class="editor-meta-bar hidden">
+        <input type="text" id="card-link-title" placeholder="Card Title (ဥပမာ - Mg Mg & Ma Ma)" />
+        <input type="email" id="card-link-owner-email" placeholder="အဖြေလက်ခံမည့် Gmail" />
+        <input type="text" id="card-link-slug" placeholder="Custom Slug (Optional)" />
       </div>
       <iframe id="upload-editor-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
     </div>
@@ -1050,6 +1089,7 @@
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" id="preview-edit-link-btn" class="btn-neu hidden">Edit &amp; Link ထုတ်မည်</button>
           <button type="button" id="preview-open-link-btn" class="btn-neu hidden">Link ဖွင့်မည်</button>
           <button type="button" id="preview-order-btn" class="btn-primary">Order မယ်</button>
           <button type="button" id="close-preview" class="btn-neu">ပိတ်မည်</button>
@@ -1082,11 +1122,11 @@
     </div>
   </div>
 
-  <!-- Edit Existing Template Modal (Admin Only) -->
+  <!-- Edit Existing Template Metadata Modal (Admin Only) -->
   <div id="edit-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Template ပြန်လည်ပြင်ဆင်ရန်</h3>
+        <h3>Template အချက်အလက် ပြင်ဆင်ရန်</h3>
         <button type="button" id="close-edit-x" class="btn-neu btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -1205,6 +1245,7 @@
     let currentUser = null;
     let isAdminUser = false;
     let allTemplates = [];
+    let generatedLinks = [];
     let activeCategory = "All";
     let searchQuery = "";
     let selectedTemplate = null;
@@ -1216,6 +1257,8 @@
     // Upload & Inline Edit State
     let rawUploadedHtml = "";
     let editedUploadedHtml = "";
+    let editorModeContext = "upload"; // "upload" | "card"
+    let editingSourceTemplate = null;
 
     // Elements
     const adminPanelWrap = document.getElementById("admin-panel-wrap");
@@ -1240,6 +1283,11 @@
     const editedStatusPill = document.getElementById("edited-status-pill");
     const uploadEditorModal = document.getElementById("upload-editor-modal");
     const uploadEditorFrame = document.getElementById("upload-editor-frame");
+    const cardEditorMetaBar = document.getElementById("card-editor-meta-bar");
+    const btnApplyEditedHtml = document.getElementById("btn-apply-edited-html");
+    const uploadEditorTitle = document.getElementById("upload-editor-title");
+    const generatedLinksListEl = document.getElementById("generated-links-list");
+    const linksCountPill = document.getElementById("links-count-pill");
 
     // Helper: Generate clean short slug or sanitize custom slug
     function generateShortSlug(length = 7) {
@@ -1261,6 +1309,28 @@
 
     function buildPublicUrl(slug) {
       return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
+    }
+
+    // Re-enable edit mode when loading a published template into the inline editor
+    function prepareHtmlForInlineEditor(htmlStr) {
+      try {
+        const parser = new DOMParser();
+        const parsedDoc = parser.parseFromString(htmlStr, "text/html");
+        if (parsedDoc.documentElement.dataset && parsedDoc.documentElement.dataset.selfEditable === "true") {
+          parsedDoc.documentElement.removeAttribute("data-published");
+          if (parsedDoc.body) {
+            parsedDoc.body.classList.remove("published-mode");
+            parsedDoc.body.classList.add("edit-mode");
+          }
+          parsedDoc.querySelectorAll(".editable-text").forEach((el) => {
+            el.setAttribute("contenteditable", "true");
+          });
+          return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
+        }
+        return htmlStr;
+      } catch {
+        return htmlStr;
+      }
     }
 
     // Fallback cleaner if file wasn't exported via getSelfEditedHTML()
@@ -1362,36 +1432,104 @@
 
       rawUploadedHtml = await file.text();
       btnOpenFileEditor.classList.remove("hidden");
-      openUploadEditor(rawUploadedHtml);
+      openUploadEditor(rawUploadedHtml, "upload");
     });
 
-    function openUploadEditor(htmlStr) {
+    function openUploadEditor(htmlStr, mode = "upload", tpl = null) {
       if (!htmlStr) return;
-      uploadEditorFrame.srcdoc = htmlStr;
+      editorModeContext = mode;
+      editingSourceTemplate = tpl;
+
+      if (mode === "card" && tpl) {
+        uploadEditorTitle.textContent = `"${tpl.title}" ကို Edit လုပ်ပြီး Link ထုတ်ရန်`;
+        cardEditorMetaBar.classList.remove("hidden");
+        document.getElementById("card-link-title").value = tpl.title;
+        document.getElementById("card-link-owner-email").value = tpl.ownerEmail || ADMIN_EMAIL;
+        document.getElementById("card-link-slug").value = "";
+        btnApplyEditedHtml.textContent = "Edit ပြီးသား Link ထုတ်မည်";
+        uploadEditorFrame.srcdoc = prepareHtmlForInlineEditor(tpl.rawHtmlContent || tpl.htmlContent);
+      } else {
+        uploadEditorTitle.textContent = "Upload HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်";
+        cardEditorMetaBar.classList.add("hidden");
+        btnApplyEditedHtml.textContent = "Edit ပြီးပြီ (သိမ်းမည်)";
+        uploadEditorFrame.srcdoc = htmlStr;
+      }
+
       uploadEditorModal.classList.add("open");
     }
 
     btnOpenFileEditor.addEventListener("click", () => {
-      openUploadEditor(editedUploadedHtml || rawUploadedHtml);
+      openUploadEditor(editedUploadedHtml || rawUploadedHtml, "upload");
     });
 
     document.getElementById("btn-close-upload-editor").addEventListener("click", () => {
       uploadEditorModal.classList.remove("open");
     });
 
-    document.getElementById("btn-apply-edited-html").addEventListener("click", () => {
+    btnApplyEditedHtml.addEventListener("click", async () => {
       try {
         const win = uploadEditorFrame.contentWindow;
+        let finalHtml = "";
         if (win && typeof win.getSelfEditedHTML === "function") {
-          editedUploadedHtml = win.getSelfEditedHTML();
+          finalHtml = win.getSelfEditedHTML();
         } else if (uploadEditorFrame.contentDocument) {
-          editedUploadedHtml = cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
+          finalHtml = cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
         }
-        editedStatusPill.classList.remove("hidden");
+
+        if (editorModeContext === "upload") {
+          editedUploadedHtml = finalHtml;
+          editedStatusPill.classList.remove("hidden");
+          uploadEditorModal.classList.remove("open");
+          showToast("Edit လုပ်ထားသော HTML ကို သိမ်းဆည်းပြီးပါပြီ — Upload တင်ပြီး Link ထုတ်နိုင်ပါပြီ!", "success");
+          return;
+        }
+
+        // Card mode: Publish edited HTML immediately as a new link
+        if (!isAdminUser || !editingSourceTemplate) return;
+        btnApplyEditedHtml.disabled = true;
+        btnApplyEditedHtml.textContent = "Link ထုတ်နေပါသည်...";
+
+        const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
+        const ownerEmailVal = (document.getElementById("card-link-owner-email").value.trim() || ADMIN_EMAIL).toLowerCase();
+        const rawSlug = document.getElementById("card-link-slug").value.trim();
+
+        let slug = rawSlug ? sanitizeSlug(rawSlug) : generateShortSlug(7);
+        if (!slug) slug = generateShortSlug(7);
+
+        const existingSnap = await getDoc(doc(db, "templates", slug));
+        if (existingSnap.exists()) {
+          if (rawSlug) {
+            showToast(`"${slug}" Link Slug ရှိပြီးသားဖြစ်နေပါသည်။ အခြားအမည်ပြောင်းထည့်ပါ။`, "error");
+            return;
+          }
+          slug = `${slug}-${generateShortSlug(3)}`;
+        }
+
+        const publicUrl = buildPublicUrl(slug);
+        await setDoc(doc(db, "templates", slug), {
+          title: titleVal,
+          category: editingSourceTemplate.category || "Other",
+          price: editingSourceTemplate.price || "",
+          desc: editingSourceTemplate.desc || "",
+          slug,
+          publicUrl,
+          ownerEmail: ownerEmailVal,
+          htmlContent: finalHtml,
+          isPublishedLink: true,
+          createdAt: serverTimestamp()
+        });
+
         uploadEditorModal.classList.remove("open");
-        showToast("Edit လုပ်ထားသော HTML ကို သိမ်းဆည်းပြီးပါပြီ — Upload တင်ပြီး Link ထုတ်နိုင်ပါပြီ!", "success");
+        setAdminPanelOpen(true, "tab-upload");
+        generatedLinkInput.value = publicUrl;
+        generatedLinkBox.classList.remove("hidden");
+        await copyText(publicUrl, "Edit ပြီးသား Link ကို Copy ကူးပြီးပါပြီ!");
+        await loadTemplates();
       } catch (err) {
         showToast("Editor Error: " + err.message, "error");
+      } finally {
+        btnApplyEditedHtml.disabled = false;
+        btnApplyEditedHtml.textContent = editorModeContext === "card" ? "Edit ပြီးသား Link ထုတ်မည်" : "Edit ပြီးပြီ (သိမ်းမည်)";
       }
     });
 
@@ -1425,6 +1563,7 @@
     });
     document.getElementById("btn-hide-admin").addEventListener("click", () => setAdminPanelOpen(false));
     document.getElementById("dyn-upload-plus").addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
+    document.getElementById("dyn-links").addEventListener("click", () => setAdminPanelOpen(true, "tab-links"));
     document.getElementById("dyn-branding").addEventListener("click", () => setAdminPanelOpen(true, "tab-branding"));
     document.getElementById("dyn-telegram").addEventListener("click", () => setAdminPanelOpen(true, "tab-telegram"));
 
@@ -1713,11 +1852,8 @@
       btnUpload.textContent = "Link ထုတ်နေပါသည်...";
 
       try {
-        let htmlContent = editedUploadedHtml;
-        if (!htmlContent) {
-          const sourceHtml = rawUploadedHtml || (await file.text());
-          htmlContent = cleanUploadedHtml(sourceHtml);
-        }
+        const sourceRaw = rawUploadedHtml || (await file.text());
+        const htmlContent = editedUploadedHtml || cleanUploadedHtml(sourceRaw);
 
         let slug = rawSlug ? sanitizeSlug(rawSlug) : generateShortSlug(7);
         if (!slug) slug = generateShortSlug(7);
@@ -1742,6 +1878,8 @@
           publicUrl,
           ownerEmail,
           htmlContent,
+          rawHtmlContent: sourceRaw,
+          isPublishedLink: false,
           createdAt: serverTimestamp()
         });
 
@@ -1766,7 +1904,7 @@
       }
     });
 
-    // Load Templates from Firestore
+    // Load Templates & Generated Links from Firestore
     async function loadTemplates() {
       templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Loading templates...</p>`;
       try {
@@ -1774,10 +1912,12 @@
         const snapshot = await getDocs(q);
 
         allTemplates = [];
+        generatedLinks = [];
+
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           const slug = data.slug || docSnap.id;
-          allTemplates.push({
+          const item = {
             id: docSnap.id,
             slug,
             publicUrl: data.publicUrl || buildPublicUrl(slug),
@@ -1786,15 +1926,70 @@
             category: data.category || "Other",
             price: data.price || "",
             desc: data.desc || "",
-            htmlContent: data.htmlContent || ""
-          });
+            htmlContent: data.htmlContent || "",
+            rawHtmlContent: data.rawHtmlContent || data.htmlContent || "",
+            isPublishedLink: !!data.isPublishedLink
+          };
+          if (item.isPublishedLink) {
+            generatedLinks.push(item);
+          } else {
+            allTemplates.push(item);
+          }
         });
 
         renderCategoryBar();
         renderTemplateGrid();
+        renderGeneratedLinksList();
       } catch (err) {
         templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
+    }
+
+    function renderGeneratedLinksList() {
+      const allLinks = [...generatedLinks, ...allTemplates];
+      linksCountPill.textContent = `${allLinks.length} Links`;
+
+      if (allLinks.length === 0) {
+        generatedLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Link များ မရှိသေးပါ။</p>`;
+        return;
+      }
+
+      generatedLinksListEl.innerHTML = "";
+      allLinks.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(item.title)}</span>
+            <span class="answer-time">${item.isPublishedLink ? "Edited Link" : "Template Link"}</span>
+          </div>
+          <div class="generated-link-row">
+            <input type="text" value="${escapeAttr(item.publicUrl)}" readonly />
+            <button type="button" class="btn-primary btn-copy-item">Copy</button>
+            <button type="button" class="btn-neu btn-open-item">Open</button>
+            <button type="button" class="btn-danger btn-icon btn-del-item" title="ဖျက်မည်">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+          <div class="answer-foot">
+            <span>Owner Gmail: ${escapeHtml(item.ownerEmail)}</span>
+          </div>
+        `;
+        el.querySelector(".btn-copy-item").addEventListener("click", () => copyText(item.publicUrl));
+        el.querySelector(".btn-open-item").addEventListener("click", () => window.open(item.publicUrl, "_blank"));
+        el.querySelector(".btn-del-item").addEventListener("click", async () => {
+          const ok = await askConfirm(`"${item.title}" Link ကို ဖျက်မှာ သေချာပါသလား?`);
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "templates", item.id));
+            showToast("Link ကို ဖျက်ပြီးပါပြီ", "success");
+            await loadTemplates();
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+        generatedLinksListEl.appendChild(el);
+      });
     }
 
     // Category Filter Bar
@@ -1868,11 +2063,14 @@
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
               ${isAdminUser ? `
+                <button type="button" class="btn-neu btn-icon btn-visual-edit" title="Edit လုပ်ပြီး Link အသစ်ထုတ်မည်">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
                 <button type="button" class="btn-neu btn-icon btn-copy-link" title="Link Copy ကူးမည် (${escapeAttr(tpl.publicUrl)})">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </button>
-                <button type="button" class="btn-neu btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <button type="button" class="btn-neu btn-icon btn-edit" title="Template Info ပြင်ဆင်မည်">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
                 <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -1888,6 +2086,7 @@
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
 
         if (isAdminUser) {
+          card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
           card.querySelector(".btn-copy-link").addEventListener("click", () => copyText(tpl.publicUrl));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
@@ -1974,7 +2173,9 @@
           updatedAt: serverTimestamp()
         };
         if (file) {
-          payload.htmlContent = cleanUploadedHtml(await file.text());
+          const raw = await file.text();
+          payload.rawHtmlContent = raw;
+          payload.htmlContent = cleanUploadedHtml(raw);
         }
         await updateDoc(doc(db, "templates", id), payload);
         closeEditModal();
@@ -1992,14 +2193,23 @@
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
     const previewOpenLinkBtn = document.getElementById("preview-open-link-btn");
+    const previewEditLinkBtn = document.getElementById("preview-edit-link-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
       previewOpenLinkBtn.classList.toggle("hidden", !isAdminUser);
+      previewEditLinkBtn.classList.toggle("hidden", !isAdminUser);
       previewModal.classList.add("open");
     }
+
+    previewEditLinkBtn.addEventListener("click", () => {
+      if (!selectedTemplate) return;
+      previewModal.classList.remove("open");
+      previewFrame.srcdoc = "";
+      openUploadEditor(selectedTemplate.rawHtmlContent, "card", selectedTemplate);
+    });
 
     previewOpenLinkBtn.addEventListener("click", () => {
       if (selectedTemplate && selectedTemplate.publicUrl) {
