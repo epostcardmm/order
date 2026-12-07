@@ -74,7 +74,7 @@
   <div id="error-screen" class="state-screen" style="display:none;">
     <h2 style="font-size:1.3rem;">Card မတွေ့ရှိပါ</h2>
     <p class="muted" id="error-msg">ဤ Link သည် ဖျက်လိုက်ပြီးဖြစ်နိုင်သည် သို့မဟုတ် မှားယွင်းနေပါသည်။</p>
-    <a class="btn-home" href="/">ပင်မစာမျက်နှာသို့ သွားမည်</a>
+    <a class="btn-home" href="./">ပင်မစာမျက်နှာသို့ သွားမည်</a>
   </div>
 
   <iframe id="card-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads"></iframe>
@@ -101,7 +101,7 @@
     const errorMsg = document.getElementById("error-msg");
     const cardFrame = document.getElementById("card-frame");
 
-    function extractSlugFromPath() {
+    function extractSlug() {
       const params = new URLSearchParams(window.location.search);
       const querySlug = params.get("id") || params.get("slug");
       if (querySlug) return decodeURIComponent(querySlug).trim();
@@ -112,17 +112,17 @@
         .filter(Boolean);
 
       if (segments.length === 0) return "";
-      const first = segments[0];
-      if (first === "404.html" || first === "view.html" || first === "index.html") {
-        return segments[1] ? decodeURIComponent(segments[1]) : "";
+      const last = segments[segments.length - 1];
+      if (last === "view.html" || last === "404.html" || last === "index.html" || last === "order") {
+        return "";
       }
-      return decodeURIComponent(first);
+      return decodeURIComponent(last);
     }
 
     let loadedCardMeta = null;
 
     async function loadCard() {
-      const slug = extractSlugFromPath();
+      const slug = extractSlug();
       if (!slug) {
         loadingScreen.style.display = "none";
         errorScreen.style.display = "flex";
