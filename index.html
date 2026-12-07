@@ -47,16 +47,7 @@
     .btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 0.8rem; }
 
     /* Container */
-    main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
-
-    /* Login Gate */
-    #login-screen {
-      max-width: 420px; margin: 80px auto; background: #fff;
-      padding: 36px 28px; border-radius: var(--radius); text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid var(--border);
-    }
-    #login-screen h2 { margin-bottom: 10px; }
-    #login-screen p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.5; }
+    main { max-width: 1140px; margin: 28px auto; padding: 0 20px; }
 
     /* Admin Panels */
     #admin-section { display: none; margin-bottom: 30px; }
@@ -79,17 +70,43 @@
     }
     input:focus, textarea:focus { border-color: var(--primary); }
 
-    /* Template Grid */
-    .section-title { margin-bottom: 18px; font-size: 1.2rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    /* Template Grid & Card with Mini Preview */
+    .section-title { margin-bottom: 18px; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04); transition: transform 0.2s, box-shadow 0.2s;
     }
-    .card h4 { font-size: 1.08rem; margin-bottom: 6px; }
-    .price { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
-    .desc { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 18px; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+
+    /* Thumbnail Live Preview Box */
+    .card-preview-wrap {
+      position: relative; width: 100%; height: 220px;
+      background: #e5e7eb; overflow: hidden; border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .card-preview-wrap iframe {
+      width: 250%; height: 250%;
+      transform: scale(0.4); transform-origin: top left;
+      border: none; pointer-events: none; background: #fff;
+    }
+    .preview-overlay {
+      position: absolute; inset: 0; background: rgba(17, 24, 39, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .card-preview-wrap:hover .preview-overlay { opacity: 1; background: rgba(17, 24, 39, 0.35); }
+    .preview-pill {
+      background: rgba(255, 255, 255, 0.95); color: #111827;
+      padding: 7px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .card-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .card h4 { font-size: 1.08rem; margin-bottom: 4px; }
+    .price { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+    .desc { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 16px; }
     .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .card-actions button { flex: 1; }
 
@@ -110,7 +127,7 @@
       padding: 12px 18px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; background: #f9fafb;
     }
-    iframe { width: 100%; height: 100%; border: none; background: #fff; }
+    .preview-box iframe { width: 100%; height: 100%; border: none; background: #fff; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -128,15 +145,8 @@
     </div>
   </header>
 
-  <!-- Login Screen -->
-  <div id="login-screen">
-    <h2>ကြိုဆိုပါတယ်</h2>
-    <p>HTML Template များကို အစမ်းသုံးကြည့်ရန်နှင့် Order မှာယူရန် သင့် Gmail အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p>
-    <button id="btn-login-main" class="btn-primary" style="width:100%;">Sign in with Google</button>
-  </div>
-
-  <!-- Main App Content -->
-  <main id="app-content" class="hidden">
+  <!-- Main App Content (Visible to Everyone) -->
+  <main id="app-content">
 
     <!-- Admin Section (Admin Only) -->
     <div id="admin-section">
@@ -197,7 +207,7 @@
     </div>
   </main>
 
-  <!-- Live Preview Modal -->
+  <!-- Full Screen Live Preview Modal -->
   <div id="preview-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
@@ -260,50 +270,57 @@
 
     let currentUser = null;
     let selectedTemplate = null;
+    let pendingOrderAfterLogin = null;
     let telegramConfig = { botToken: "", chatId: "" };
 
     // UI Elements
-    const loginScreen = document.getElementById("login-screen");
-    const appContent = document.getElementById("app-content");
     const adminSection = document.getElementById("admin-section");
     const adminBadge = document.getElementById("admin-badge");
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
-    const btnLoginMain = document.getElementById("btn-login-main");
     const btnLogout = document.getElementById("btn-logout");
     const templateListEl = document.getElementById("template-list");
     const tgStatusEl = document.getElementById("tg-status");
 
     // Login / Logout Handlers
-    const handleLogin = () => signInWithPopup(auth, provider).catch(err => alert("Login Error: " + err.message));
+    const handleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        alert("Login Error: " + err.message);
+      }
+    };
     btnLogin.addEventListener("click", handleLogin);
-    btnLoginMain.addEventListener("click", handleLogin);
     btnLogout.addEventListener("click", () => signOut(auth));
 
-    // Auth State Observer
+    // Auth State Observer (Runs both for guests and logged-in users)
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
+      const isAdmin = user && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
       if (user) {
-        loginScreen.classList.add("hidden");
-        appContent.classList.remove("hidden");
         btnLogin.classList.add("hidden");
         btnLogout.classList.remove("hidden");
         userEmailEl.textContent = user.email;
-
-        const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
         adminSection.style.display = isAdmin ? "block" : "none";
         adminBadge.classList.toggle("hidden", !isAdmin);
 
-        await loadTelegramConfig(isAdmin);
-        await loadTemplates(isAdmin);
+        // If user clicked Order before signing in, open the Order Modal automatically now
+        if (pendingOrderAfterLogin) {
+          const tpl = pendingOrderAfterLogin;
+          pendingOrderAfterLogin = null;
+          openOrderModal(tpl);
+        }
       } else {
-        loginScreen.classList.remove("hidden");
-        appContent.classList.add("hidden");
         btnLogin.classList.remove("hidden");
         btnLogout.classList.add("hidden");
+        adminSection.style.display = "none";
         adminBadge.classList.add("hidden");
         userEmailEl.textContent = "";
       }
+
+      await loadTelegramConfig(isAdmin);
+      await loadTemplates(isAdmin);
     });
 
     // Load Telegram Settings from Firestore
@@ -396,7 +413,7 @@
       }
     });
 
-    // Load Templates
+    // Load Templates with Card Live Preview
     async function loadTemplates(isAdmin) {
       templateListEl.innerHTML = "<p style='color:var(--muted);'>Loading...</p>";
       try {
@@ -414,20 +431,34 @@
           const card = document.createElement("div");
           card.className = "card";
           card.innerHTML = `
-            <div>
-              <h4>${escapeHtml(data.title)}</h4>
-              <div class="price">${escapeHtml(data.price)}</div>
-              <p class="desc">${escapeHtml(data.desc || "Interactive HTML Template")}</p>
+            <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းသုံးကြည့်ရန် နှိပ်ပါ">
+              <iframe sandbox="allow-scripts" loading="lazy"></iframe>
+              <div class="preview-overlay">
+                <span class="preview-pill">အပြည့်အစုံ ကြည့်မည်</span>
+              </div>
             </div>
-            <div class="card-actions">
-              <button class="btn-outline btn-preview">အစမ်းသုံးမည်</button>
-              <button class="btn-success btn-order">Order မယ်</button>
-              ${isAdmin ? `<button class="btn-danger btn-delete">ဖျက်မည်</button>` : ""}
+            <div class="card-body">
+              <div>
+                <h4>${escapeHtml(data.title)}</h4>
+                <div class="price">${escapeHtml(data.price)}</div>
+                <p class="desc">${escapeHtml(data.desc || "Interactive HTML Template")}</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn-outline btn-preview">အစမ်းသုံးမည်</button>
+                <button class="btn-success btn-order">Order မယ်</button>
+                ${isAdmin ? `<button class="btn-danger btn-delete">ဖျက်မည်</button>` : ""}
+              </div>
             </div>
           `;
 
+          // Render mini live preview inside the card
+          const miniIframe = card.querySelector("iframe");
+          miniIframe.srcdoc = data.htmlContent;
+
+          // Open full preview on clicking thumbnail or preview button
+          card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(data));
           card.querySelector(".btn-preview").addEventListener("click", () => openPreview(data));
-          card.querySelector(".btn-order").addEventListener("click", () => openOrderModal(data));
+          card.querySelector(".btn-order").addEventListener("click", () => initiateOrder(data));
 
           if (isAdmin) {
             card.querySelector(".btn-delete").addEventListener("click", async () => {
@@ -445,7 +476,7 @@
       }
     }
 
-    // Live Preview Modal
+    // Full Screen Live Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
 
@@ -464,8 +495,18 @@
     document.getElementById("preview-order-btn").addEventListener("click", () => {
       previewModal.style.display = "none";
       previewFrame.srcdoc = "";
-      if (selectedTemplate) openOrderModal(selectedTemplate);
+      if (selectedTemplate) initiateOrder(selectedTemplate);
     });
+
+    // Check Login before Ordering
+    function initiateOrder(tpl) {
+      if (!currentUser) {
+        pendingOrderAfterLogin = tpl;
+        handleLogin();
+        return;
+      }
+      openOrderModal(tpl);
+    }
 
     // Order Modal & Telegram Notification
     const orderModal = document.getElementById("order-modal");
