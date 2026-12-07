@@ -1,0 +1,190 @@
+1<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epostcard MM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e6f0fa;
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+    }
+    #card-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #fff;
+    }
+    .state-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #0f172a;
+      gap: 12px;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid rgba(2, 132, 199, 0.2);
+      border-top-color: #0284c7;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn-home {
+      margin-top: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .muted {
+      color: #475569;
+      font-size: 0.9rem;
+      max-width: 360px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen" class="state-screen">
+    <div class="spinner"></div>
+    <p class="muted">Card ကို ဖွင့်နေပါသည်...</p>
+  </div>
+
+  <div id="error-screen" class="state-screen" style="display:none;">
+    <h2 style="font-size:1.3rem;">Card မတွေ့ရှိပါ</h2>
+    <p class="muted" id="error-msg">ဤ Link သည် ဖျက်လိုက်ပြီးဖြစ်နိုင်သည် သို့မဟုတ် မှားယွင်းနေပါသည်။</p>
+    <a class="btn-home" href="https://epostcardmm.github.io/">ပင်မစာမျက်နှာသို့ သွားမည်</a>
+  </div>
+
+  <iframe id="card-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads"></iframe>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
+      authDomain: "epostcard-order.firebaseapp.com",
+      projectId: "epostcard-order",
+      storageBucket: "epostcard-order.firebasestorage.app",
+      messagingSenderId: "1022837822401",
+      appId: "1:1022837822401:web:6a7f40cf77cc9e3fc7d540",
+      measurementId: "G-RBZKELP0ZZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const errorScreen = document.getElementById("error-screen");
+    const errorMsg = document.getElementById("error-msg");
+    const cardFrame = document.getElementById("card-frame");
+
+    function extractSlugFromPath() {
+      const params = new URLSearchParams(window.location.search);
+      const querySlug = params.get("id") || params.get("slug");
+      if (querySlug) return decodeURIComponent(querySlug).trim();
+
+      const segments = window.location.pathname
+        .split("/")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (segments.length === 0) return "";
+      const first = segments[0];
+      if (first === "404.html" || first === "view.html" || first === "index.html") {
+        return segments[1] ? decodeURIComponent(segments[1]) : "";
+      }
+      return decodeURIComponent(first);
+    }
+
+    let loadedCardMeta = null;
+
+    async function loadCard() {
+      const slug = extractSlugFromPath();
+      if (!slug) {
+        loadingScreen.style.display = "none";
+        errorScreen.style.display = "flex";
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "templates", slug));
+        if (!snap.exists()) {
+          loadingScreen.style.display = "none";
+          errorScreen.style.display = "flex";
+          return;
+        }
+
+        const data = snap.data();
+        loadedCardMeta = {
+          slug,
+          title: data.title || "Epostcard MM",
+          ownerEmail: (data.ownerEmail || "kyikhantkyaw167298@gmail.com").toLowerCase()
+        };
+
+        document.title = loadedCardMeta.title;
+        cardFrame.srcdoc = data.htmlContent || "";
+        loadingScreen.style.display = "none";
+        cardFrame.style.display = "block";
+      } catch (err) {
+        loadingScreen.style.display = "none";
+        errorMsg.textContent = "Error: " + err.message;
+        errorScreen.style.display = "flex";
+      }
+    }
+
+    // Listen for Crush Answer messages from inside the card iframe
+    let answerSubmitted = false;
+    window.addEventListener("message", async (event) => {
+      const msg = event.data;
+      if (!msg || msg.type !== "CRUSH_ANSWER" || !loadedCardMeta || answerSubmitted) return;
+
+      answerSubmitted = true;
+      try {
+        const clicksText = msg.clickCounts
+          ? Object.entries(msg.clickCounts).map(([k, v]) => `${k}: ${v}`).join(", ")
+          : "";
+        const fullAnswer = clicksText
+          ? `${msg.answer}\n(Clicks: ${clicksText})`
+          : String(msg.answer || "Answered");
+
+        await addDoc(collection(db, "crush_answers"), {
+          ownerEmail: loadedCardMeta.ownerEmail,
+          cardSlug: loadedCardMeta.slug,
+          cardTitle: msg.cardTitle || loadedCardMeta.title,
+          answer: fullAnswer,
+          senderName: msg.senderName || "",
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Failed to save crush answer:", err);
+        answerSubmitted = false;
+      }
+    });
+
+    loadCard();
+  </script>
+</body>
+</html>
