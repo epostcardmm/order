@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Template Store</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.85);
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #059669;
+      --border: #e5e7eb;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .badge-admin { background: #dbeafe; color: #1e40af; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; }
+
+    .user-area { display: flex; align-items: center; gap: 12px; }
+    .user-email { font-size: 0.85rem; color: var(--muted); display: none; }
+    @media (min-width: 640px) { .user-email { display: inline; } }
+
+    button {
+      cursor: pointer; border: none; border-radius: 10px;
+      padding: 9px 16px; font-weight: 600; font-size: 0.9rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 0.8rem; }
+
+    /* Container */
+    main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+
+    /* Login Gate */
+    #login-screen {
+      max-width: 420px; margin: 80px auto; background: #fff;
+      padding: 36px 28px; border-radius: var(--radius); text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    }
+    #login-screen h2 { margin-bottom: 10px; }
+    #login-screen p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.5; }
+
+    /* Admin Upload Panel */
+    #admin-panel {
+      display: none; background: #fff; padding: 24px; border-radius: var(--radius);
+      border: 1px solid var(--border); margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    #admin-panel h3 { margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-size: 0.85rem; font-weight: 600; color: #374151; }
+    input, textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.92rem; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Template Grid */
+    .section-title { margin-bottom: 18px; font-size: 1.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .card h4 { font-size: 1.08rem; margin-bottom: 6px; }
+    .price { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+    .desc { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 18px; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-actions button { flex: 1; }
+
+    /* Modal (Preview & Order) */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65);
+      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius);
+      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .preview-box {
+      background: #fff; width: 100%; max-width: 960px; height: 88vh;
+      border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .preview-header {
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; background: #f9fafb;
+    }
+    iframe { width: 100%; height: 100%; border: none; background: #fff; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span>HTML Templates</span>
+      <span id="admin-badge" class="badge-admin hidden">Admin</span>
+    </div>
+    <div class="user-area">
+      <span id="user-email" class="user-email"></span>
+      <button id="btn-login" class="btn-primary">Gmail ဖြင့် Login ဝင်မည်</button>
+      <button id="btn-logout" class="btn-outline hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <h2>ကြိုဆိုပါတယ်</h2>
+    <p>HTML Template များကို အစမ်းသုံးကြည့်ရန်နှင့် Order မှာယူရန် သင့် Gmail အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p>
+    <button id="btn-login-main" class="btn-primary" style="width:100%;">Sign in with Google</button>
+  </div>
+
+  <!-- Main App Content -->
+  <main id="app-content" class="hidden">
+
+    <!-- Admin Upload Section -->
+    <section id="admin-panel">
+      <h3>HTML File အသစ်တင်ရန် (Admin Only)</h3>
+      <form id="upload-form">
+        <div class="form-grid">
+          <div class="field">
+            <label>Template အမည်</label>
+            <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+          </div>
+          <div class="field">
+            <label>ဈေးနှုန်း (MMK)</label>
+            <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
+          </div>
+          <div class="field">
+            <label>HTML File ရွေးရန် (.html)</label>
+            <input type="file" id="tpl-file" accept=".html" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>အကြောင်းအရာ အကျဉ်း</label>
+          <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
+        </div>
+        <button type="submit" id="btn-upload" class="btn-primary">Upload တင်မည်</button>
+      </form>
+    </section>
+
+    <!-- Templates Gallery -->
+    <h3 class="section-title">ရရှိနိုင်သော HTML Template များ</h3>
+    <div id="template-list" class="grid">
+      <p style="color:var(--muted);">Loading...</p>
+    </div>
+  </main>
+
+  <!-- Live Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="preview-box">
+      <div class="preview-header">
+        <strong id="preview-title">Live Preview</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="preview-order-btn" class="btn-success">Order မယ်</button>
+          <button id="close-preview" class="btn-outline">ပိတ်မည်</button>
+        </div>
+      </div>
+      <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <!-- Order Form Modal -->
+  <div id="order-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom:6px;">Order မှာယူမည်</h3>
+      <p id="order-tpl-name" style="color:var(--primary); font-weight:600; margin-bottom:16px;"></p>
+      <form id="order-form">
+        <div class="field">
+          <label>ဆက်သွယ်ရန် (Telegram Username သို့မဟုတ် ဖုန်းနံပါတ်)</label>
+          <input type="text" id="order-contact" placeholder="@username သို့မဟုတ် 09..." required />
+        </div>
+        <div class="field">
+          <label>မှာယူလိုသည့် မှတ်ချက် / ပြင်ဆင်လိုသည့် စာသားများ</label>
+          <textarea id="order-note" rows="3" placeholder="ထည့်သွင်းလိုသည့် နာမည်၊ ရက်စွဲ သို့မဟုတ် မှတ်ချက်ရေးပါ..." required></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" id="close-order" class="btn-outline">မလုပ်တော့ပါ</button>
+          <button type="submit" id="btn-send-order" class="btn-success">Admin ဆီ စာပို့မည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==========================================
+    // ၁။ သင့် Firebase Config ကို ဒီနေရာမှာ ထည့်ပါ
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // ==========================================
+    // ၂။ Admin Email နှင့် Telegram Bot အချက်အလက်
+    // ==========================================
+    const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const TELEGRAM_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN";
+    const TELEGRAM_ADMIN_CHAT_ID = "YOUR_TELEGRAM_CHAT_ID";
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let selectedTemplate = null;
+
+    // UI Elements
+    const loginScreen = document.getElementById("login-screen");
+    const appContent = document.getElementById("app-content");
+    const adminPanel = document.getElementById("admin-panel");
+    const adminBadge = document.getElementById("admin-badge");
+    const userEmailEl = document.getElementById("user-email");
+    const btnLogin = document.getElementById("btn-login");
+    const btnLoginMain = document.getElementById("btn-login-main");
+    const btnLogout = document.getElementById("btn-logout");
+    const templateListEl = document.getElementById("template-list");
+
+    // Login / Logout Handlers
+    const handleLogin = () => signInWithPopup(auth, provider).catch(err => alert("Login Error: " + err.message));
+    btnLogin.addEventListener("click", handleLogin);
+    btnLoginMain.addEventListener("click", handleLogin);
+    btnLogout.addEventListener("click", () => signOut(auth));
+
+    // Auth State Observer
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        loginScreen.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        btnLogin.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+        userEmailEl.textContent = user.email;
+
+        const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        adminPanel.style.display = isAdmin ? "block" : "none";
+        adminBadge.classList.toggle("hidden", !isAdmin);
+
+        loadTemplates(isAdmin);
+      } else {
+        loginScreen.classList.remove("hidden");
+        appContent.classList.add("hidden");
+        btnLogin.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+        adminBadge.classList.add("hidden");
+        userEmailEl.textContent = "";
+      }
+    });
+
+    // Admin: Upload HTML File
+    document.getElementById("upload-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+
+      const title = document.getElementById("tpl-title").value.trim();
+      const price = document.getElementById("tpl-price").value.trim();
+      const desc = document.getElementById("tpl-desc").value.trim();
+      const file = document.getElementById("tpl-file").files[0];
+
+      if (!file) return;
+      if (file.size > 900 * 1024) {
+        alert("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။");
+        return;
+      }
+
+      const btnUpload = document.getElementById("btn-upload");
+      btnUpload.disabled = true;
+      btnUpload.textContent = "တင်နေပါသည်...";
+
+      try {
+        const htmlContent = await file.text();
+        await addDoc(collection(db, "templates"), {
+          title,
+          price,
+          desc,
+          htmlContent,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        alert("Template အသစ်တင်ပြီးပါပြီ!");
+        loadTemplates(true);
+      } catch (err) {
+        alert("Upload Error: " + err.message);
+      } finally {
+        btnUpload.disabled = false;
+        btnUpload.textContent = "Upload တင်မည်";
+      }
+    });
+
+    // Load Templates
+    async function loadTemplates(isAdmin) {
+      templateListEl.innerHTML = "<p style='color:var(--muted);'>Loading...</p>";
+      try {
+        const q = query(collection(db, "templates"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          templateListEl.innerHTML = "<p style='color:var(--muted);'>Template များ မရှိသေးပါ။</p>";
+          return;
+        }
+
+        templateListEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div>
+              <h4>${escapeHtml(data.title)}</h4>
+              <div class="price">${escapeHtml(data.price)}</div>
+              <p class="desc">${escapeHtml(data.desc || "Interactive HTML Template")}</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-outline btn-preview">အစမ်းသုံးမည်</button>
+              <button class="btn-success btn-order">Order မယ်</button>
+              ${isAdmin ? `<button class="btn-danger btn-delete">ဖျက်မည်</button>` : ""}
+            </div>
+          `;
+
+          card.querySelector(".btn-preview").addEventListener("click", () => openPreview(data));
+          card.querySelector(".btn-order").addEventListener("click", () => openOrderModal(data));
+
+          if (isAdmin) {
+            card.querySelector(".btn-delete").addEventListener("click", async () => {
+              if (confirm(`"${data.title}" ကို ဖျက်မှာ သေချာပါသလား?`)) {
+                await deleteDoc(doc(db, "templates", docSnap.id));
+                loadTemplates(true);
+              }
+            });
+          }
+
+          templateListEl.appendChild(card);
+        });
+      } catch (err) {
+        templateListEl.innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+      }
+    }
+
+    // Live Preview Modal
+    const previewModal = document.getElementById("preview-modal");
+    const previewFrame = document.getElementById("preview-frame");
+
+    function openPreview(tpl) {
+      selectedTemplate = tpl;
+      document.getElementById("preview-title").textContent = tpl.title;
+      previewFrame.srcdoc = tpl.htmlContent;
+      previewModal.style.display = "flex";
+    }
+
+    document.getElementById("close-preview").addEventListener("click", () => {
+      previewModal.style.display = "none";
+      previewFrame.srcdoc = "";
+    });
+
+    document.getElementById("preview-order-btn").addEventListener("click", () => {
+      previewModal.style.display = "none";
+      previewFrame.srcdoc = "";
+      if (selectedTemplate) openOrderModal(selectedTemplate);
+    });
+
+    // Order Modal & Telegram Notification
+    const orderModal = document.getElementById("order-modal");
+
+    function openOrderModal(tpl) {
+      selectedTemplate = tpl;
+      document.getElementById("order-tpl-name").textContent = `${tpl.title} (${tpl.price})`;
+      orderModal.style.display = "flex";
+    }
+
+    document.getElementById("close-order").addEventListener("click", () => {
+      orderModal.style.display = "none";
+    });
+
+    document.getElementById("order-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedTemplate || !currentUser) return;
+
+      const contact = document.getElementById("order-contact").value.trim();
+      const note = document.getElementById("order-note").value.trim();
+      const btnSend = document.getElementById("btn-send-order");
+
+      btnSend.disabled = true;
+      btnSend.textContent = "ပို့နေပါသည်...";
+
+      const messageText =
+        `🛒 <b>New Template Order!</b>\n\n` +
+        `📌 <b>Template:</b> ${selectedTemplate.title}\n` +
+        `💰 <b>Price:</b> ${selectedTemplate.price}\n` +
+        `📧 <b>User Gmail:</b> ${currentUser.email}\n` +
+        `📞 <b>Contact:</b> ${contact}\n` +
+        `📝 <b>Note:</b> ${note}`;
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_ADMIN_CHAT_ID,
+            text: messageText,
+            parse_mode: "HTML"
+          })
+        });
+
+        const result = await res.json();
+        if (result.ok) {
+          alert("Order စာကို Admin ဆီ ပို့ပြီးပါပြီ! Admin မှ မကြာမီ ပြန်လည်ဆက်သွယ်ပေးပါမယ်။");
+          e.target.reset();
+          orderModal.style.display = "none";
+        } else {
+          alert("Telegram ပို့ရာတွင် အမှားရှိနေပါသည်: " + result.description);
+        }
+      } catch (err) {
+        alert("Network Error: " + err.message);
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "Admin ဆီ စာပို့မည်";
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
