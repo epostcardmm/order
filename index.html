@@ -318,6 +318,39 @@
       box-shadow: var(--neu-in), 0 0 0 3px rgba(14, 165, 233, 0.14);
     }
 
+    .upload-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Generated Link Result Box */
+    .generated-link-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      box-shadow: var(--neu-in);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .generated-link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .generated-link-row input {
+      flex: 1;
+      min-width: 200px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     /* Logo Preview inside Branding Settings */
     .logo-edit-row {
       display: flex;
@@ -420,7 +453,7 @@
       margin-left: 3px;
     }
 
-    /* Responsive Template Grid (Compact Preview Size!) */
+    /* Responsive Template Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -567,6 +600,7 @@
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .card-actions .btn-grow {
       flex: 1;
@@ -824,7 +858,7 @@
 
   <main id="app-content">
 
-    <!-- Collapsible Admin Control Panel (Toggled via Dynamic Bar) -->
+    <!-- Collapsible Admin Control Panel -->
     <section id="admin-panel-wrap">
       <div class="neu-panel">
         <div class="admin-panel-header">
@@ -838,10 +872,11 @@
           </button>
         </div>
 
-        <!-- Tab 1: Upload Template -->
+        <!-- Tab 1: Upload Template, Edit Inline & Generate Link -->
         <div id="tab-upload" class="admin-tab-pane active">
           <div class="pane-title-row">
-            <h3>HTML Template အသစ်တင်ရန်</h3>
+            <h3>HTML Template တင်ပြီး Edit လုပ်ကာ Link ထုတ်ရန်</h3>
+            <span id="edited-status-pill" class="status-pill status-ok hidden">Edited HTML Ready</span>
           </div>
           <form id="upload-form">
             <div class="form-grid">
@@ -871,6 +906,14 @@
                 <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
               </div>
               <div class="field">
+                <label for="tpl-slug">Custom Link Slug (Optional - မထည့်ပါက အလိုအလျောက်ထုတ်ပေးမည်)</label>
+                <input type="text" id="tpl-slug" placeholder="ဥပမာ - universe-love" />
+              </div>
+              <div class="field">
+                <label for="tpl-owner-email">အဖြေလက်ခံမည့် Gmail (Crush Answers)</label>
+                <input type="email" id="tpl-owner-email" placeholder="ဥပမာ - owner@gmail.com" />
+              </div>
+              <div class="field">
                 <label for="tpl-file">HTML File ရွေးရန် (.html)</label>
                 <input type="file" id="tpl-file" accept=".html" required />
               </div>
@@ -879,11 +922,27 @@
               <label for="tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
               <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
             </div>
-            <button type="submit" id="btn-upload" class="btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              Upload တင်မည်
-            </button>
+            <div class="upload-actions-row">
+              <button type="button" id="btn-open-file-editor" class="btn-neu hidden">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                ဖိုင်ကို Edit လုပ်မည်
+              </button>
+              <button type="submit" id="btn-upload" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Upload တင်ပြီး Link ထုတ်မည်
+              </button>
+            </div>
           </form>
+
+          <!-- Generated Link Result -->
+          <div id="generated-link-box" class="generated-link-box hidden">
+            <span style="font-size:0.82rem; font-weight:700; color:var(--success);">Edit ပြီးသား Link ထုတ်ပေးပြီးပါပြီ — မျှဝေအသုံးပြုနိုင်ပါပြီ</span>
+            <div class="generated-link-row">
+              <input type="text" id="generated-link-input" readonly />
+              <button type="button" id="btn-copy-generated-link" class="btn-primary">Copy Link</button>
+              <button type="button" id="btn-open-generated-link" class="btn-neu">Open</button>
+            </div>
+          </div>
         </div>
 
         <!-- Tab 2: Website Logo & Name Settings -->
@@ -971,12 +1030,27 @@
     </button>
   </div>
 
+  <!-- Full Screen Live HTML Editor Modal (for Uploaded File before Generating Link) -->
+  <div id="upload-editor-modal" class="modal-backdrop">
+    <div class="preview-box">
+      <div class="preview-header">
+        <strong>Upload HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်</strong>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" id="btn-apply-edited-html" class="btn-primary">Edit ပြီးပြီ (သိမ်းမည်)</button>
+          <button type="button" id="btn-close-upload-editor" class="btn-neu">ပိတ်မည်</button>
+        </div>
+      </div>
+      <iframe id="upload-editor-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
+    </div>
+  </div>
+
   <!-- Full Screen Live Preview Modal -->
   <div id="preview-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" id="preview-open-link-btn" class="btn-neu hidden">Link ဖွင့်မည်</button>
           <button type="button" id="preview-order-btn" class="btn-primary">Order မယ်</button>
           <button type="button" id="close-preview" class="btn-neu">ပိတ်မည်</button>
         </div>
@@ -1045,6 +1119,10 @@
           <input type="text" id="edit-tpl-price" required />
         </div>
         <div class="field">
+          <label for="edit-tpl-owner-email">အဖြေလက်ခံမည့် Gmail</label>
+          <input type="email" id="edit-tpl-owner-email" placeholder="owner@gmail.com" />
+        </div>
+        <div class="field">
           <label for="edit-tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
           <textarea id="edit-tpl-desc" rows="2"></textarea>
         </div>
@@ -1104,7 +1182,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
@@ -1117,6 +1195,7 @@
     };
 
     const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const PUBLIC_BASE_URL = "https://epostcardmm.github.io";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1134,6 +1213,10 @@
     let currentSiteLogo = "";
     let currentSiteName = "Epostcard MM";
 
+    // Upload & Inline Edit State
+    let rawUploadedHtml = "";
+    let editedUploadedHtml = "";
+
     // Elements
     const adminPanelWrap = document.getElementById("admin-panel-wrap");
     const adminDynamicBar = document.getElementById("admin-dynamic-bar");
@@ -1150,8 +1233,81 @@
     const searchInputEl = document.getElementById("search-input");
     const tgStatusEl = document.getElementById("tg-status");
     const brandingStatusEl = document.getElementById("branding-status");
+    const generatedLinkBox = document.getElementById("generated-link-box");
+    const generatedLinkInput = document.getElementById("generated-link-input");
+    const tplFileInput = document.getElementById("tpl-file");
+    const btnOpenFileEditor = document.getElementById("btn-open-file-editor");
+    const editedStatusPill = document.getElementById("edited-status-pill");
+    const uploadEditorModal = document.getElementById("upload-editor-modal");
+    const uploadEditorFrame = document.getElementById("upload-editor-frame");
 
-    // Toast Helper (replaces alert)
+    // Helper: Generate clean short slug or sanitize custom slug
+    function generateShortSlug(length = 7) {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      let out = "";
+      for (let i = 0; i < length; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function sanitizeSlug(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function buildPublicUrl(slug) {
+      return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
+    }
+
+    // Fallback cleaner if file wasn't exported via getSelfEditedHTML()
+    function cleanUploadedHtml(rawHtml) {
+      try {
+        const parser = new DOMParser();
+        const parsedDoc = parser.parseFromString(rawHtml, "text/html");
+        parsedDoc.documentElement.setAttribute("data-published", "true");
+
+        parsedDoc.querySelectorAll('[data-editor-only="true"]').forEach((el) => el.remove());
+
+        if (parsedDoc.body) {
+          parsedDoc.body.classList.remove("edit-mode");
+          parsedDoc.body.classList.add("published-mode");
+        }
+
+        parsedDoc.querySelectorAll("[contenteditable]").forEach((el) => {
+          el.removeAttribute("contenteditable");
+        });
+
+        const p1 = parsedDoc.getElementById("page1");
+        const p2 = parsedDoc.getElementById("page2");
+        if (p1) p1.style.display = "flex";
+        if (p2) p2.style.display = "none";
+
+        return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
+      } catch (err) {
+        return rawHtml;
+      }
+    }
+
+    async function copyText(text, successMsg = "Link ကို Copy ကူးပြီးပါပြီ!") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg, "success");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(successMsg, "success");
+      }
+    }
+
+    // Toast Helper
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -1165,7 +1321,7 @@
       }, 3200);
     }
 
-    // Confirm Modal Helper (replaces confirm)
+    // Confirm Modal Helper
     function askConfirm(message) {
       return new Promise((resolve) => {
         const modal = document.getElementById("confirm-modal");
@@ -1184,6 +1340,60 @@
         document.getElementById("confirm-cancel").addEventListener("click", onCancel);
       });
     }
+
+    // Upload File Selection & Live Editor Modal
+    tplFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      rawUploadedHtml = "";
+      editedUploadedHtml = "";
+      editedStatusPill.classList.add("hidden");
+
+      if (!file) {
+        btnOpenFileEditor.classList.add("hidden");
+        return;
+      }
+
+      if (file.size > 900 * 1024) {
+        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။", "error");
+        e.target.value = "";
+        btnOpenFileEditor.classList.add("hidden");
+        return;
+      }
+
+      rawUploadedHtml = await file.text();
+      btnOpenFileEditor.classList.remove("hidden");
+      openUploadEditor(rawUploadedHtml);
+    });
+
+    function openUploadEditor(htmlStr) {
+      if (!htmlStr) return;
+      uploadEditorFrame.srcdoc = htmlStr;
+      uploadEditorModal.classList.add("open");
+    }
+
+    btnOpenFileEditor.addEventListener("click", () => {
+      openUploadEditor(editedUploadedHtml || rawUploadedHtml);
+    });
+
+    document.getElementById("btn-close-upload-editor").addEventListener("click", () => {
+      uploadEditorModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-apply-edited-html").addEventListener("click", () => {
+      try {
+        const win = uploadEditorFrame.contentWindow;
+        if (win && typeof win.getSelfEditedHTML === "function") {
+          editedUploadedHtml = win.getSelfEditedHTML();
+        } else if (uploadEditorFrame.contentDocument) {
+          editedUploadedHtml = cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
+        }
+        editedStatusPill.classList.remove("hidden");
+        uploadEditorModal.classList.remove("open");
+        showToast("Edit လုပ်ထားသော HTML ကို သိမ်းဆည်းပြီးပါပြီ — Upload တင်ပြီး Link ထုတ်နိုင်ပါပြီ!", "success");
+      } catch (err) {
+        showToast("Editor Error: " + err.message, "error");
+      }
+    });
 
     // Admin Panel Tab & Dynamic Bar Logic
     function setAdminPanelOpen(open, tabId = null) {
@@ -1217,6 +1427,16 @@
     document.getElementById("dyn-upload-plus").addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
     document.getElementById("dyn-branding").addEventListener("click", () => setAdminPanelOpen(true, "tab-branding"));
     document.getElementById("dyn-telegram").addEventListener("click", () => setAdminPanelOpen(true, "tab-telegram"));
+
+    // Generated Link Box Buttons
+    document.getElementById("btn-copy-generated-link").addEventListener("click", () => {
+      const url = generatedLinkInput.value;
+      if (url) copyText(url);
+    });
+    document.getElementById("btn-open-generated-link").addEventListener("click", () => {
+      const url = generatedLinkInput.value;
+      if (url) window.open(url, "_blank");
+    });
 
     // Custom Category Toggle (Upload & Edit)
     function bindCategorySelect(selectId, wrapId) {
@@ -1260,7 +1480,14 @@
         userEmailEl.textContent = user.email;
         adminDynamicBar.classList.toggle("hidden", !isAdminUser);
         adminBadge.classList.toggle("hidden", !isAdminUser);
-        if (!isAdminUser) setAdminPanelOpen(false);
+        if (isAdminUser) {
+          const ownerEmailInput = document.getElementById("tpl-owner-email");
+          if (ownerEmailInput && !ownerEmailInput.value) {
+            ownerEmailInput.value = user.email;
+          }
+        } else {
+          setAdminPanelOpen(false);
+        }
 
         if (pendingOrderAfterLogin) {
           const tpl = pendingOrderAfterLogin;
@@ -1331,7 +1558,6 @@
       }
     }
 
-    // Resize uploaded logo image cleanly to keep Firestore doc small
     function compressLogoFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1467,7 +1693,7 @@
       }
     });
 
-    // Upload New HTML Template
+    // Upload New (or Edited) HTML Template & Generate Direct Link
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdminUser) return;
@@ -1476,37 +1702,67 @@
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
       const price = document.getElementById("tpl-price").value.trim();
       const desc = document.getElementById("tpl-desc").value.trim();
-      const file = document.getElementById("tpl-file").files[0];
+      const rawSlug = document.getElementById("tpl-slug").value.trim();
+      const ownerEmail = (document.getElementById("tpl-owner-email").value.trim() || ADMIN_EMAIL).toLowerCase();
+      const file = tplFileInput.files[0];
 
-      if (!file) return;
-      if (file.size > 900 * 1024) {
-        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။", "error");
-        return;
-      }
+      if (!file && !editedUploadedHtml && !rawUploadedHtml) return;
 
       const btnUpload = document.getElementById("btn-upload");
       btnUpload.disabled = true;
-      btnUpload.textContent = "တင်နေပါသည်...";
+      btnUpload.textContent = "Link ထုတ်နေပါသည်...";
 
       try {
-        const htmlContent = await file.text();
-        await addDoc(collection(db, "templates"), {
+        let htmlContent = editedUploadedHtml;
+        if (!htmlContent) {
+          const sourceHtml = rawUploadedHtml || (await file.text());
+          htmlContent = cleanUploadedHtml(sourceHtml);
+        }
+
+        let slug = rawSlug ? sanitizeSlug(rawSlug) : generateShortSlug(7);
+        if (!slug) slug = generateShortSlug(7);
+
+        const existingSnap = await getDoc(doc(db, "templates", slug));
+        if (existingSnap.exists()) {
+          if (rawSlug) {
+            showToast(`"${slug}" Link Slug ရှိပြီးသားဖြစ်နေပါသည်။ အခြားအမည်ပြောင်းထည့်ပါ။`, "error");
+            return;
+          }
+          slug = `${slug}-${generateShortSlug(3)}`;
+        }
+
+        const publicUrl = buildPublicUrl(slug);
+
+        await setDoc(doc(db, "templates", slug), {
           title,
           category,
           price,
           desc,
+          slug,
+          publicUrl,
+          ownerEmail,
           htmlContent,
           createdAt: serverTimestamp()
         });
+
         e.target.reset();
+        rawUploadedHtml = "";
+        editedUploadedHtml = "";
+        btnOpenFileEditor.classList.add("hidden");
+        editedStatusPill.classList.add("hidden");
+        document.getElementById("tpl-owner-email").value = currentUser ? currentUser.email : ADMIN_EMAIL;
         document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
-        showToast("Template အသစ်တင်ပြီးပါပြီ!", "success");
+
+        generatedLinkInput.value = publicUrl;
+        generatedLinkBox.classList.remove("hidden");
+
+        await copyText(publicUrl, "Edit ပြီးသား Link ကို Copy ကူးပြီးပါပြီ!");
         await loadTemplates();
       } catch (err) {
         showToast("Upload Error: " + err.message, "error");
       } finally {
         btnUpload.disabled = false;
-        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload တင်မည်`;
+        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload တင်ပြီး Link ထုတ်မည်`;
       }
     });
 
@@ -1520,8 +1776,12 @@
         allTemplates = [];
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
+          const slug = data.slug || docSnap.id;
           allTemplates.push({
             id: docSnap.id,
+            slug,
+            publicUrl: data.publicUrl || buildPublicUrl(slug),
+            ownerEmail: data.ownerEmail || ADMIN_EMAIL,
             title: data.title || "Untitled",
             category: data.category || "Other",
             price: data.price || "",
@@ -1608,6 +1868,9 @@
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
               ${isAdminUser ? `
+                <button type="button" class="btn-neu btn-icon btn-copy-link" title="Link Copy ကူးမည် (${escapeAttr(tpl.publicUrl)})">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </button>
                 <button type="button" class="btn-neu btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </button>
@@ -1625,6 +1888,7 @@
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
 
         if (isAdminUser) {
+          card.querySelector(".btn-copy-link").addEventListener("click", () => copyText(tpl.publicUrl));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
             const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
@@ -1651,6 +1915,7 @@
       document.getElementById("edit-tpl-id").value = tpl.id;
       document.getElementById("edit-tpl-title").value = tpl.title;
       document.getElementById("edit-tpl-price").value = tpl.price;
+      document.getElementById("edit-tpl-owner-email").value = tpl.ownerEmail || ADMIN_EMAIL;
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
       document.getElementById("edit-tpl-file").value = "";
 
@@ -1686,6 +1951,7 @@
       const title = document.getElementById("edit-tpl-title").value.trim();
       const category = resolveCategoryValue("edit-tpl-category-select", "edit-tpl-category-custom");
       const price = document.getElementById("edit-tpl-price").value.trim();
+      const ownerEmail = (document.getElementById("edit-tpl-owner-email").value.trim() || ADMIN_EMAIL).toLowerCase();
       const desc = document.getElementById("edit-tpl-desc").value.trim();
       const file = document.getElementById("edit-tpl-file").files[0];
 
@@ -1703,11 +1969,12 @@
           title,
           category,
           price,
+          ownerEmail,
           desc,
           updatedAt: serverTimestamp()
         };
         if (file) {
-          payload.htmlContent = await file.text();
+          payload.htmlContent = cleanUploadedHtml(await file.text());
         }
         await updateDoc(doc(db, "templates", id), payload);
         closeEditModal();
@@ -1724,13 +1991,21 @@
     // Full Screen Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
+    const previewOpenLinkBtn = document.getElementById("preview-open-link-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
+      previewOpenLinkBtn.classList.toggle("hidden", !isAdminUser);
       previewModal.classList.add("open");
     }
+
+    previewOpenLinkBtn.addEventListener("click", () => {
+      if (selectedTemplate && selectedTemplate.publicUrl) {
+        window.open(selectedTemplate.publicUrl, "_blank");
+      }
+    });
 
     document.getElementById("close-preview").addEventListener("click", () => {
       previewModal.classList.remove("open");
@@ -1779,6 +2054,7 @@
         `📌 Template: ${selectedTemplate.title}\n` +
         `🏷️ Category: ${selectedTemplate.category}\n` +
         `💰 Price: ${selectedTemplate.price}\n` +
+        `🔗 Link: ${selectedTemplate.publicUrl}\n` +
         `📧 Gmail: ${currentUser.email}\n` +
         `📝 Note: ${note}`;
 
