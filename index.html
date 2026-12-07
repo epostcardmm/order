@@ -29,8 +29,6 @@
       --success-soft: rgba(16, 185, 129, 0.14);
       --warn: #b45309;
       --warn-soft: rgba(245, 158, 11, 0.14);
-      --pink: #db2777;
-      --pink-soft: rgba(219, 39, 119, 0.12);
       --radius: 20px;
     }
 
@@ -131,47 +129,13 @@
       color: var(--text-muted);
       font-weight: 600;
       display: none;
-      max-width: 160px;
+      max-width: 180px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    @media (min-width: 760px) {
+    @media (min-width: 680px) {
       .user-email { display: inline-block; }
-    }
-
-    /* Message Box Button & Badge */
-    .btn-msg-box {
-      position: relative;
-      background: var(--surface);
-      color: var(--pink);
-      box-shadow: var(--neu-out-sm);
-      border: var(--border-soft);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .btn-msg-box:hover {
-      background: var(--surface-soft);
-    }
-    .msg-badge {
-      background: linear-gradient(135deg, #ec4899, #e11d48);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
-    }
-    @media (max-width: 520px) {
-      .msg-btn-label { display: none; }
-      .btn-msg-box { padding: 8px 10px; }
     }
 
     /* Neumorphic Buttons */
@@ -456,7 +420,7 @@
       margin-left: 3px;
     }
 
-    /* Responsive Template Grid */
+    /* Responsive Template Grid (Compact Preview Size!) */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -735,91 +699,72 @@
     }
     .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
 
-    /* Message Box Items */
-    .msg-list {
+    /* Crush Answers Button & Cards */
+    .answers-btn {
+      position: relative;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+    .answers-badge {
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .answers-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-top: 8px;
     }
-    .msg-item {
+    .answer-item {
       background: var(--surface);
       box-shadow: var(--neu-out-sm);
       border: var(--border-soft);
-      border-left: 4px solid var(--warn);
       border-radius: 16px;
-      padding: 13px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-    .msg-item.is-yes {
-      border-left-color: var(--pink);
-    }
-    .msg-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
     }
-    .msg-status-pill {
-      font-size: 0.72rem;
+    .answer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .answer-title {
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .msg-status-yes {
-      background: var(--pink-soft);
-      color: var(--pink);
-    }
-    .msg-status-no {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-    .msg-tpl-name {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.92rem;
       color: var(--accent);
     }
-    .msg-body-text {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.45;
+    .answer-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
-    .msg-meta-row {
+    .answer-body {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--surface-soft);
+      box-shadow: var(--neu-in);
+      padding: 10px 12px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .answer-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .msg-empty {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      background: var(--surface);
-      box-shadow: var(--neu-in);
-      border-radius: 16px;
-    }
-
-    /* Fullscreen Shared Card View */
-    #shared-view-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: #fff;
-      display: none;
-    }
-    #shared-view-overlay.open {
-      display: block;
-    }
-    #shared-view-frame {
-      width: 100%;
-      height: 100%;
-      border: none;
     }
 
     /* Toast Notification */
@@ -827,7 +772,7 @@
       position: fixed;
       top: 72px;
       right: 16px;
-      z-index: 95;
+      z-index: 80;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -867,10 +812,10 @@
     </div>
     <div class="user-area">
       <span id="user-email" class="user-email"></span>
-      <button type="button" id="btn-message-box" class="btn-msg-box hidden" title="Message Box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span class="msg-btn-label">Message Box</span>
-        <span id="msg-count-badge" class="msg-badge hidden">0</span>
+      <button type="button" id="btn-answers" class="btn-neu answers-btn hidden" title="Crush အဖြေများကြည့်ရန်">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>အဖြေများ</span>
+        <span id="answers-count" class="answers-badge">0</span>
       </button>
       <button id="btn-login" class="btn-primary">Gmail Login</button>
       <button id="btn-logout" class="btn-neu hidden">Logout</button>
@@ -1026,36 +971,12 @@
     </button>
   </div>
 
-  <!-- Message Box Modal (Gmail Logged-in User) -->
-  <div id="message-box-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width: 540px;">
-      <div class="modal-head">
-        <h3>💌 Message Box</h3>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" id="refresh-msg-box" class="btn-neu btn-icon" title="ပြန်စစ်မည်">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-          </button>
-          <button type="button" id="close-msg-box" class="btn-neu btn-icon" title="ပိတ်မည်">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">
-        Crush Template ထဲမှ နှိပ်ခဲ့သော အဖြေများနှင့် "ဟင့်အင်" နှိပ်ခဲ့သည့် အကြိမ်အရေအတွက်များ ဤနေရာတွင် ဝင်ရောက်ပါမည်။
-      </p>
-      <div id="message-box-list" class="msg-list">
-        <div class="msg-empty">Loading messages...</div>
-      </div>
-    </div>
-  </div>
-
   <!-- Full Screen Live Preview Modal -->
   <div id="preview-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="preview-share-btn" class="btn-neu hidden" title="Crush ဆီပို့ရန် Link ကူးမည်">Share Link</button>
           <button type="button" id="preview-order-btn" class="btn-primary">Order မယ်</button>
           <button type="button" id="close-preview" class="btn-neu">ပိတ်မည်</button>
         </div>
@@ -1153,9 +1074,27 @@
     </div>
   </div>
 
-  <!-- Fullscreen Shared View Overlay (when opened with ?tpl=...&owner=...) -->
-  <div id="shared-view-overlay">
-    <iframe id="shared-view-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+  <!-- Crush Answers Modal (Matched by Logged-in Gmail) -->
+  <div id="answers-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h3>ဝင်ရောက်ထားသော အဖြေများ</h3>
+          <p id="answers-owner-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-refresh-answers" class="btn-neu btn-icon" title="ပြန်စစ်မည်">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button type="button" id="close-answers-x" class="btn-neu btn-icon" title="ပိတ်မည်">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="answers-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Container -->
@@ -1195,12 +1134,6 @@
     let currentSiteLogo = "";
     let currentSiteName = "Epostcard MM";
 
-    // URL Shared View params (?tpl=...&owner=...)
-    const urlParams = new URLSearchParams(window.location.search);
-    const sharedTplId = urlParams.get("tpl");
-    const sharedOwnerUid = urlParams.get("owner");
-    let sharedTemplateTitle = "Crush Card";
-
     // Elements
     const adminPanelWrap = document.getElementById("admin-panel-wrap");
     const adminDynamicBar = document.getElementById("admin-dynamic-bar");
@@ -1210,17 +1143,15 @@
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
     const btnLogout = document.getElementById("btn-logout");
-    const btnMessageBox = document.getElementById("btn-message-box");
-    const msgCountBadge = document.getElementById("msg-count-badge");
-    const messageBoxModal = document.getElementById("message-box-modal");
-    const messageBoxList = document.getElementById("message-box-list");
+    const btnAnswers = document.getElementById("btn-answers");
+    const answersCountEl = document.getElementById("answers-count");
     const templateListEl = document.getElementById("template-list");
     const categoryBarEl = document.getElementById("category-bar");
     const searchInputEl = document.getElementById("search-input");
     const tgStatusEl = document.getElementById("tg-status");
     const brandingStatusEl = document.getElementById("branding-status");
 
-    // Toast Helper
+    // Toast Helper (replaces alert)
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -1234,7 +1165,7 @@
       }, 3200);
     }
 
-    // Confirm Modal Helper
+    // Confirm Modal Helper (replaces confirm)
     function askConfirm(message) {
       return new Promise((resolve) => {
         const modal = document.getElementById("confirm-modal");
@@ -1253,155 +1184,6 @@
         document.getElementById("confirm-cancel").addEventListener("click", onCancel);
       });
     }
-
-    // Check Shared View Mode (?tpl=...&owner=...)
-    async function initSharedViewIfNeeded() {
-      if (!sharedTplId) return false;
-      try {
-        const snap = await getDoc(doc(db, "templates", sharedTplId));
-        if (snap.exists()) {
-          const data = snap.data();
-          sharedTemplateTitle = data.title || "Crush Card";
-          document.title = sharedTemplateTitle;
-          document.getElementById("shared-view-frame").srcdoc = data.htmlContent || "";
-          document.getElementById("shared-view-overlay").classList.add("open");
-          return true;
-        }
-      } catch (err) {
-        console.error("Shared view load error:", err);
-      }
-      return false;
-    }
-
-    // Listen for CRUSH_RESPONSE from Crush 0.2 .html iframe
-    window.addEventListener("message", async (event) => {
-      const data = event.data;
-      if (!data || data.type !== "CRUSH_RESPONSE") return;
-
-      const targetOwnerUid = sharedOwnerUid || (currentUser ? currentUser.uid : null);
-      if (!targetOwnerUid) {
-        showToast("Gmail Login ဝင်ထားမှ Message Box ထဲသို့ စာဝင်မည်ဖြစ်ပါသည်။", "error");
-        return;
-      }
-
-      const tplId = sharedTplId || (selectedTemplate ? selectedTemplate.id : "crush_card");
-      const tplTitle = sharedTplId ? sharedTemplateTitle : (selectedTemplate ? selectedTemplate.title : "Crush Template");
-      const docId = `${targetOwnerUid}_${data.sessionId}`;
-
-      try {
-        await setDoc(doc(db, "crush_messages", docId), {
-          ownerUid: targetOwnerUid,
-          templateId: tplId,
-          templateTitle: tplTitle,
-          sessionId: data.sessionId,
-          action: data.action,
-          clickedText: data.clickedText || "",
-          message: data.message || "",
-          noClickCount: Number(data.noClickCount || 0),
-          dateText: data.date || new Date().toLocaleString(),
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        if (currentUser && currentUser.uid === targetOwnerUid) {
-          await loadCrushMessages();
-          if (data.action === "yes") {
-            showToast("💌 Message Box ထဲသို့ 'ချစ်တယ်' စာဝင်လာပါပြီ!", "success");
-          }
-        }
-      } catch (err) {
-        console.error("Save crush message error:", err);
-      }
-    });
-
-    // Load & Render Message Box for Logged-in Gmail User
-    async function loadCrushMessages() {
-      if (!currentUser) return;
-      try {
-        const q = query(
-          collection(db, "crush_messages"),
-          where("ownerUid", "==", currentUser.uid)
-        );
-        const snapshot = await getDocs(q);
-
-        const items = [];
-        snapshot.forEach((docSnap) => {
-          items.push({ id: docSnap.id, ...docSnap.data() });
-        });
-
-        // Sort newest first client-side
-        items.sort((a, b) => {
-          const ta = a.updatedAt && a.updatedAt.toMillis ? a.updatedAt.toMillis() : 0;
-          const tb = b.updatedAt && b.updatedAt.toMillis ? b.updatedAt.toMillis() : 0;
-          return tb - ta;
-        });
-
-        if (items.length > 0) {
-          msgCountBadge.textContent = items.length;
-          msgCountBadge.classList.remove("hidden");
-        } else {
-          msgCountBadge.classList.add("hidden");
-        }
-
-        renderMessageBoxList(items);
-      } catch (err) {
-        messageBoxList.innerHTML = `<div class="msg-empty" style="color:var(--danger);">Message များ ဖတ်မရပါ: ${escapeHtml(err.message)}</div>`;
-      }
-    }
-
-    function renderMessageBoxList(items) {
-      if (!items.length) {
-        messageBoxList.innerHTML = `<div class="msg-empty">Message Box ထဲတွင် စာများ မရှိသေးပါ။</div>`;
-        return;
-      }
-
-      messageBoxList.innerHTML = "";
-      items.forEach((item) => {
-        const isYes = item.action === "yes";
-        const row = document.createElement("div");
-        row.className = `msg-item ${isYes ? "is-yes" : ""}`;
-        row.innerHTML = `
-          <div class="msg-item-head">
-            <span class="msg-status-pill ${isYes ? "msg-status-yes" : "msg-status-no"}">
-              ${isYes ? "❤️ ချစ်တယ်" : "💔 ဟင့်အင်"}
-            </span>
-            <span class="msg-tpl-name">${escapeHtml(item.templateTitle || "Crush Template")}</span>
-          </div>
-          <div class="msg-body-text">${escapeHtml(item.message || "")}</div>
-          <div class="msg-meta-row">
-            <span>🕒 ${escapeHtml(item.dateText || "")}</span>
-            <button type="button" class="btn-danger btn-icon btn-del-msg" style="width:30px; height:30px;" title="စာဖျက်မည်">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-            </button>
-          </div>
-        `;
-
-        row.querySelector(".btn-del-msg").addEventListener("click", async () => {
-          const ok = await askConfirm("ဒီ Message ကို ဖျက်မှာ သေချာပါသလား?");
-          if (!ok) return;
-          try {
-            await deleteDoc(doc(db, "crush_messages", item.id));
-            showToast("Message ကို ဖျက်ပြီးပါပြီ", "success");
-            await loadCrushMessages();
-          } catch (err) {
-            showToast("Delete Error: " + err.message, "error");
-          }
-        });
-
-        messageBoxList.appendChild(row);
-      });
-    }
-
-    btnMessageBox.addEventListener("click", async () => {
-      messageBoxModal.classList.add("open");
-      await loadCrushMessages();
-    });
-    document.getElementById("close-msg-box").addEventListener("click", () => {
-      messageBoxModal.classList.remove("open");
-    });
-    document.getElementById("refresh-msg-box").addEventListener("click", async () => {
-      await loadCrushMessages();
-      showToast("Message Box ကို ပြန်စစ်ပြီးပါပြီ", "success");
-    });
 
     // Admin Panel Tab & Dynamic Bar Logic
     function setAdminPanelOpen(open, tabId = null) {
@@ -1474,13 +1256,11 @@
       if (user) {
         btnLogin.classList.add("hidden");
         btnLogout.classList.remove("hidden");
-        btnMessageBox.classList.remove("hidden");
+        btnAnswers.classList.remove("hidden");
         userEmailEl.textContent = user.email;
         adminDynamicBar.classList.toggle("hidden", !isAdminUser);
         adminBadge.classList.toggle("hidden", !isAdminUser);
         if (!isAdminUser) setAdminPanelOpen(false);
-
-        await loadCrushMessages();
 
         if (pendingOrderAfterLogin) {
           const tpl = pendingOrderAfterLogin;
@@ -1490,22 +1270,20 @@
       } else {
         btnLogin.classList.remove("hidden");
         btnLogout.classList.add("hidden");
-        btnMessageBox.classList.add("hidden");
-        msgCountBadge.classList.add("hidden");
+        btnAnswers.classList.add("hidden");
+        answersCountEl.textContent = "0";
         adminDynamicBar.classList.add("hidden");
         setAdminPanelOpen(false);
         adminBadge.classList.add("hidden");
         userEmailEl.textContent = "";
       }
 
-      const isShared = await initSharedViewIfNeeded();
-      if (!isShared) {
-        await Promise.all([
-          loadBranding(isAdminUser),
-          loadTelegramLink(isAdminUser),
-          loadTemplates()
-        ]);
-      }
+      await Promise.all([
+        loadBranding(isAdminUser),
+        loadTelegramLink(isAdminUser),
+        loadTemplates(),
+        user ? loadCrushAnswers() : Promise.resolve()
+      ]);
     });
 
     // Website Branding (Logo & Name)
@@ -1553,6 +1331,7 @@
       }
     }
 
+    // Resize uploaded logo image cleanly to keep Firestore doc small
     function compressLogoFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1945,27 +1724,13 @@
     // Full Screen Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
-    const previewShareBtn = document.getElementById("preview-share-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
-      previewShareBtn.classList.toggle("hidden", !currentUser);
       previewModal.classList.add("open");
     }
-
-    previewShareBtn.addEventListener("click", async () => {
-      if (!selectedTemplate || !currentUser) return;
-      const base = window.location.origin + window.location.pathname;
-      const shareUrl = `${base}?tpl=${encodeURIComponent(selectedTemplate.id)}&owner=${encodeURIComponent(currentUser.uid)}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast("Share Link ကို Copy ကူးပြီးပါပြီ! Crush နှိပ်သမျှ Message Box ထဲဝင်ပါမည်။", "success");
-      } catch {
-        showToast("Link: " + shareUrl, "info");
-      }
-    });
 
     document.getElementById("close-preview").addEventListener("click", () => {
       previewModal.classList.remove("open");
@@ -2022,6 +1787,98 @@
       e.target.reset();
       window.open(targetUrl, "_blank");
     });
+
+    // Crush Answers (Matched by Logged-in Gmail)
+    const answersModal = document.getElementById("answers-modal");
+    const answersListEl = document.getElementById("answers-list");
+
+    btnAnswers.addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("answers-owner-email").textContent = `Gmail: ${currentUser.email}`;
+      answersModal.classList.add("open");
+      await loadCrushAnswers();
+    });
+
+    document.getElementById("close-answers-x").addEventListener("click", () => {
+      answersModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-refresh-answers").addEventListener("click", async () => {
+      await loadCrushAnswers();
+      showToast("အဖြေများကို ပြန်လည်စစ်ဆေးပြီးပါပြီ", "success");
+    });
+
+    async function loadCrushAnswers() {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">အဖြေများ ရှာဖွေနေပါသည်...</p>`;
+
+      try {
+        const q = query(collection(db, "crush_answers"), where("ownerEmail", "==", myEmail));
+        const snap = await getDocs(q);
+
+        const items = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          items.push({ id: d.id, ...data });
+        });
+
+        items.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        answersCountEl.textContent = String(items.length);
+
+        if (items.length === 0) {
+          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">ဤ Gmail (${escapeHtml(currentUser.email)}) အတွက် ဝင်ရောက်ထားသော အဖြေများ မရှိသေးပါ။</p>`;
+          return;
+        }
+
+        answersListEl.innerHTML = "";
+        items.forEach((item) => {
+          const timeStr = item.createdAt && item.createdAt.toDate
+            ? item.createdAt.toDate().toLocaleString()
+            : (item.timeText || "Just now");
+          const cardTitle = item.cardTitle || "Crush Card";
+          const answerBody = item.answer || item.message || "အဖြေပေးပြီးပါပြီ";
+          const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
+
+          const el = document.createElement("div");
+          el.className = "answer-item";
+          el.innerHTML = `
+            <div class="answer-top">
+              <span class="answer-title">${escapeHtml(cardTitle)}</span>
+              <span class="answer-time">${escapeHtml(timeStr)}</span>
+            </div>
+            <div class="answer-body">${escapeHtml(answerBody)}</div>
+            <div class="answer-foot">
+              <span>${escapeHtml(senderInfo)}</span>
+              <button type="button" class="btn-danger btn-icon btn-del-ans" title="ဖျက်မည်">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          `;
+
+          el.querySelector(".btn-del-ans").addEventListener("click", async () => {
+            const ok = await askConfirm("ဤအဖြေကို ဖျက်မှာ သေချာပါသလား?");
+            if (!ok) return;
+            try {
+              await deleteDoc(doc(db, "crush_answers", item.id));
+              showToast("အဖြေကို ဖျက်ပြီးပါပြီ", "success");
+              await loadCrushAnswers();
+            } catch (err) {
+              showToast("Delete Error: " + err.message, "error");
+            }
+          });
+
+          answersListEl.appendChild(el);
+        });
+      } catch (err) {
+        answersListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, (m) => ({
