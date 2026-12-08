@@ -1225,13 +1225,30 @@
           </form>
         </div>
 
-        <!-- Pane 5: Telegram Info Settings -->
+        <!-- Pane 5: Telegram Info & Bot Settings -->
         <div id="tab-telegram" class="owner-tab-pane">
           <form id="telegram-form">
-            <div class="field">
-              <input type="text" id="tg-link" placeholder="@username or https://t.me/username" required />
+            <div class="form-grid">
+              <div class="field">
+                <label for="tg-link">Order Telegram Link</label>
+                <input type="text" id="tg-link" placeholder="@username or https://t.me/username" required />
+              </div>
+              <div class="field">
+                <label for="tg-chat-id">Bot Chat ID</label>
+                <input type="text" id="tg-chat-id" placeholder="e.g. 123456789" />
+              </div>
+              <div class="field">
+                <label for="tg-bot-token">Telegram Bot Token (API)</label>
+                <input type="password" id="tg-bot-token" placeholder="123456:ABC-DEF..." />
+              </div>
+              <div class="field">
+                <label for="tg-bot-proxy">Bot API Proxy URL (Optional)</label>
+                <input type="text" id="tg-bot-proxy" placeholder="https://api.telegram.org" />
+              </div>
             </div>
-            <button type="submit" id="btn-save-tg" class="btn-primary">Save Telegram Info</button>
+            <div class="upload-actions-row">
+              <button type="submit" id="btn-save-tg" class="btn-primary">Save Telegram Info</button>
+            </div>
           </form>
         </div>
       </div>
@@ -1595,6 +1612,9 @@
     let selectedTemplate = null;
     let pendingActionAfterLogin = null;
     let ownerTelegramUrl = "";
+    let tgBotToken = "";
+    let tgChatId = "";
+    let tgBotProxy = "https://api.telegram.org";
     let currentSiteLogo = "";
     let currentSiteName = "EPOSTCARDMM";
 
@@ -2120,6 +2140,13 @@
             await loadMyDrafts();
           }
 
+          await sendTelegramApprovalNotification({
+            title: titleVal,
+            requesterEmail: ownerEmailVal,
+            slug,
+            publicUrl
+          });
+
           uploadEditorModal.classList.remove("open");
           showToast("Approval requested! Check My Profile -> My Link once approved.", "success");
           await loadMyLinkRequests();
@@ -2270,6 +2297,9 @@
         user ? loadMyDrafts() : Promise.resolve(),
         isOwnerUser ? loadAllLinkRequests() : Promise.resolve()
       ]);
+      if (isOwnerUser) {
+        await handleTelegramUrlAction();
+      }
     });
 
     // Website Branding (Logo & Name)
@@ -2406,10 +2436,17 @@
       try {
         const snap = await getDoc(doc(db, "settings", "telegram"));
         if (snap.exists()) {
-          const rawLink = snap.data().teleLink || "";
+          const d = snap.data();
+          const rawLink = d.teleLink || "";
           ownerTelegramUrl = formatTelegramUrl(rawLink);
+          tgBotToken = (d.botToken || "").trim();
+          tgChatId = (d.chatId || "").trim();
+          tgBotProxy = (d.botProxy || "https://api.telegram.org").trim().replace(/\/+$/, "");
           if (isOwner) {
             document.getElementById("tg-link").value = rawLink;
+            document.getElementById("tg-bot-token").value = tgBotToken;
+            document.getElementById("tg-chat-id").value = tgChatId;
+            document.getElementById("tg-bot-proxy").value = d.botProxy || "";
           }
         }
       } catch (err) {
@@ -2422,6 +2459,9 @@
       if (!isOwnerUser) return;
 
       const rawLink = document.getElementById("tg-link").value.trim();
+      const botTokenVal = document.getElementById("tg-bot-token").value.trim();
+      const chatIdVal = document.getElementById("tg-chat-id").value.trim();
+      const botProxyVal = document.getElementById("tg-bot-proxy").value.trim().replace(/\/+$/, "");
       const btnSave = document.getElementById("btn-save-tg");
       btnSave.disabled = true;
       btnSave.textContent = "Saving...";
@@ -2429,10 +2469,16 @@
       try {
         await setDoc(doc(db, "settings", "telegram"), {
           teleLink: rawLink,
+          botToken: botTokenVal,
+          chatId: chatIdVal,
+          botProxy: botProxyVal,
           updatedAt: serverTimestamp()
         });
         ownerTelegramUrl = formatTelegramUrl(rawLink);
-        showToast("Telegram Info saved!", "success");
+        tgBotToken = botTokenVal;
+        tgChatId = chatIdVal;
+        tgBotProxy = botProxyVal || "https://api.telegram.org";
+        showToast("Telegram & Bot Info saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
@@ -2440,6 +2486,94 @@
         btnSave.textContent = "Save Telegram Info";
       }
     });
+
+    async function sendTelegramApprovalNotification({ title, requesterEmail, slug, publicUrl }) {
+      if (!tgBotToken || !tgChatId) return;
+      const baseAppUrl = `${window.location.origin}${window.location.pathname}`;
+      const approveUrl = `${baseAppUrl}?approve=${encodeURIComponent(slug)}`;
+      const rejectUrl = `${baseAppUrl}?reject=${encodeURIComponent(slug)}`;
+      const msgText =
+        `🔔 <b>New Link Approval Request</b>\n\n` +
+        `📌 <b>Title:</b> ${escapeHtml(title)}\n` +
+        `📧 <b>User:</b> ${escapeHtml(requesterEmail)}\n` +
+        `🆔 <b>Slug:</b> <code>${escapeHtml(slug)}</code>\n` +
+        `🔗 <b>Target Link:</b> ${escapeHtml(publicUrl)}`;
+
+      try {
+        await fetch(`${tgBotProxy}/bot${tgBotToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: tgChatId,
+            text: msgText,
+            parse_mode: "HTML",
+            reply_markup: {
+              inline_keyboard: [[
+                { text: "✅ Approve", url: approveUrl },
+                { text: "❌ Reject", url: rejectUrl }
+              ]]
+            }
+          })
+        });
+      } catch (err) {
+        console.error("Telegram bot notify failed:", err);
+      }
+    }
+
+    async function handleTelegramUrlAction() {
+      if (!isOwnerUser) return;
+      const params = new URLSearchParams(window.location.search);
+      const approveSlug = params.get("approve");
+      const rejectSlug = params.get("reject");
+      if (!approveSlug && !rejectSlug) return;
+
+      const targetSlug = (approveSlug || rejectSlug).trim();
+      window.history.replaceState(null, "", window.location.pathname);
+
+      try {
+        const reqRef = doc(db, "link_requests", targetSlug);
+        const reqSnap = await getDoc(reqRef);
+        if (!reqSnap.exists()) {
+          showToast(`Request "${targetSlug}" not found.`, "error");
+          return;
+        }
+        const req = reqSnap.data();
+
+        if (approveSlug) {
+          const reqHtml = req.isChunked
+            ? (await resolveDocHtml("link_requests", targetSlug, req)).htmlContent
+            : (req.htmlContent || "");
+          const publicUrl = req.publicUrl || buildPublicUrl(targetSlug);
+          await saveDocWithChunks("templates", targetSlug, {
+            title: req.title || "EPOSTCARDMM",
+            category: req.category || "Other",
+            price: req.price || "",
+            desc: req.desc || "",
+            slug: targetSlug,
+            publicUrl,
+            ownerEmail: (req.ownerEmail || req.requesterEmail || OWNER_EMAIL).toLowerCase(),
+            isPublishedLink: true,
+            createdAt: serverTimestamp()
+          }, reqHtml);
+          await updateDoc(reqRef, {
+            status: "approved",
+            publicUrl,
+            updatedAt: serverTimestamp()
+          });
+          showToast(`Approved "${req.title || targetSlug}"!`, "success");
+        } else {
+          await updateDoc(reqRef, {
+            status: "rejected",
+            updatedAt: serverTimestamp()
+          });
+          await deleteDoc(doc(db, "templates", targetSlug)).catch(() => {});
+          showToast(`Rejected "${req.title || targetSlug}".`, "info");
+        }
+        await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+      } catch (err) {
+        showToast("Bot Action Error: " + err.message, "error");
+      }
+    }
 
     // Upload Template (Owner Only)
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
