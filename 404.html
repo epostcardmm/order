@@ -6,7 +6,7 @@
   <title>EPOSTCARDMM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -33,65 +33,57 @@
       padding: 24px;
       text-align: center;
       color: #0f172a;
+      gap: 14px;
     }
-    .state-card {
-      width: 100%;
-      max-width: 420px;
+    .wave-brand {
+      display: inline-flex;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 1.65rem;
+      letter-spacing: 0.06em;
+    }
+    .wave-brand span {
+      display: inline-block;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: waveFloat 1.4s ease-in-out infinite;
+    }
+    .wave-brand span:nth-child(1) { animation-delay: 0.00s; }
+    .wave-brand span:nth-child(2) { animation-delay: 0.07s; }
+    .wave-brand span:nth-child(3) { animation-delay: 0.14s; }
+    .wave-brand span:nth-child(4) { animation-delay: 0.21s; }
+    .wave-brand span:nth-child(5) { animation-delay: 0.28s; }
+    .wave-brand span:nth-child(6) { animation-delay: 0.35s; }
+    .wave-brand span:nth-child(7) { animation-delay: 0.42s; }
+    .wave-brand span:nth-child(8) { animation-delay: 0.49s; }
+    .wave-brand span:nth-child(9) { animation-delay: 0.56s; }
+    .wave-brand span:nth-child(10) { animation-delay: 0.63s; }
+    .wave-brand span:nth-child(11) { animation-delay: 0.70s; }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .error-card {
       background: #e6f0fa;
+      box-shadow: 8px 8px 18px rgba(163, 189, 218, 0.58), -8px -8px 18px rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 26px;
-      padding: 32px 24px;
-      box-shadow: 10px 10px 24px rgba(163, 189, 218, 0.58), -10px -10px 24px rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      padding: 32px 26px;
+      max-width: 400px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
-    .wave-brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #0284c7;
-    }
-    .wave-brand span {
-      display: inline-block;
-      animation: waveFloat 1.5s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.08s);
-    }
-    @keyframes waveFloat {
-      0%, 100% { transform: translateY(0px); color: #0ea5e9; }
-      50% { transform: translateY(-7px); color: #2563eb; }
-    }
-    .status-badge {
+    .status-tag {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(14, 165, 233, 0.14);
-      color: #0369a1;
-    }
-    .status-badge.warn {
-      background: rgba(245, 158, 11, 0.15);
-      color: #b45309;
-    }
-    .status-badge.error {
-      background: rgba(239, 68, 68, 0.14);
-      color: #dc2626;
-    }
-    .state-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .muted {
-      color: #475569;
-      font-size: 0.9rem;
-      max-width: 340px;
-      line-height: 1.55;
     }
     .btn-home {
       margin-top: 6px;
@@ -102,48 +94,32 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 4px 4px 14px rgba(37, 99, 235, 0.3), -3px -3px 10px rgba(255, 255, 255, 0.8);
-      transition: transform 0.18s ease;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     }
-    .btn-home:active {
-      transform: scale(0.96);
+    .muted {
+      color: #475569;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
   </style>
 </head>
 <body>
-  <!-- Loading Phase -->
   <div id="loading-screen" class="state-screen">
-    <div class="state-card">
-      <div class="wave-brand" aria-label="EPOSTCARDMM">
-        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
-      </div>
-      <p class="muted">Loading Please Wait...</p>
+    <div class="wave-brand" aria-label="EPOSTCARDMM">
+      <span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span>
     </div>
+    <p class="muted" style="font-weight:600;">Loading Please Wait...</p>
   </div>
 
-  <!-- Pending Approval Phase -->
-  <div id="pending-screen" class="state-screen" style="display:none;">
-    <div class="state-card">
-      <div class="wave-brand" aria-label="EPOSTCARDMM">
-        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
-      </div>
-      <span class="status-badge warn">Pending Approval</span>
-      <h2 class="state-title">Link Not Active Yet</h2>
-      <p class="muted">This card is waiting for owner approval. Please check back again once it has been approved.</p>
-      <a class="btn-home" id="pending-home-link" href="/order/">Back to Home</a>
-    </div>
-  </div>
-
-  <!-- 404 Error Phase -->
   <div id="error-screen" class="state-screen" style="display:none;">
-    <div class="state-card">
+    <div class="error-card">
       <div class="wave-brand" aria-label="EPOSTCARDMM">
-        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+        <span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span>
       </div>
-      <span class="status-badge error">404 Not Found</span>
-      <h2 class="state-title">Link Not Found</h2>
-      <p class="muted" id="error-msg">This link does not exist, may have been removed, or the address is incorrect.</p>
-      <a class="btn-home" id="error-home-link" href="/order/">Back to Home</a>
+      <span class="status-tag">Pending Approval or Not Found</span>
+      <h2 style="font-size:1.25rem; font-weight:800;">Card Unavailable</h2>
+      <p class="muted" id="error-msg">This link is either waiting for Owner approval or does not exist.</p>
+      <a class="btn-home" href="/order/">Back to Store</a>
     </div>
   </div>
 
@@ -167,14 +143,9 @@
     const db = getFirestore(app);
 
     const loadingScreen = document.getElementById("loading-screen");
-    const pendingScreen = document.getElementById("pending-screen");
     const errorScreen = document.getElementById("error-screen");
     const errorMsg = document.getElementById("error-msg");
     const cardFrame = document.getElementById("card-frame");
-
-    const homePath = window.location.pathname.startsWith("/order") ? "/order/" : "/";
-    document.getElementById("pending-home-link").href = homePath;
-    document.getElementById("error-home-link").href = homePath;
 
     function extractSlugFromPath() {
       const params = new URLSearchParams(window.location.search);
@@ -187,10 +158,11 @@
         .filter(Boolean);
 
       if (segments.length === 0) return "";
-      const filtered = segments.filter(
-        (s) => s !== "order" && s !== "404.html" && s !== "view.html" && s !== "index.html"
-      );
-      return filtered.length > 0 ? decodeURIComponent(filtered[filtered.length - 1]) : "";
+      const last = segments[segments.length - 1];
+      if (last === "404.html" || last === "view.html" || last === "index.html" || last === "order") {
+        return "";
+      }
+      return decodeURIComponent(last);
     }
 
     let loadedCardMeta = null;
@@ -212,12 +184,6 @@
         }
 
         const data = snap.data();
-        if (data.status === "pending" || data.approved === false) {
-          loadingScreen.style.display = "none";
-          pendingScreen.style.display = "flex";
-          return;
-        }
-
         loadedCardMeta = {
           slug,
           title: data.title || "EPOSTCARDMM",
@@ -230,7 +196,7 @@
         cardFrame.style.display = "block";
       } catch (err) {
         loadingScreen.style.display = "none";
-        errorMsg.textContent = "Unable to load this link: " + err.message;
+        errorMsg.textContent = "Error: " + err.message;
         errorScreen.style.display = "flex";
       }
     }
