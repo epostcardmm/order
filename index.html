@@ -1341,6 +1341,16 @@
           </form>
         </div>
 
+        <!-- Pane: Registered Users List -->
+        <div id="tab-users" class="owner-tab-pane">
+          <div class="pane-title-row">
+            <span id="users-count-pill" class="status-pill status-ok">0 Users</span>
+          </div>
+          <div id="users-list" class="answers-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
+          </div>
+        </div>
+
         <!-- Pane 5: Send Notification to Users -->
         <div id="tab-notify" class="owner-tab-pane">
           <form id="notify-form">
@@ -1385,6 +1395,10 @@
               <div class="field">
                 <label for="brand-logo-url">Logo Image URL (Optional)</label>
                 <input type="text" id="brand-logo-url" placeholder="https://..." />
+              </div>
+              <div class="field full-span">
+                <label for="brand-privacy-input">Privacy &amp; Policy</label>
+                <textarea id="brand-privacy-input" rows="5" placeholder="Write your Privacy &amp; Policy here..."></textarea>
               </div>
             </div>
             <div class="upload-actions-row">
@@ -1484,6 +1498,12 @@
             </span>
             <span class="answers-badge" id="pf-messages-count">0</span>
           </button>
+          <button type="button" class="profile-menu-item" id="pf-btn-privacy">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Privacy &amp; Policy
+            </span>
+          </button>
           <button type="button" class="profile-menu-item danger" id="pf-btn-logout">
             <span class="profile-menu-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -1527,6 +1547,9 @@
       </button>
       <button type="button" id="dyn-payment" class="owner-left-btn" title="Payment Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </button>
+      <button type="button" id="dyn-users" class="owner-left-btn" title="Registered Users">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </button>
       <button type="button" id="dyn-notify" class="owner-left-btn" title="Send Notification">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -1820,6 +1843,22 @@
     </div>
   </div>
 
+  <!-- Privacy & Policy Modal -->
+  <div id="privacy-modal" class="modal-backdrop" style="z-index:88;">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <h3>Privacy &amp; Policy</h3>
+        <button type="button" id="close-privacy-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="privacy-content-body" class="answer-body" style="max-height:52vh; overflow-y:auto; margin-bottom:14px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" id="btn-accept-privacy" class="btn-primary">I Accept &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
   <!-- In-page Confirm Modal (z-index: 95) -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width:380px;">
@@ -1888,6 +1927,9 @@
     let tgBotProxy = "https://api.telegram.org";
     let currentSiteLogo = "";
     let currentSiteName = "EPOSTCARDMM";
+    const DEFAULT_PRIVACY_POLICY = "1. Account & Gmail: We collect your Gmail address and display name only to manage your templates, drafts, link requests, and card replies.\n2. Payment Receipts: Uploaded payment screenshots are used strictly to verify your link request and are visible only to the Owner.\n3. User Content: You are responsible for the text, images, and audio you upload or share via generated links.";
+    let currentPrivacyPolicy = DEFAULT_PRIVACY_POLICY;
+    let currentPrivacyVersion = 0;
 
     let paymentInfo = {
       kpayName: "Kyi Khant Kyaw",
@@ -1910,6 +1952,7 @@
       "tab-approvals": "Approve Requests",
       "tab-links": "Generated Links",
       "tab-payment": "Payment Info",
+      "tab-users": "Registered Users",
       "tab-notify": "Send Notification",
       "tab-branding": "Website Logo & Name",
       "tab-telegram": "Telegram & Bot Info"
@@ -1942,6 +1985,7 @@
     const dynPendingBadge = document.getElementById("dyn-pending-badge");
     const dynLinksBtn = document.getElementById("dyn-links");
     const dynPaymentBtn = document.getElementById("dyn-payment");
+    const dynUsersBtn = document.getElementById("dyn-users");
     const dynNotifyBtn = document.getElementById("dyn-notify");
     const dynBrandingBtn = document.getElementById("dyn-branding");
     const dynTelegramBtn = document.getElementById("dyn-telegram");
@@ -2622,7 +2666,7 @@
           profileSection.classList.add("hidden");
           catalogSection.classList.remove("hidden");
         }
-        [dynTogglePanel, dynApprovalsBtn, dynLinksBtn, dynPaymentBtn, dynNotifyBtn, dynBrandingBtn, dynTelegramBtn].forEach((b) => {
+        [dynTogglePanel, dynApprovalsBtn, dynLinksBtn, dynPaymentBtn, dynUsersBtn, dynNotifyBtn, dynBrandingBtn, dynTelegramBtn].forEach((b) => {
           b.classList.remove("active");
         });
       }
@@ -2637,6 +2681,7 @@
       dynApprovalsBtn.classList.toggle("active", tabId === "tab-approvals");
       dynLinksBtn.classList.toggle("active", tabId === "tab-links");
       dynPaymentBtn.classList.toggle("active", tabId === "tab-payment");
+      dynUsersBtn.classList.toggle("active", tabId === "tab-users");
       dynNotifyBtn.classList.toggle("active", tabId === "tab-notify");
       dynBrandingBtn.classList.toggle("active", tabId === "tab-branding");
       dynTelegramBtn.classList.toggle("active", tabId === "tab-telegram");
@@ -2651,6 +2696,7 @@
     dynApprovalsBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-approvals"));
     dynLinksBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-links"));
     dynPaymentBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-payment"));
+    dynUsersBtn.addEventListener("click", () => { setOwnerPanelOpen(true, "tab-users"); loadRegisteredUsers(); });
     dynNotifyBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-notify"));
     dynBrandingBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-branding"));
     dynTelegramBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-telegram"));
@@ -2736,10 +2782,114 @@
         user ? loadNotifications(false) : Promise.resolve(),
         isOwnerUser ? loadAllLinkRequests() : Promise.resolve()
       ]);
+      if (user) {
+        await syncUserInfoAndPrivacy(user);
+      }
       if (isOwnerUser) {
+        await loadRegisteredUsers();
         await handleTelegramUrlAction();
       }
     });
+
+    const privacyModal = document.getElementById("privacy-modal");
+    const privacyContentBody = document.getElementById("privacy-content-body");
+
+    function openPrivacyModal(requireAccept = false) {
+      privacyContentBody.textContent = currentPrivacyPolicy || DEFAULT_PRIVACY_POLICY;
+      document.getElementById("close-privacy-x").classList.toggle("hidden", requireAccept);
+      privacyModal.classList.add("open");
+    }
+
+    document.getElementById("pf-btn-privacy").addEventListener("click", () => openPrivacyModal(false));
+    document.getElementById("close-privacy-x").addEventListener("click", () => privacyModal.classList.remove("open"));
+
+    document.getElementById("btn-accept-privacy").addEventListener("click", async () => {
+      if (currentUser && currentUser.email) {
+        const myEmail = currentUser.email.trim().toLowerCase();
+        await setDoc(doc(db, "registered_users", myEmail), {
+          email: myEmail,
+          displayName: currentUser.displayName || "",
+          photoURL: currentUser.photoURL || "",
+          privacyAccepted: true,
+          privacyAcceptedAt: serverTimestamp(),
+          lastLoginAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+      privacyModal.classList.remove("open");
+      showToast("Privacy & Policy accepted.", "success");
+    });
+
+    async function syncUserInfoAndPrivacy(user) {
+      if (!user || !user.email) return;
+      const myEmail = user.email.trim().toLowerCase();
+      try {
+        const userRef = doc(db, "registered_users", myEmail);
+        const snap = await getDoc(userRef);
+        const existing = snap.exists() ? snap.data() : null;
+
+        await setDoc(userRef, {
+          email: myEmail,
+          displayName: user.displayName || "",
+          photoURL: user.photoURL || "",
+          lastLoginAt: serverTimestamp(),
+          ...(existing ? {} : { createdAt: serverTimestamp(), privacyAccepted: false })
+        }, { merge: true });
+
+        const acceptedAtMs = existing && existing.privacyAcceptedAt && existing.privacyAcceptedAt.toMillis
+          ? existing.privacyAcceptedAt.toMillis()
+          : 0;
+        const needsAccept = !existing || !existing.privacyAccepted || (currentPrivacyVersion > 0 && acceptedAtMs < currentPrivacyVersion);
+        if (needsAccept && !isOwnerUser) {
+          openPrivacyModal(true);
+        }
+      } catch (err) {
+        console.error("User sync error:", err);
+      }
+    }
+
+    async function loadRegisteredUsers() {
+      if (!isOwnerUser) return;
+      const listEl = document.getElementById("users-list");
+      const countPill = document.getElementById("users-count-pill");
+      try {
+        const snap = await getDocs(collection(db, "registered_users"));
+        const users = [];
+        snap.forEach((d) => users.push({ id: d.id, ...d.data() }));
+        users.sort((a, b) => {
+          const ta = a.lastLoginAt && a.lastLoginAt.toMillis ? a.lastLoginAt.toMillis() : 0;
+          const tb = b.lastLoginAt && b.lastLoginAt.toMillis ? b.lastLoginAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        countPill.textContent = `${users.length} Users`;
+        if (users.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No registered users yet.</p>`;
+          return;
+        }
+        listEl.innerHTML = "";
+        users.forEach((u) => {
+          const lastLogin = u.lastLoginAt && u.lastLoginAt.toDate ? u.lastLoginAt.toDate().toLocaleString() : "-";
+          const accepted = !!u.privacyAccepted;
+          const el = document.createElement("div");
+          el.className = "answer-item";
+          el.innerHTML = `
+            <div class="answer-top">
+              <div>
+                <span class="answer-title">${escapeHtml(u.displayName || u.email || "User")}</span>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(u.email || u.id)}</div>
+              </div>
+              <span class="status-pill ${accepted ? "status-approved" : "status-pending"}">${accepted ? "Policy Accepted" : "Pending Policy"}</span>
+            </div>
+            <div class="answer-foot">
+              <span>Last Login: ${escapeHtml(lastLogin)}</span>
+            </div>
+          `;
+          listEl.appendChild(el);
+        });
+      } catch (err) {
+        listEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
 
     // Load & Save Payment Info
     async function loadPaymentSettings(isOwner) {
@@ -2916,13 +3066,20 @@
         if (snap.exists()) {
           const d = snap.data();
           applyBrandingToUI(d.siteName, d.siteLogo);
+          currentPrivacyPolicy = d.privacyPolicy || DEFAULT_PRIVACY_POLICY;
+          currentPrivacyVersion = d.privacyUpdatedAt && d.privacyUpdatedAt.toMillis ? d.privacyUpdatedAt.toMillis() : 0;
           if (isOwner) {
             document.getElementById("brand-name-input").value = d.siteName || "EPOSTCARDMM";
             document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
+            document.getElementById("brand-privacy-input").value = currentPrivacyPolicy;
           }
         } else {
           applyBrandingToUI("EPOSTCARDMM", "");
-          if (isOwner) document.getElementById("brand-name-input").value = "EPOSTCARDMM";
+          currentPrivacyPolicy = DEFAULT_PRIVACY_POLICY;
+          if (isOwner) {
+            document.getElementById("brand-name-input").value = "EPOSTCARDMM";
+            document.getElementById("brand-privacy-input").value = currentPrivacyPolicy;
+          }
         }
       } catch (err) {
         console.error("Load branding error:", err);
@@ -2985,6 +3142,7 @@
       const nameVal = document.getElementById("brand-name-input").value.trim() || "EPOSTCARDMM";
       const urlInput = document.getElementById("brand-logo-url").value.trim();
       const logoToSave = urlInput ? urlInput : currentSiteLogo;
+      const privacyVal = document.getElementById("brand-privacy-input").value.trim() || DEFAULT_PRIVACY_POLICY;
 
       const btn = document.getElementById("btn-save-branding");
       btn.disabled = true;
@@ -2994,10 +3152,13 @@
         await setDoc(doc(db, "settings", "branding"), {
           siteName: nameVal,
           siteLogo: logoToSave,
+          privacyPolicy: privacyVal,
+          privacyUpdatedAt: serverTimestamp(),
           updatedAt: serverTimestamp()
         });
+        currentPrivacyPolicy = privacyVal;
         applyBrandingToUI(nameVal, logoToSave);
-        showToast("Site Info saved!", "success");
+        showToast("Site Info & Privacy Policy saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
