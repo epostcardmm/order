@@ -544,7 +544,7 @@
     /* Responsive Template Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 18px;
     }
     @media (max-width: 640px) {
@@ -606,11 +606,10 @@
     .preview-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.35), transparent 55%);
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.45), transparent 55%);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding-bottom: 10px;
       opacity: 0;
       transition: opacity 0.22s;
     }
@@ -635,7 +634,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-      max-width: calc(100% - 14px);
+      max-width: calc(100% - 58px);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -653,6 +652,48 @@
       box-shadow: 0 2px 6px rgba(239, 68, 68, 0.28);
     }
 
+    /* Price & Discount Overlay at Bottom of Preview */
+    .preview-price-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 7px;
+      right: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .preview-price-pill {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .preview-price-old {
+      text-decoration: line-through;
+      opacity: 0.68;
+      font-weight: 500;
+      font-size: 0.66rem;
+    }
+    .preview-discount-pill {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+      white-space: nowrap;
+    }
+
     .card-body {
       padding: 10px 4px 2px;
       display: flex;
@@ -661,14 +702,8 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
-    }
     .card h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       line-height: 1.3;
       display: -webkit-box;
@@ -676,15 +711,11 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .price-tag {
-      background: var(--accent-soft);
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .desc-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
     }
     .desc {
       color: var(--text-muted);
@@ -695,6 +726,41 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .desc.expanded {
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .btn-see-more {
+      background: transparent;
+      color: var(--accent);
+      padding: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 0;
+    }
+
+    /* Like & Comment Row */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-social {
+      flex: 1;
+      background: var(--surface);
+      color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .btn-social.liked {
+      color: #e11d48;
+      box-shadow: var(--neu-in);
+    }
+
     .card-actions {
       display: flex;
       gap: 6px;
@@ -709,7 +775,6 @@
     }
     @media (max-width: 640px) {
       .card h4 { font-size: 0.82rem; }
-      .price-tag { font-size: 0.68rem; padding: 2px 6px; }
       .desc { font-size: 0.72rem; }
       .card-actions .btn-grow { padding: 7px 6px; font-size: 0.72rem; }
       .card-actions .btn-icon { width: 31px; height: 31px; border-radius: 10px; }
@@ -745,19 +810,22 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
+      position: relative;
     }
     .dyn-btn.active {
       background: var(--accent-grad);
       color: #fff;
       box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.28);
     }
-    .dyn-badge {
-      background: var(--warn);
+    .noti-dot-badge {
+      background: var(--danger);
       color: #fff;
       font-size: 0.66rem;
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
     }
 
     /* Left Vertical Collapsible Owner Control Bar */
@@ -789,10 +857,10 @@
       gap: 8px;
     }
     .owner-left-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 14px;
+      border-radius: 13px;
       background: var(--surface);
       color: var(--text-main);
       box-shadow: var(--neu-out-sm);
@@ -805,8 +873,8 @@
       box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.3);
     }
     .owner-left-plus {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       padding: 0;
       border-radius: 999px;
       background: var(--accent-grad);
@@ -836,6 +904,43 @@
       box-shadow: var(--neu-out-sm);
       border: var(--border-soft);
       color: var(--accent);
+    }
+
+    /* Payment Cards inside Payment Modal */
+    .pay-methods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pay-method-item {
+      background: var(--surface-soft);
+      box-shadow: var(--neu-in);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pay-method-info strong {
+      font-size: 0.85rem;
+      color: var(--accent);
+      display: block;
+    }
+    .pay-method-info span {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .slip-preview-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid rgba(163, 189, 218, 0.4);
     }
 
     /* My Profile Page */
@@ -916,6 +1021,7 @@
     }
     .modal-backdrop.open { display: flex; }
     #upload-editor-modal { z-index: 75; }
+    #payment-modal { z-index: 85; }
     #link-result-modal { z-index: 90; }
     #confirm-modal { z-index: 95; }
 
@@ -1147,12 +1253,16 @@
                 <input type="text" id="tpl-price" placeholder="e.g. 5,000 MMK" required />
               </div>
               <div class="field">
+                <label for="tpl-discount">Discount (%)</label>
+                <input type="number" id="tpl-discount" min="0" max="99" placeholder="e.g. 10 (optional)" />
+              </div>
+              <div class="field full-span">
                 <label for="tpl-file">HTML File (.html)</label>
                 <input type="file" id="tpl-file" accept=".html" required />
               </div>
               <div class="field full-span">
-                <label for="tpl-desc">Short Description</label>
-                <input type="text" id="tpl-desc" placeholder="Brief description of this template" />
+                <label for="tpl-desc">Description</label>
+                <input type="text" id="tpl-desc" placeholder="Write a description for this template" />
               </div>
             </div>
             <div class="upload-actions-row">
@@ -1196,7 +1306,65 @@
           </div>
         </div>
 
-        <!-- Pane 4: Website Logo & Name Settings -->
+        <!-- Pane 4: Payment Settings -->
+        <div id="tab-payment" class="owner-tab-pane">
+          <form id="payment-settings-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pay-kpay-name">KBZPay (Kpay) Account Name</label>
+                <input type="text" id="pay-kpay-name" required />
+              </div>
+              <div class="field">
+                <label for="pay-kpay-phone">KBZPay Phone Number</label>
+                <input type="text" id="pay-kpay-phone" required />
+              </div>
+              <div class="field">
+                <label for="pay-wave-name">WavePay Account Name</label>
+                <input type="text" id="pay-wave-name" required />
+              </div>
+              <div class="field">
+                <label for="pay-wave-phone">WavePay Phone Number</label>
+                <input type="text" id="pay-wave-phone" required />
+              </div>
+              <div class="field">
+                <label for="pay-aya-name">AYA Pay Account Name</label>
+                <input type="text" id="pay-aya-name" required />
+              </div>
+              <div class="field">
+                <label for="pay-aya-phone">AYA Pay Phone Number</label>
+                <input type="text" id="pay-aya-phone" required />
+              </div>
+            </div>
+            <div class="upload-actions-row">
+              <button type="submit" id="btn-save-payment-info" class="btn-primary">Save Payment Info</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Pane 5: Send Notification to Users -->
+        <div id="tab-notify" class="owner-tab-pane">
+          <form id="notify-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="noti-target">Target User Gmail (or leave blank for All Users)</label>
+                <input type="text" id="noti-target" placeholder="All Users (or enter user@gmail.com)" />
+              </div>
+              <div class="field">
+                <label for="noti-title">Notification Title</label>
+                <input type="text" id="noti-title" placeholder="e.g. New Discount Available!" required />
+              </div>
+              <div class="field full-span">
+                <label for="noti-message">Message</label>
+                <textarea id="noti-message" rows="3" placeholder="Write notification message for users..." required></textarea>
+              </div>
+            </div>
+            <div class="upload-actions-row">
+              <button type="submit" id="btn-send-noti" class="btn-primary">Send Notification</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Pane 6: Website Logo & Name Settings -->
         <div id="tab-branding" class="owner-tab-pane">
           <form id="branding-form">
             <div class="logo-edit-row">
@@ -1225,7 +1393,7 @@
           </form>
         </div>
 
-        <!-- Pane 5: Telegram Info & Bot Settings -->
+        <!-- Pane 7: Telegram Info & Bot Settings -->
         <div id="tab-telegram" class="owner-tab-pane">
           <form id="telegram-form">
             <div class="form-grid">
@@ -1277,7 +1445,7 @@
       </div>
     </section>
 
-    <!-- My Profile Section (Visible for both User & Owner) -->
+    <!-- My Profile Section -->
     <section id="profile-section" class="hidden">
       <div class="profile-card">
         <div class="profile-head">
@@ -1288,6 +1456,13 @@
           </div>
         </div>
         <div class="profile-menu-list">
+          <button type="button" class="profile-menu-item" id="pf-btn-notifications">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Notifications
+            </span>
+            <span class="answers-badge" id="pf-noti-count">0</span>
+          </button>
           <button type="button" class="profile-menu-item" id="pf-btn-my-links">
             <span class="profile-menu-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -1333,6 +1508,7 @@
     <button type="button" id="udyn-profile" class="dyn-btn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>My Profile</span>
+      <span id="udyn-profile-badge" class="noti-dot-badge hidden">0</span>
     </button>
   </div>
 
@@ -1349,10 +1525,16 @@
       <button type="button" id="dyn-links" class="owner-left-btn" title="Generated Links">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </button>
+      <button type="button" id="dyn-payment" class="owner-left-btn" title="Payment Info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </button>
+      <button type="button" id="dyn-notify" class="owner-left-btn" title="Send Notification">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
       <button type="button" id="dyn-branding" class="owner-left-btn" title="Site Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
-      <button type="button" id="dyn-telegram" class="owner-left-btn" title="Telegram Info">
+      <button type="button" id="dyn-telegram" class="owner-left-btn" title="Telegram & Bot Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
       </button>
       <button type="button" id="dyn-upload-plus" class="owner-left-plus" title="Upload Template (+)">
@@ -1379,6 +1561,33 @@
         <input type="text" id="card-link-title" placeholder="Card Title (e.g. Alex & Mia)" />
       </div>
       <iframe id="upload-editor-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
+    </div>
+  </div>
+
+  <!-- User Payment & Receipt Upload Modal -->
+  <div id="payment-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Payment &amp; Receipt</h3>
+        <button type="button" id="close-payment-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="payment-amount-label" style="font-size:0.9rem; font-weight:800; color:var(--accent); margin-bottom:12px;"></p>
+
+      <div id="pay-methods-list" class="pay-methods-list"></div>
+
+      <form id="payment-submit-form">
+        <div class="field">
+          <label for="pay-slip-file">Upload Payment Receipt / Screenshot</label>
+          <input type="file" id="pay-slip-file" accept="image/*" required />
+          <img id="pay-slip-preview" class="slip-preview-img hidden" alt="Payment Slip Preview" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button type="button" id="cancel-payment-btn" class="btn-neu">Cancel</button>
+          <button type="submit" id="btn-submit-payment" class="btn-primary">Submit &amp; Request Approval</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1412,6 +1621,44 @@
         </div>
       </div>
       <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="comments-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="comments-modal-title">Comments</h3>
+        </div>
+        <button type="button" id="close-comments-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="comment-form" style="margin-bottom:14px;">
+        <div class="field">
+          <textarea id="comment-input" rows="2" placeholder="Write a comment..." required></textarea>
+        </div>
+        <button type="submit" id="btn-post-comment" class="btn-primary" style="width:100%;">Post Comment</button>
+      </form>
+      <div id="comments-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notifications-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <h3>Notifications</h3>
+        <button type="button" id="close-noti-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="notifications-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">No notifications yet.</p>
+      </div>
     </div>
   </div>
 
@@ -1470,9 +1717,15 @@
           <label for="edit-tpl-category-custom">Custom Category Name</label>
           <input type="text" id="edit-tpl-category-custom" placeholder="Enter custom category name" />
         </div>
-        <div class="field">
-          <label for="edit-tpl-price">Price (MMK)</label>
-          <input type="text" id="edit-tpl-price" required />
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="edit-tpl-price">Price (MMK)</label>
+            <input type="text" id="edit-tpl-price" required />
+          </div>
+          <div class="field">
+            <label for="edit-tpl-discount">Discount (%)</label>
+            <input type="number" id="edit-tpl-discount" min="0" max="99" placeholder="0" />
+          </div>
         </div>
         <div class="field">
           <label for="edit-tpl-desc">Description</label>
@@ -1554,6 +1807,19 @@
     </div>
   </div>
 
+  <!-- Image Lightbox Modal for Payment Slips -->
+  <div id="slip-lightbox-modal" class="modal-backdrop" style="z-index:92;">
+    <div class="modal-box" style="max-width:520px; text-align:center;">
+      <div class="modal-head">
+        <h3>Payment Receipt</h3>
+        <button type="button" id="close-slip-lightbox" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="slip-lightbox-img" style="width:100%; max-height:70vh; object-fit:contain; border-radius:14px;" alt="Receipt" />
+    </div>
+  </div>
+
   <!-- In-page Confirm Modal (z-index: 95) -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width:380px;">
@@ -1576,7 +1842,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, arrayUnion, arrayRemove, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
@@ -1604,13 +1870,18 @@
     let allLinkRequests = [];
     let myLinkRequests = [];
     let myDrafts = [];
+    let myNotifications = [];
     let templateStatsMap = {};
+    let feedbackMap = {}; // { [tplId]: { likes: [], commentCount: 0 } }
     let activeApproveFilter = "pending";
     let activeCategory = "All";
-    let userViewMode = "template"; // "template" | "popular" | "profile"
+    let userViewMode = "template";
     let searchQuery = "";
     let selectedTemplate = null;
+    let activeCommentTpl = null;
     let pendingActionAfterLogin = null;
+    let pendingUserSubmission = null;
+    let compressedPaymentSlipDataUrl = "";
     let ownerTelegramUrl = "";
     let tgBotToken = "";
     let tgChatId = "";
@@ -1618,10 +1889,19 @@
     let currentSiteLogo = "";
     let currentSiteName = "EPOSTCARDMM";
 
+    let paymentInfo = {
+      kpayName: "Kyi Khant Kyaw",
+      kpayPhone: "09797721727",
+      waveName: "Kyi Khant Kyaw",
+      wavePhone: "09797721727",
+      ayaName: "Kyi Khant Kyaw",
+      ayaPhone: "09691347097"
+    };
+
     // Upload & Inline Edit State
     let rawUploadedHtml = "";
     let editedUploadedHtml = "";
-    let editorModeContext = "upload"; // "upload" | "card"
+    let editorModeContext = "upload";
     let editingSourceTemplate = null;
     let activeDraftId = null;
 
@@ -1629,8 +1909,10 @@
       "tab-upload": "Template Upload",
       "tab-approvals": "Approve Requests",
       "tab-links": "Generated Links",
+      "tab-payment": "Payment Info",
+      "tab-notify": "Send Notification",
       "tab-branding": "Website Logo & Name",
-      "tab-telegram": "Telegram Info"
+      "tab-telegram": "Telegram & Bot Info"
     };
 
     const WAVE_LOADER_HTML = `
@@ -1651,6 +1933,7 @@
     const udynTemplateBtn = document.getElementById("udyn-template");
     const udynPopularBtn = document.getElementById("udyn-popular");
     const udynProfileBtn = document.getElementById("udyn-profile");
+    const udynProfileBadge = document.getElementById("udyn-profile-badge");
     const ownerLeftDock = document.getElementById("owner-left-dock");
     const ownerDockHandle = document.getElementById("owner-dock-handle");
     const ownerDockChevron = document.getElementById("owner-dock-chevron");
@@ -1658,6 +1941,8 @@
     const dynApprovalsBtn = document.getElementById("dyn-approvals");
     const dynPendingBadge = document.getElementById("dyn-pending-badge");
     const dynLinksBtn = document.getElementById("dyn-links");
+    const dynPaymentBtn = document.getElementById("dyn-payment");
+    const dynNotifyBtn = document.getElementById("dyn-notify");
     const dynBrandingBtn = document.getElementById("dyn-branding");
     const dynTelegramBtn = document.getElementById("dyn-telegram");
     const ownerBadge = document.getElementById("owner-badge");
@@ -1680,6 +1965,9 @@
     const approvalsListEl = document.getElementById("approvals-list");
     const linkResultModal = document.getElementById("link-result-modal");
     const modalGeneratedLinkInput = document.getElementById("modal-generated-link-input");
+    const paymentModal = document.getElementById("payment-modal");
+    const paySlipFileInput = document.getElementById("pay-slip-file");
+    const paySlipPreview = document.getElementById("pay-slip-preview");
 
     function getActiveOwnerEmail() {
       return (currentUser && currentUser.email ? currentUser.email : OWNER_EMAIL).trim().toLowerCase();
@@ -1696,6 +1984,22 @@
 
     function buildPublicUrl(slug) {
       return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
+    }
+
+    function computeDiscountedPrice(priceStr, discountPct) {
+      const pct = Math.max(0, Math.min(99, Number(discountPct) || 0));
+      if (!pct) return { finalPrice: priceStr, oldPrice: "", discountPct: 0 };
+      const match = String(priceStr).match(/([\d,]+(?:\.\d+)?)/);
+      if (!match) return { finalPrice: priceStr, oldPrice: "", discountPct: pct };
+      const num = parseFloat(match[1].replace(/,/g, ""));
+      if (isNaN(num) || num <= 0) return { finalPrice: priceStr, oldPrice: "", discountPct: pct };
+      const discounted = Math.round(num * (1 - pct / 100));
+      const formatted = discounted.toLocaleString("en-US");
+      return {
+        finalPrice: String(priceStr).replace(match[1], formatted),
+        oldPrice: String(priceStr),
+        discountPct: pct
+      };
     }
 
     const CHUNK_SIZE = 250000;
@@ -1735,8 +2039,7 @@
       await setDoc(doc(db, colName, docId), payload);
 
       const writes = [];
-      const htmlParts = splitIntoChunks(htmlStr);
-      htmlParts.forEach((chunkData, idx) => {
+      splitIntoChunks(htmlStr).forEach((chunkData, idx) => {
         writes.push(setDoc(doc(db, colName, docId, "chunks", `html_${idx}`), {
           part: "html",
           index: idx,
@@ -1745,8 +2048,7 @@
       });
 
       if (needRawChunk) {
-        const rawParts = splitIntoChunks(rawStr);
-        rawParts.forEach((chunkData, idx) => {
+        splitIntoChunks(rawStr).forEach((chunkData, idx) => {
           writes.push(setDoc(doc(db, colName, docId, "chunks", `raw_${idx}`), {
             part: "raw",
             index: idx,
@@ -1808,30 +2110,54 @@
         const parser = new DOMParser();
         const parsedDoc = parser.parseFromString(rawHtml, "text/html");
         parsedDoc.documentElement.setAttribute("data-published", "true");
-
         parsedDoc.querySelectorAll('[data-editor-only="true"]').forEach((el) => el.remove());
-
         if (parsedDoc.body) {
           parsedDoc.body.classList.remove("edit-mode");
           parsedDoc.body.classList.add("published-mode");
         }
-
-        parsedDoc.querySelectorAll("[contenteditable]").forEach((el) => {
-          el.removeAttribute("contenteditable");
-        });
-
+        parsedDoc.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
         const p1 = parsedDoc.getElementById("page1");
         const p2 = parsedDoc.getElementById("page2");
         if (p1) p1.style.display = "flex";
         if (p2) p2.style.display = "none";
-
         return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
       } catch (err) {
         return rawHtml;
       }
     }
 
-    async function copyText(text, successMsg = "Link copied to clipboard!") {
+    function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const [meta, b64] = dataUrl.split(",");
+      const mime = meta.match(/:(.*?);/)[1];
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function copyText(text, successMsg = "Copied to clipboard!") {
       try {
         await navigator.clipboard.writeText(text);
         showToast(successMsg, "success");
@@ -1878,6 +2204,16 @@
       });
     }
 
+    function updateProfileBadgeCount() {
+      const myEmail = currentUser && currentUser.email ? currentUser.email.toLowerCase() : "";
+      const unreadNotis = myNotifications.filter((n) => !Array.isArray(n.readBy) || !n.readBy.includes(myEmail)).length;
+      const msgCount = Number(document.getElementById("pf-messages-count").textContent) || 0;
+      const total = unreadNotis + msgCount;
+      document.getElementById("pf-noti-count").textContent = String(unreadNotis);
+      udynProfileBadge.textContent = String(total);
+      udynProfileBadge.classList.toggle("hidden", total === 0 || !currentUser);
+    }
+
     // Left Owner Dock Collapse / Expand Toggle
     ownerDockHandle.addEventListener("click", () => {
       const isCollapsed = ownerLeftDock.classList.toggle("collapsed");
@@ -1886,7 +2222,7 @@
         : '<path d="m15 18-6-6 6-6"/>';
     });
 
-    // Bottom Dynamic Bar Switching (Template / Popular / My Profile — available for BOTH Owner & Users)
+    // Bottom Dynamic Bar Switching
     function setUserViewMode(mode) {
       if (mode === "profile" && !currentUser) {
         pendingActionAfterLogin = { type: "profile" };
@@ -1898,9 +2234,7 @@
       udynPopularBtn.classList.toggle("active", mode === "popular");
       udynProfileBtn.classList.toggle("active", mode === "profile");
 
-      if (isOwnerUser) {
-        setOwnerPanelOpen(false);
-      }
+      if (isOwnerUser) setOwnerPanelOpen(false);
 
       if (mode === "profile") {
         catalogSection.classList.add("hidden");
@@ -1927,6 +2261,11 @@
     }
 
     // Profile Menu Buttons
+    document.getElementById("pf-btn-notifications").addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("notifications-modal").classList.add("open");
+      await loadNotifications(true);
+    });
     document.getElementById("pf-btn-my-links").addEventListener("click", async () => {
       if (!currentUser) return;
       document.getElementById("my-links-email").textContent = `Gmail: ${currentUser.email}`;
@@ -1958,7 +2297,6 @@
         btnOpenFileEditor.classList.add("hidden");
         return;
       }
-
       if (file.size > 15 * 1024 * 1024) {
         showToast("HTML file size exceeds 15MB. Please reduce file size.", "error");
         e.target.value = "";
@@ -1990,7 +2328,7 @@
         cardEditorMetaBar.classList.remove("hidden");
         btnSaveDraft.classList.remove("hidden");
         document.getElementById("card-link-title").value = tpl.title;
-        btnApplyEditedHtml.textContent = isOwnerUser ? "Generate Link" : "Request Approval";
+        btnApplyEditedHtml.textContent = isOwnerUser ? "Generate Link" : "Proceed to Payment";
         uploadEditorFrame.srcdoc = prepareHtmlForInlineEditor(tpl.rawHtmlContent || tpl.htmlContent);
       } else {
         uploadEditorTitle.textContent = "Edit Uploaded HTML";
@@ -2039,6 +2377,7 @@
           title: titleVal,
           category: editingSourceTemplate.category || "Other",
           price: editingSourceTemplate.price || "",
+          discount: editingSourceTemplate.discount || 0,
           desc: editingSourceTemplate.desc || "",
           updatedAt: serverTimestamp()
         }, finalHtml);
@@ -2067,6 +2406,7 @@
       }
     }
 
+    // Editor Primary Action
     btnApplyEditedHtml.addEventListener("click", async () => {
       try {
         const finalHtml = extractEditedHtmlFromFrame();
@@ -2080,24 +2420,23 @@
         }
 
         if (!currentUser || !editingSourceTemplate) return;
-        btnApplyEditedHtml.disabled = true;
-        btnApplyEditedHtml.textContent = isOwnerUser ? "Generating..." : "Submitting...";
-
         const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
         const ownerEmailVal = getActiveOwnerEmail();
         const sourceTplId = editingSourceTemplate.templateId || editingSourceTemplate.id;
-        let slug = generateShortSlug(7);
-        const existingSnap = await getDoc(doc(db, "templates", slug));
-        if (existingSnap.exists()) {
-          slug = `${slug}-${generateShortSlug(3)}`;
-        }
-        const publicUrl = buildPublicUrl(slug);
 
         if (isOwnerUser) {
+          btnApplyEditedHtml.disabled = true;
+          btnApplyEditedHtml.textContent = "Generating...";
+          let slug = generateShortSlug(7);
+          const existingSnap = await getDoc(doc(db, "templates", slug));
+          if (existingSnap.exists()) slug = `${slug}-${generateShortSlug(3)}`;
+          const publicUrl = buildPublicUrl(slug);
+
           await saveDocWithChunks("templates", slug, {
             title: titleVal,
             category: editingSourceTemplate.category || "Other",
             price: editingSourceTemplate.price || "",
+            discount: editingSourceTemplate.discount || 0,
             desc: editingSourceTemplate.desc || "",
             slug,
             publicUrl,
@@ -2119,52 +2458,147 @@
           await copyText(publicUrl, "Link generated & copied!");
           await loadTemplates();
         } else {
-          await saveDocWithChunks("link_requests", slug, {
-            title: titleVal,
-            category: editingSourceTemplate.category || "Other",
-            price: editingSourceTemplate.price || "",
-            desc: editingSourceTemplate.desc || "",
-            slug,
-            publicUrl,
-            ownerEmail: ownerEmailVal,
-            requesterEmail: ownerEmailVal,
-            sourceTemplateId: sourceTplId,
-            status: "pending",
-            createdAt: serverTimestamp()
-          }, finalHtml);
-          await incrementTemplateUsage(sourceTplId);
-
-          if (activeDraftId) {
-            await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
-            activeDraftId = null;
-            await loadMyDrafts();
-          }
-
-          await sendTelegramApprovalNotification({
-            title: titleVal,
-            requesterEmail: ownerEmailVal,
-            slug,
-            publicUrl
-          });
-
-          uploadEditorModal.classList.remove("open");
-          showToast("Approval requested! Check My Profile -> My Link once approved.", "success");
-          await loadMyLinkRequests();
+          // User must pay & upload receipt before submitting approval request
+          const pricing = computeDiscountedPrice(editingSourceTemplate.price, editingSourceTemplate.discount);
+          pendingUserSubmission = {
+            titleVal,
+            ownerEmailVal,
+            sourceTplId,
+            finalHtml,
+            paidAmount: pricing.finalPrice,
+            template: editingSourceTemplate
+          };
+          openPaymentModal(pricing);
         }
       } catch (err) {
         showToast("Error: " + err.message, "error");
       } finally {
         btnApplyEditedHtml.disabled = false;
         btnApplyEditedHtml.textContent = editorModeContext === "card"
-          ? (isOwnerUser ? "Generate Link" : "Request Approval")
+          ? (isOwnerUser ? "Generate Link" : "Proceed to Payment")
           : "Save Edits";
       }
     });
 
-    // Generated Link Result Modal Buttons
-    document.getElementById("close-link-result-x").addEventListener("click", () => {
-      linkResultModal.classList.remove("open");
+    // Payment Modal Logic
+    function openPaymentModal(pricing) {
+      document.getElementById("payment-amount-label").textContent = pricing.discountPct > 0
+        ? `Amount to Pay: ${pricing.finalPrice} (${pricing.discountPct}% OFF from ${pricing.oldPrice})`
+        : `Amount to Pay: ${pricing.finalPrice || "Contact Owner"}`;
+
+      const listEl = document.getElementById("pay-methods-list");
+      const methods = [
+        { label: "KBZPay (Kpay)", name: paymentInfo.kpayName, phone: paymentInfo.kpayPhone },
+        { label: "WavePay", name: paymentInfo.waveName, phone: paymentInfo.wavePhone },
+        { label: "AYA Pay", name: paymentInfo.ayaName, phone: paymentInfo.ayaPhone }
+      ];
+      listEl.innerHTML = "";
+      methods.forEach((m) => {
+        const item = document.createElement("div");
+        item.className = "pay-method-item";
+        item.innerHTML = `
+          <div class="pay-method-info">
+            <strong>${escapeHtml(m.label)}</strong>
+            <span>${escapeHtml(m.name)} — ${escapeHtml(m.phone)}</span>
+          </div>
+          <button type="button" class="btn-neu btn-copy-pay" style="padding:7px 12px; font-size:0.78rem;">Copy</button>
+        `;
+        item.querySelector(".btn-copy-pay").addEventListener("click", () => copyText(m.phone, `${m.label} number copied!`));
+        listEl.appendChild(item);
+      });
+
+      paySlipFileInput.value = "";
+      compressedPaymentSlipDataUrl = "";
+      paySlipPreview.classList.add("hidden");
+      paymentModal.classList.add("open");
+    }
+
+    paySlipFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        compressedPaymentSlipDataUrl = "";
+        paySlipPreview.classList.add("hidden");
+        return;
+      }
+      try {
+        compressedPaymentSlipDataUrl = await compressImageFile(file, 720, 0.78);
+        paySlipPreview.src = compressedPaymentSlipDataUrl;
+        paySlipPreview.classList.remove("hidden");
+      } catch (err) {
+        showToast("Unable to read receipt image.", "error");
+      }
     });
+
+    document.getElementById("close-payment-x").addEventListener("click", () => paymentModal.classList.remove("open"));
+    document.getElementById("cancel-payment-btn").addEventListener("click", () => paymentModal.classList.remove("open"));
+
+    document.getElementById("payment-submit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingUserSubmission || !currentUser) return;
+      if (!compressedPaymentSlipDataUrl) {
+        showToast("Please upload your payment receipt screenshot.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-payment");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        const sub = pendingUserSubmission;
+        let slug = generateShortSlug(7);
+        const existingSnap = await getDoc(doc(db, "templates", slug));
+        if (existingSnap.exists()) slug = `${slug}-${generateShortSlug(3)}`;
+        const publicUrl = buildPublicUrl(slug);
+
+        await saveDocWithChunks("link_requests", slug, {
+          title: sub.titleVal,
+          category: sub.template.category || "Other",
+          price: sub.paidAmount || sub.template.price || "",
+          desc: sub.template.desc || "",
+          slug,
+          publicUrl,
+          ownerEmail: sub.ownerEmailVal,
+          requesterEmail: sub.ownerEmailVal,
+          sourceTemplateId: sub.sourceTplId,
+          paymentSlip: compressedPaymentSlipDataUrl,
+          paidAmount: sub.paidAmount || "",
+          status: "pending",
+          createdAt: serverTimestamp()
+        }, sub.finalHtml);
+
+        await incrementTemplateUsage(sub.sourceTplId);
+
+        if (activeDraftId) {
+          await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
+          activeDraftId = null;
+          await loadMyDrafts();
+        }
+
+        await sendTelegramApprovalNotification({
+          title: sub.titleVal,
+          requesterEmail: sub.ownerEmailVal,
+          slug,
+          publicUrl,
+          paidAmount: sub.paidAmount,
+          paymentSlipDataUrl: compressedPaymentSlipDataUrl
+        });
+
+        paymentModal.classList.remove("open");
+        uploadEditorModal.classList.remove("open");
+        pendingUserSubmission = null;
+        showToast("Payment receipt sent! Check My Profile -> My Link once approved.", "success");
+        await loadMyLinkRequests();
+      } catch (err) {
+        showToast("Submit Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit & Request Approval";
+      }
+    });
+
+    // Generated Link Result Modal Buttons
+    document.getElementById("close-link-result-x").addEventListener("click", () => linkResultModal.classList.remove("open"));
     document.getElementById("btn-modal-copy-link").addEventListener("click", () => {
       if (modalGeneratedLinkInput.value) copyText(modalGeneratedLinkInput.value);
     });
@@ -2188,11 +2622,9 @@
           profileSection.classList.add("hidden");
           catalogSection.classList.remove("hidden");
         }
-        dynTogglePanel.classList.remove("active");
-        dynApprovalsBtn.classList.remove("active");
-        dynLinksBtn.classList.remove("active");
-        dynBrandingBtn.classList.remove("active");
-        dynTelegramBtn.classList.remove("active");
+        [dynTogglePanel, dynApprovalsBtn, dynLinksBtn, dynPaymentBtn, dynNotifyBtn, dynBrandingBtn, dynTelegramBtn].forEach((b) => {
+          b.classList.remove("active");
+        });
       }
     }
 
@@ -2204,6 +2636,8 @@
       dynTogglePanel.classList.toggle("active", tabId === "tab-upload");
       dynApprovalsBtn.classList.toggle("active", tabId === "tab-approvals");
       dynLinksBtn.classList.toggle("active", tabId === "tab-links");
+      dynPaymentBtn.classList.toggle("active", tabId === "tab-payment");
+      dynNotifyBtn.classList.toggle("active", tabId === "tab-notify");
       dynBrandingBtn.classList.toggle("active", tabId === "tab-branding");
       dynTelegramBtn.classList.toggle("active", tabId === "tab-telegram");
     }
@@ -2216,6 +2650,8 @@
     document.getElementById("dyn-upload-plus").addEventListener("click", () => setOwnerPanelOpen(true, "tab-upload"));
     dynApprovalsBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-approvals"));
     dynLinksBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-links"));
+    dynPaymentBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-payment"));
+    dynNotifyBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-notify"));
     dynBrandingBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-branding"));
     dynTelegramBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-telegram"));
 
@@ -2230,7 +2666,7 @@
       });
     });
 
-    // Custom Category Toggle (Upload & Edit)
+    // Custom Category Toggle
     function bindCategorySelect(selectId, wrapId) {
       const sel = document.getElementById(selectId);
       const wrap = document.getElementById(wrapId);
@@ -2285,22 +2721,172 @@
         setOwnerPanelOpen(false);
         ownerBadge.classList.add("hidden");
         userEmailEl.textContent = "";
+        udynProfileBadge.classList.add("hidden");
         if (userViewMode === "profile") setUserViewMode("template");
       }
 
       await Promise.all([
         loadBranding(isOwnerUser),
         loadTelegramLink(isOwnerUser),
+        loadPaymentSettings(isOwnerUser),
         loadTemplates(),
         user ? loadCrushAnswers() : Promise.resolve(),
         user ? loadMyLinkRequests() : Promise.resolve(),
         user ? loadMyDrafts() : Promise.resolve(),
+        user ? loadNotifications(false) : Promise.resolve(),
         isOwnerUser ? loadAllLinkRequests() : Promise.resolve()
       ]);
       if (isOwnerUser) {
         await handleTelegramUrlAction();
       }
     });
+
+    // Load & Save Payment Info
+    async function loadPaymentSettings(isOwner) {
+      try {
+        const snap = await getDoc(doc(db, "settings", "payment"));
+        if (snap.exists()) {
+          const d = snap.data();
+          paymentInfo = {
+            kpayName: d.kpayName || "Kyi Khant Kyaw",
+            kpayPhone: d.kpayPhone || "09797721727",
+            waveName: d.waveName || "Kyi Khant Kyaw",
+            wavePhone: d.wavePhone || "09797721727",
+            ayaName: d.ayaName || "Kyi Khant Kyaw",
+            ayaPhone: d.ayaPhone || "09691347097"
+          };
+        }
+        if (isOwner) {
+          document.getElementById("pay-kpay-name").value = paymentInfo.kpayName;
+          document.getElementById("pay-kpay-phone").value = paymentInfo.kpayPhone;
+          document.getElementById("pay-wave-name").value = paymentInfo.waveName;
+          document.getElementById("pay-wave-phone").value = paymentInfo.wavePhone;
+          document.getElementById("pay-aya-name").value = paymentInfo.ayaName;
+          document.getElementById("pay-aya-phone").value = paymentInfo.ayaPhone;
+        }
+      } catch (err) {
+        console.error("Load payment info error:", err);
+      }
+    }
+
+    document.getElementById("payment-settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOwnerUser) return;
+      const btn = document.getElementById("btn-save-payment-info");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const nextPay = {
+          kpayName: document.getElementById("pay-kpay-name").value.trim(),
+          kpayPhone: document.getElementById("pay-kpay-phone").value.trim(),
+          waveName: document.getElementById("pay-wave-name").value.trim(),
+          wavePhone: document.getElementById("pay-wave-phone").value.trim(),
+          ayaName: document.getElementById("pay-aya-name").value.trim(),
+          ayaPhone: document.getElementById("pay-aya-phone").value.trim(),
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(doc(db, "settings", "payment"), nextPay);
+        paymentInfo = nextPay;
+        showToast("Payment Info saved!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Payment Info";
+      }
+    });
+
+    // Owner Send Notification & User Read Notifications
+    document.getElementById("notify-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOwnerUser) return;
+      const rawTarget = document.getElementById("noti-target").value.trim().toLowerCase();
+      const targetEmail = rawTarget ? rawTarget : "all";
+      const title = document.getElementById("noti-title").value.trim();
+      const message = document.getElementById("noti-message").value.trim();
+      const btn = document.getElementById("btn-send-noti");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        await addDoc(collection(db, "notifications"), {
+          targetEmail,
+          title,
+          message,
+          readBy: [],
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showToast("Notification sent!", "success");
+      } catch (err) {
+        showToast("Send Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Notification";
+      }
+    });
+
+    const notificationsModal = document.getElementById("notifications-modal");
+    const notificationsListEl = document.getElementById("notifications-list");
+    document.getElementById("close-noti-x").addEventListener("click", () => notificationsModal.classList.remove("open"));
+
+    async function loadNotifications(markRead = false) {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      try {
+        const snap = await getDocs(collection(db, "notifications"));
+        const list = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const t = (data.targetEmail || "all").toLowerCase();
+          if (t === "all" || t === myEmail) {
+            list.push({ id: d.id, ...data });
+          }
+        });
+        list.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        myNotifications = list;
+        if (markRead) {
+          await Promise.all(list.map(async (n) => {
+            if (!Array.isArray(n.readBy) || !n.readBy.includes(myEmail)) {
+              n.readBy = [...(n.readBy || []), myEmail];
+              await updateDoc(doc(db, "notifications", n.id), {
+                readBy: arrayUnion(myEmail)
+              }).catch(() => {});
+            }
+          }));
+        }
+
+        renderNotificationsList();
+        updateProfileBadgeCount();
+      } catch (err) {
+        notificationsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderNotificationsList() {
+      if (myNotifications.length === 0) {
+        notificationsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No notifications yet.</p>`;
+        return;
+      }
+      notificationsListEl.innerHTML = "";
+      myNotifications.forEach((n) => {
+        const timeStr = n.createdAt && n.createdAt.toDate ? n.createdAt.toDate().toLocaleString() : "Just now";
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(n.title || "Notification")}</span>
+            <span class="answer-time">${escapeHtml(timeStr)}</span>
+          </div>
+          <div class="answer-body">${escapeHtml(n.message || "")}</div>
+        `;
+        notificationsListEl.appendChild(el);
+      });
+    }
 
     // Website Branding (Logo & Name)
     function applyBrandingToUI(name, logo) {
@@ -2336,9 +2922,7 @@
           }
         } else {
           applyBrandingToUI("EPOSTCARDMM", "");
-          if (isOwner) {
-            document.getElementById("brand-name-input").value = "EPOSTCARDMM";
-          }
+          if (isOwner) document.getElementById("brand-name-input").value = "EPOSTCARDMM";
         }
       } catch (err) {
         console.error("Load branding error:", err);
@@ -2487,7 +3071,7 @@
       }
     });
 
-    async function sendTelegramApprovalNotification({ title, requesterEmail, slug, publicUrl }) {
+    async function sendTelegramApprovalNotification({ title, requesterEmail, slug, publicUrl, paidAmount, paymentSlipDataUrl }) {
       if (!tgBotToken || !tgChatId) return;
       const baseAppUrl = `${window.location.origin}${window.location.pathname}`;
       const approveUrl = `${baseAppUrl}?approve=${encodeURIComponent(slug)}`;
@@ -2495,9 +3079,35 @@
       const msgText =
         `🔔 <b>New Link Approval Request</b>\n\n` +
         `📌 <b>Title:</b> ${escapeHtml(title)}\n` +
+        `💰 <b>Amount:</b> ${escapeHtml(paidAmount || "-")}\n` +
         `📧 <b>User:</b> ${escapeHtml(requesterEmail)}\n` +
         `🆔 <b>Slug:</b> <code>${escapeHtml(slug)}</code>\n` +
         `🔗 <b>Target Link:</b> ${escapeHtml(publicUrl)}`;
+
+      const replyMarkup = {
+        inline_keyboard: [[
+          { text: "✅ Approve", url: approveUrl },
+          { text: "❌ Reject", url: rejectUrl }
+        ]]
+      };
+
+      try {
+        if (paymentSlipDataUrl) {
+          const fd = new FormData();
+          fd.append("chat_id", tgChatId);
+          fd.append("caption", msgText);
+          fd.append("parse_mode", "HTML");
+          fd.append("reply_markup", JSON.stringify(replyMarkup));
+          fd.append("photo", dataUrlToBlob(paymentSlipDataUrl), "receipt.jpg");
+          const res = await fetch(`${tgBotProxy}/bot${tgBotToken}/sendPhoto`, {
+            method: "POST",
+            body: fd
+          });
+          if (res.ok) return;
+        }
+      } catch (err) {
+        console.error("sendPhoto failed, falling back to sendMessage:", err);
+      }
 
       try {
         await fetch(`${tgBotProxy}/bot${tgBotToken}/sendMessage`, {
@@ -2507,12 +3117,7 @@
             chat_id: tgChatId,
             text: msgText,
             parse_mode: "HTML",
-            reply_markup: {
-              inline_keyboard: [[
-                { text: "✅ Approve", url: approveUrl },
-                { text: "❌ Reject", url: rejectUrl }
-              ]]
-            }
+            reply_markup: replyMarkup
           })
         });
       } catch (err) {
@@ -2583,6 +3188,7 @@
       const title = document.getElementById("tpl-title").value.trim();
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
       const price = document.getElementById("tpl-price").value.trim();
+      const discount = Math.max(0, Math.min(99, parseInt(document.getElementById("tpl-discount").value || "0", 10) || 0));
       const desc = document.getElementById("tpl-desc").value.trim();
       const ownerEmail = getActiveOwnerEmail();
       const file = tplFileInput.files[0];
@@ -2599,9 +3205,7 @@
 
         let slug = generateShortSlug(7);
         const existingSnap = await getDoc(doc(db, "templates", slug));
-        if (existingSnap.exists()) {
-          slug = `${slug}-${generateShortSlug(3)}`;
-        }
+        if (existingSnap.exists()) slug = `${slug}-${generateShortSlug(3)}`;
 
         const publicUrl = buildPublicUrl(slug);
         const minOrder = allTemplates.reduce((min, t) => Math.min(min, typeof t.sortOrder === "number" ? t.sortOrder : 0), 0) - 1;
@@ -2610,6 +3214,7 @@
           title,
           category,
           price,
+          discount,
           desc,
           slug,
           publicUrl,
@@ -2636,19 +3241,31 @@
       }
     });
 
-    // Load Templates, Stats & Generated Links
+    // Load Templates, Stats, Feedback & Generated Links
     async function loadTemplates() {
       templateListEl.innerHTML = WAVE_LOADER_HTML;
       try {
-        const [snapshot, statsSnap] = await Promise.all([
+        const [snapshot, statsSnap, fbSnap] = await Promise.all([
           getDocs(query(collection(db, "templates"), orderBy("createdAt", "desc"))),
-          getDocs(collection(db, "template_stats")).catch(() => null)
+          getDocs(collection(db, "template_stats")).catch(() => null),
+          getDocs(collection(db, "template_feedback")).catch(() => null)
         ]);
 
         templateStatsMap = {};
         if (statsSnap) {
           statsSnap.forEach((d) => {
             templateStatsMap[d.id] = d.data().usageCount || 0;
+          });
+        }
+
+        feedbackMap = {};
+        if (fbSnap) {
+          fbSnap.forEach((d) => {
+            const fd = d.data();
+            feedbackMap[d.id] = {
+              likes: Array.isArray(fd.likes) ? fd.likes : [],
+              commentCount: fd.commentCount || 0
+            };
           });
         }
 
@@ -2672,6 +3289,7 @@
             title: data.title || "Untitled",
             category: data.category || "Other",
             price: data.price || "",
+            discount: Number(data.discount) || 0,
             desc: data.desc || "",
             htmlContent: resolved.htmlContent,
             rawHtmlContent: resolved.rawHtmlContent,
@@ -2695,6 +3313,128 @@
         templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
     }
+
+    // Like & Comments
+    async function toggleLike(tplId) {
+      if (!currentUser || !currentUser.email) {
+        handleLogin();
+        return;
+      }
+      const myEmail = currentUser.email.trim().toLowerCase();
+      const fb = feedbackMap[tplId] || { likes: [], commentCount: 0 };
+      const alreadyLiked = fb.likes.includes(myEmail);
+
+      if (alreadyLiked) {
+        fb.likes = fb.likes.filter((e) => e !== myEmail);
+      } else {
+        fb.likes = [...fb.likes, myEmail];
+      }
+      feedbackMap[tplId] = fb;
+      renderTemplateGrid();
+
+      try {
+        await setDoc(doc(db, "template_feedback", tplId), {
+          likes: alreadyLiked ? arrayRemove(myEmail) : arrayUnion(myEmail)
+        }, { merge: true });
+      } catch (err) {
+        showToast("Like Error: " + err.message, "error");
+      }
+    }
+
+    const commentsModal = document.getElementById("comments-modal");
+    const commentsListEl = document.getElementById("comments-list");
+    document.getElementById("close-comments-x").addEventListener("click", () => commentsModal.classList.remove("open"));
+
+    async function openCommentsModal(tpl) {
+      activeCommentTpl = tpl;
+      document.getElementById("comments-modal-title").textContent = `Comments — ${tpl.title}`;
+      commentsModal.classList.add("open");
+      await loadComments(tpl.id);
+    }
+
+    async function loadComments(tplId) {
+      commentsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>`;
+      try {
+        const snap = await getDocs(collection(db, "template_feedback", tplId, "comments"));
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        items.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        feedbackMap[tplId] = { ...(feedbackMap[tplId] || { likes: [] }), commentCount: items.length };
+        renderTemplateGrid();
+
+        if (items.length === 0) {
+          commentsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No comments yet. Be the first!</p>`;
+          return;
+        }
+
+        const myEmail = currentUser && currentUser.email ? currentUser.email.toLowerCase() : "";
+        commentsListEl.innerHTML = "";
+        items.forEach((c) => {
+          const timeStr = c.createdAt && c.createdAt.toDate ? c.createdAt.toDate().toLocaleString() : "Just now";
+          const canDel = isOwnerUser || (myEmail && c.userEmail === myEmail);
+          const el = document.createElement("div");
+          el.className = "answer-item";
+          el.innerHTML = `
+            <div class="answer-top">
+              <span class="answer-title" style="font-size:0.82rem;">${escapeHtml(c.userEmail || "User")}</span>
+              <span class="answer-time">${escapeHtml(timeStr)}</span>
+            </div>
+            <div class="answer-body">${escapeHtml(c.text || "")}</div>
+            ${canDel ? `
+              <div class="answer-foot" style="justify-content:flex-end;">
+                <button type="button" class="btn-danger btn-icon btn-del-cmt" title="Delete">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+            ` : ""}
+          `;
+          if (canDel) {
+            el.querySelector(".btn-del-cmt").addEventListener("click", async () => {
+              await deleteDoc(doc(db, "template_feedback", tplId, "comments", c.id));
+              await setDoc(doc(db, "template_feedback", tplId), { commentCount: increment(-1) }, { merge: true }).catch(() => {});
+              await loadComments(tplId);
+            });
+          }
+          commentsListEl.appendChild(el);
+        });
+      } catch (err) {
+        commentsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    document.getElementById("comment-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeCommentTpl) return;
+      if (!currentUser) {
+        handleLogin();
+        return;
+      }
+      const txt = document.getElementById("comment-input").value.trim();
+      if (!txt) return;
+      const btn = document.getElementById("btn-post-comment");
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "template_feedback", activeCommentTpl.id, "comments"), {
+          userEmail: currentUser.email.trim().toLowerCase(),
+          text: txt,
+          createdAt: serverTimestamp()
+        });
+        await setDoc(doc(db, "template_feedback", activeCommentTpl.id), {
+          commentCount: increment(1)
+        }, { merge: true });
+        e.target.reset();
+        await loadComments(activeCommentTpl.id);
+      } catch (err) {
+        showToast("Comment Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // Owner: Reorder Template Up/Down
     async function moveTemplateOrder(tplIndex, direction) {
@@ -2766,15 +3506,13 @@
       });
     }
 
-    // Owner: Load & Manage User Link Requests
+    // Owner: Load & Manage User Link Requests (with Payment Receipt)
     async function loadAllLinkRequests() {
       if (!isOwnerUser) return;
       try {
         const snap = await getDocs(collection(db, "link_requests"));
         allLinkRequests = [];
-        snap.forEach((d) => {
-          allLinkRequests.push({ id: d.id, ...d.data() });
-        });
+        snap.forEach((d) => allLinkRequests.push({ id: d.id, ...d.data() }));
         allLinkRequests.sort((a, b) => {
           const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
           const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
@@ -2797,6 +3535,10 @@
       }
     }
 
+    const slipLightboxModal = document.getElementById("slip-lightbox-modal");
+    const slipLightboxImg = document.getElementById("slip-lightbox-img");
+    document.getElementById("close-slip-lightbox").addEventListener("click", () => slipLightboxModal.classList.remove("open"));
+
     function renderApprovalsList() {
       const filtered = allLinkRequests.filter((r) => (r.status || "pending") === activeApproveFilter);
       if (filtered.length === 0) {
@@ -2818,12 +3560,19 @@
             <div>
               <span class="answer-title">${escapeHtml(req.title || "Card Request")}</span>
               <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">User: ${escapeHtml(req.requesterEmail || req.ownerEmail || "")}</div>
+              ${req.paidAmount ? `<div style="font-size:0.76rem; color:var(--success); font-weight:700; margin-top:2px;">Paid: ${escapeHtml(req.paidAmount)}</div>` : ""}
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
               <span class="status-pill ${statusClass}">${statusLabel}</span>
               <span class="answer-time">${escapeHtml(timeStr)}</span>
             </div>
           </div>
+          ${req.paymentSlip ? `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="${escapeAttr(req.paymentSlip)}" class="slip-thumb" style="width:64px; height:64px; object-fit:cover; border-radius:10px; cursor:pointer; border:1px solid rgba(163,189,218,0.5);" alt="Receipt" title="Click to enlarge" />
+              <button type="button" class="btn-neu btn-view-slip" style="padding:7px 12px; font-size:0.78rem;">View Receipt</button>
+            </div>
+          ` : ""}
           ${status === "approved" ? `
             <div class="generated-link-row">
               <input type="text" value="${escapeAttr(req.publicUrl || buildPublicUrl(req.slug || req.id))}" readonly />
@@ -2842,6 +3591,21 @@
           </div>
         `;
 
+        const slipThumb = el.querySelector(".slip-thumb");
+        const viewSlipBtn = el.querySelector(".btn-view-slip");
+        if (slipThumb) {
+          slipThumb.addEventListener("click", () => {
+            slipLightboxImg.src = req.paymentSlip;
+            slipLightboxModal.classList.add("open");
+          });
+        }
+        if (viewSlipBtn) {
+          viewSlipBtn.addEventListener("click", () => {
+            slipLightboxImg.src = req.paymentSlip;
+            slipLightboxModal.classList.add("open");
+          });
+        }
+
         el.querySelector(".btn-preview-req").addEventListener("click", async () => {
           const reqHtml = req.isChunked
             ? (await resolveDocHtml("link_requests", req.id, req)).htmlContent
@@ -2854,9 +3618,7 @@
         });
 
         const copyBtn = el.querySelector(".btn-copy-req");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => copyText(req.publicUrl || buildPublicUrl(req.slug || req.id)));
-        }
+        if (copyBtn) copyBtn.addEventListener("click", () => copyText(req.publicUrl || buildPublicUrl(req.slug || req.id)));
 
         const appBtn = el.querySelector(".btn-approve-req");
         if (appBtn) {
@@ -3077,6 +3839,7 @@
             title: draft.title || "Draft",
             category: draft.category || "Other",
             price: draft.price || "",
+            discount: draft.discount || 0,
             desc: draft.desc || "",
             rawHtmlContent: draftHtml
           }, draft.id);
@@ -3152,10 +3915,17 @@
         return;
       }
 
+      const myEmail = currentUser && currentUser.email ? currentUser.email.toLowerCase() : "";
       templateListEl.innerHTML = "";
       filtered.forEach((tpl) => {
         const popCount = templateStatsMap[tpl.id] || 0;
         const globalIndex = allTemplates.findIndex((t) => t.id === tpl.id);
+        const pricing = computeDiscountedPrice(tpl.price, tpl.discount);
+        const fb = feedbackMap[tpl.id] || { likes: [], commentCount: 0 };
+        const isLiked = myEmail && fb.likes.includes(myEmail);
+        const descText = tpl.desc || "Interactive HTML Template";
+        const showSeeMore = descText.length > 52;
+
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
@@ -3166,19 +3936,34 @@
             <div class="preview-overlay">
               <span class="preview-pill">Preview</span>
             </div>
+            <div class="preview-price-bar">
+              <span class="preview-price-pill">
+                ${pricing.oldPrice ? `<span class="preview-price-old">${escapeHtml(pricing.oldPrice)}</span>` : ""}
+                <span>${escapeHtml(pricing.finalPrice)}</span>
+              </span>
+              ${pricing.discountPct > 0 ? `<span class="preview-discount-pill">${pricing.discountPct}% OFF</span>` : ""}
+            </div>
           </div>
           <div class="card-body">
             <div>
-              <div class="card-top">
-                <h4>${escapeHtml(tpl.title)}</h4>
-                <span class="price-tag">${escapeHtml(tpl.price)}</span>
+              <h4>${escapeHtml(tpl.title)}</h4>
+              <div class="desc-wrap" style="margin-top:4px;">
+                <p class="desc">${escapeHtml(descText)}</p>
+                ${showSeeMore ? `<button type="button" class="btn-see-more">See more</button>` : ""}
               </div>
-              <p class="desc">${escapeHtml(tpl.desc || "Interactive HTML Template")}</p>
+            </div>
+            <div class="social-row">
+              <button type="button" class="btn-social btn-like ${isLiked ? "liked" : ""}">
+                <span>${isLiked ? "❤️" : "🤍"}</span> <span>${fb.likes.length}</span>
+              </button>
+              <button type="button" class="btn-social btn-comment">
+                <span>💬</span> <span>${fb.commentCount}</span>
+              </button>
             </div>
             <div class="card-actions">
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
-              <button type="button" class="btn-neu btn-icon btn-visual-edit" title="${isOwnerUser ? "Edit & Generate Link" : "Edit & Request Link"}">
+              <button type="button" class="btn-neu btn-icon btn-visual-edit" title="${isOwnerUser ? "Edit & Generate Link" : "Edit & Pay for Link"}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button>
               ${isOwnerUser ? `
@@ -3204,6 +3989,17 @@
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
         card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
+        card.querySelector(".btn-like").addEventListener("click", () => toggleLike(tpl.id));
+        card.querySelector(".btn-comment").addEventListener("click", () => openCommentsModal(tpl));
+
+        const seeMoreBtn = card.querySelector(".btn-see-more");
+        if (seeMoreBtn) {
+          const descEl = card.querySelector(".desc");
+          seeMoreBtn.addEventListener("click", () => {
+            const expanded = descEl.classList.toggle("expanded");
+            seeMoreBtn.textContent = expanded ? "See less" : "See more";
+          });
+        }
 
         if (isOwnerUser) {
           card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(globalIndex, -1));
@@ -3234,6 +4030,7 @@
       document.getElementById("edit-tpl-id").value = tpl.id;
       document.getElementById("edit-tpl-title").value = tpl.title;
       document.getElementById("edit-tpl-price").value = tpl.price;
+      document.getElementById("edit-tpl-discount").value = tpl.discount || 0;
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
       document.getElementById("edit-tpl-file").value = "";
 
@@ -3269,10 +4066,11 @@
       const title = document.getElementById("edit-tpl-title").value.trim();
       const category = resolveCategoryValue("edit-tpl-category-select", "edit-tpl-category-custom");
       const price = document.getElementById("edit-tpl-price").value.trim();
+      const discount = Math.max(0, Math.min(99, parseInt(document.getElementById("edit-tpl-discount").value || "0", 10) || 0));
       const desc = document.getElementById("edit-tpl-desc").value.trim();
       const file = document.getElementById("edit-tpl-file").files[0];
 
-      if (file && file.size > 900 * 1024) {
+      if (file && file.size > 15 * 1024 * 1024) {
         showToast("HTML file size exceeds 15MB.", "error");
         return;
       }
@@ -3286,6 +4084,7 @@
           title,
           category,
           price,
+          discount,
           ownerEmail: getActiveOwnerEmail(),
           desc,
           updatedAt: serverTimestamp()
@@ -3355,7 +4154,8 @@
 
     function openOrderModal(tpl) {
       selectedTemplate = tpl;
-      document.getElementById("order-tpl-name").textContent = `${tpl.title} (${tpl.category}) — ${tpl.price}`;
+      const pricing = computeDiscountedPrice(tpl.price, tpl.discount);
+      document.getElementById("order-tpl-name").textContent = `${tpl.title} (${tpl.category}) — ${pricing.finalPrice}`;
       orderModal.classList.add("open");
     }
 
@@ -3371,12 +4171,13 @@
         return;
       }
 
+      const pricing = computeDiscountedPrice(selectedTemplate.price, selectedTemplate.discount);
       const note = document.getElementById("order-note").value.trim();
       const orderText =
         `Hello Owner, I would like to order a template.\n\n` +
         `📌 Template: ${selectedTemplate.title}\n` +
         `🏷️ Category: ${selectedTemplate.category}\n` +
-        `💰 Price: ${selectedTemplate.price}\n` +
+        `💰 Price: ${pricing.finalPrice}\n` +
         `📧 Gmail: ${currentUser.email}\n` +
         `📝 Note: ${note}`;
 
@@ -3390,10 +4191,7 @@
     const answersModal = document.getElementById("answers-modal");
     const answersListEl = document.getElementById("answers-list");
 
-    document.getElementById("close-answers-x").addEventListener("click", () => {
-      answersModal.classList.remove("open");
-    });
-
+    document.getElementById("close-answers-x").addEventListener("click", () => answersModal.classList.remove("open"));
     document.getElementById("btn-refresh-answers").addEventListener("click", async () => {
       await loadCrushAnswers();
       showToast("Messages refreshed.", "success");
@@ -3409,11 +4207,7 @@
         const snap = await getDocs(q);
 
         const items = [];
-        snap.forEach((d) => {
-          const data = d.data();
-          items.push({ id: d.id, ...data });
-        });
-
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
         items.sort((a, b) => {
           const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
           const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
@@ -3421,6 +4215,7 @@
         });
 
         document.getElementById("pf-messages-count").textContent = String(items.length);
+        updateProfileBadgeCount();
 
         if (items.length === 0) {
           answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No messages received for ${escapeHtml(currentUser.email)} yet.</p>`;
@@ -3429,9 +4224,7 @@
 
         answersListEl.innerHTML = "";
         items.forEach((item) => {
-          const timeStr = item.createdAt && item.createdAt.toDate
-            ? item.createdAt.toDate().toLocaleString()
-            : (item.timeText || "Just now");
+          const timeStr = item.createdAt && item.createdAt.toDate ? item.createdAt.toDate().toLocaleString() : (item.timeText || "Just now");
           const cardTitle = item.cardTitle || "Crush Card";
           const answerBody = item.answer || item.message || "Answered";
           const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
