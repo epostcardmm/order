@@ -127,7 +127,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
@@ -191,7 +191,18 @@
         };
 
         document.title = loadedCardMeta.title;
-        cardFrame.srcdoc = data.htmlContent || "";
+        let fullHtml = data.htmlContent || "";
+        if (data.isChunked) {
+          const chunkSnap = await getDocs(collection(db, "templates", slug, "chunks"));
+          const parts = [];
+          chunkSnap.forEach((c) => {
+            const cd = c.data();
+            if (!cd.part || cd.part === "html") parts.push(cd);
+          });
+          parts.sort((a, b) => (a.index || 0) - (b.index || 0));
+          fullHtml = parts.map((p) => p.data || "").join("");
+        }
+        cardFrame.srcdoc = fullHtml;
         loadingScreen.style.display = "none";
         cardFrame.style.display = "block";
       } catch (err) {
