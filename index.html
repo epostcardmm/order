@@ -24,11 +24,11 @@
       --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
       --accent-soft: rgba(14, 165, 233, 0.14);
       --danger: #dc2626;
-      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --success: #059669;
-      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-soft: rgba(16, 185, 129, 0.16);
       --warn: #b45309;
-      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-soft: rgba(245, 158, 11, 0.16);
       --radius: 20px;
     }
 
@@ -107,7 +107,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .badge-admin {
+    .badge-owner {
       background: var(--accent-soft);
       color: #0369a1;
       border: 1px solid rgba(14, 165, 233, 0.28);
@@ -129,12 +129,12 @@
       color: var(--text-muted);
       font-weight: 600;
       display: none;
-      max-width: 180px;
+      max-width: 160px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    @media (min-width: 680px) {
+    @media (min-width: 760px) {
       .user-email { display: inline-block; }
     }
 
@@ -163,6 +163,12 @@
     .btn-primary:hover:not(:disabled) {
       box-shadow: 5px 5px 16px rgba(14, 165, 233, 0.36), -3px -3px 10px rgba(255, 255, 255, 0.85);
       transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.25);
     }
 
     .btn-neu {
@@ -206,13 +212,13 @@
       padding: 0 14px;
     }
 
-    /* Collapsible Admin Control Panel */
-    #admin-panel-wrap {
+    /* Collapsible Owner Control Panel */
+    #owner-panel-wrap {
       display: none;
       margin-bottom: 24px;
       animation: slideDown 0.25s ease;
     }
-    #admin-panel-wrap.open {
+    #owner-panel-wrap.open {
       display: block;
     }
     @keyframes slideDown {
@@ -228,7 +234,7 @@
       padding: 18px;
     }
 
-    .admin-panel-header {
+    .owner-panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -236,8 +242,8 @@
       margin-bottom: 14px;
     }
 
-    .admin-tab-pane { display: none; }
-    .admin-tab-pane.active { display: block; }
+    .owner-tab-pane { display: none; }
+    .owner-tab-pane.active { display: block; }
 
     .pane-title-row {
       display: flex;
@@ -247,10 +253,6 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-    .pane-title-row h3 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
 
     .status-pill {
       font-size: 0.74rem;
@@ -258,8 +260,42 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .status-ok { background: var(--success-soft); color: var(--success); }
-    .status-warn { background: var(--warn-soft); color: var(--warn); }
+    .status-ok, .status-approved { background: var(--success-soft); color: var(--success); }
+    .status-warn, .status-pending { background: var(--warn-soft); color: var(--warn); }
+    .status-rejected { background: var(--danger-soft); color: var(--danger); }
+
+    /* Approve Filter Sub-tabs with Distinct Colors */
+    .approve-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .approve-filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .approve-filter-btn[data-status="pending"].active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(217, 119, 6, 0.3);
+    }
+    .approve-filter-btn[data-status="approved"].active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.3);
+    }
+    .approve-filter-btn[data-status="rejected"].active {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(220, 38, 38, 0.3);
+    }
 
     .form-grid {
       display: grid;
@@ -580,8 +616,8 @@
       .card-actions .btn-icon { width: 31px; height: 31px; border-radius: 10px; }
     }
 
-    /* Admin Floating Dynamic Bar */
-    .admin-dynamic-bar {
+    /* Owner Floating Dynamic Bar */
+    .owner-dynamic-bar {
       position: fixed;
       bottom: 16px;
       left: 50%;
@@ -598,7 +634,10 @@
       align-items: center;
       gap: 6px;
       max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .owner-dynamic-bar::-webkit-scrollbar { display: none; }
     .dyn-btn {
       background: var(--surface);
       color: var(--text-main);
@@ -609,10 +648,19 @@
       font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .dyn-btn.active {
       box-shadow: var(--neu-in);
       color: var(--accent);
+    }
+    .dyn-badge {
+      background: var(--warn);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
     }
     .dyn-plus-btn {
       width: 40px;
@@ -624,7 +672,7 @@
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
       flex-shrink: 0;
     }
-    @media (max-width: 480px) {
+    @media (max-width: 560px) {
       .dyn-btn span.dyn-label { display: none; }
       .dyn-btn { padding: 9px 11px; }
     }
@@ -642,6 +690,8 @@
       padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
+    #link-result-modal { z-index: 90; }
+    #confirm-modal { z-index: 95; }
 
     .preview-box {
       background: var(--surface);
@@ -714,7 +764,7 @@
     }
     .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
 
-    /* Crush Answers Button & Cards */
+    /* Header Action Pills */
     .answers-btn {
       position: relative;
       padding: 8px 13px;
@@ -777,6 +827,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -787,7 +838,7 @@
       position: fixed;
       top: 72px;
       right: 16px;
-      z-index: 80;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -823,10 +874,15 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
       </div>
       <span class="brand-name" id="header-site-name">Epostcard MM</span>
-      <span id="admin-badge" class="badge-admin hidden">Admin</span>
+      <span id="owner-badge" class="badge-owner hidden">Owner</span>
     </div>
     <div class="user-area">
       <span id="user-email" class="user-email"></span>
+      <button type="button" id="btn-my-links" class="btn-neu answers-btn hidden" title="မိမိတင်ထားသော Link များ">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>My Links</span>
+        <span id="my-links-count" class="answers-badge">0</span>
+      </button>
       <button type="button" id="btn-answers" class="btn-neu answers-btn hidden" title="Crush အဖြေများကြည့်ရန်">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>အဖြေများ</span>
@@ -839,20 +895,19 @@
 
   <main id="app-content">
 
-    <!-- Collapsible Admin Control Panel (Controlled strictly via Bottom Bar) -->
-    <section id="admin-panel-wrap">
+    <!-- Collapsible Owner Control Panel (Controlled strictly via Bottom Bar) -->
+    <section id="owner-panel-wrap">
       <div class="neu-panel">
-        <div class="admin-panel-header">
-          <h3 id="admin-panel-active-title" style="font-size:1.05rem; font-weight:800;">HTML Template အသစ်တင်ရန်</h3>
-          <button type="button" id="btn-hide-admin" class="btn-neu btn-icon" title="Admin Panel ဖျောက်မည်">
+        <div class="owner-panel-header">
+          <h3 id="owner-panel-active-title" style="font-size:1.05rem; font-weight:800;">Template Upload</h3>
+          <button type="button" id="btn-hide-owner" class="btn-neu btn-icon" title="Owner Panel ဖျောက်မည်">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <!-- Pane 1: Upload Template (No Link output on upload; uses logged-in Gmail automatically) -->
-        <div id="tab-upload" class="admin-tab-pane active">
-          <div class="pane-title-row" style="margin-bottom:10px;">
-            <span style="font-size:0.82rem; color:var(--text-muted);">Template အဖြစ်သိမ်းမည် — Link ထုတ်လိုပါက Template Card ပေါ်မှ Edit နှိပ်၍ ထုတ်နိုင်ပါသည်</span>
+        <!-- Pane 1: Upload Template -->
+        <div id="tab-upload" class="owner-tab-pane active">
+          <div class="pane-title-row" style="margin-bottom:8px;">
             <span id="edited-status-pill" class="status-pill status-ok hidden">Edited HTML Ready</span>
           </div>
           <form id="upload-form">
@@ -904,10 +959,9 @@
           </form>
         </div>
 
-        <!-- Pane 2: Generated Customer Links List -->
-        <div id="tab-links" class="admin-tab-pane">
+        <!-- Pane 2: Generated Links List -->
+        <div id="tab-links" class="owner-tab-pane">
           <div class="pane-title-row">
-            <span style="font-size:0.84rem; color:var(--text-muted);">Template များကို Edit လုပ်ပြီး ထုတ်ထားသော Link များ</span>
             <span id="links-count-pill" class="status-pill status-ok">0 Links</span>
           </div>
           <div id="generated-links-list" class="answers-list">
@@ -915,12 +969,26 @@
           </div>
         </div>
 
-        <!-- Pane 3: Website Logo & Name Settings -->
-        <div id="tab-branding" class="admin-tab-pane">
-          <div class="pane-title-row">
-            <span style="font-size:0.84rem; color:var(--text-muted);">Website Logo နှင့် Name ပြောင်းလဲသတ်မှတ်ရန်</span>
-            <span id="branding-status" class="status-pill status-ok">Default</span>
+        <!-- Pane 3: Approve Requests (Pending / Approved / Rejected) -->
+        <div id="tab-approvals" class="owner-tab-pane">
+          <div class="approve-filter-bar">
+            <button type="button" class="approve-filter-btn active" data-status="pending">
+              Pending <span id="count-pending">(0)</span>
+            </button>
+            <button type="button" class="approve-filter-btn" data-status="approved">
+              Approved <span id="count-approved">(0)</span>
+            </button>
+            <button type="button" class="approve-filter-btn" data-status="rejected">
+              Rejected <span id="count-rejected">(0)</span>
+            </button>
           </div>
+          <div id="approvals-list" class="answers-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+          </div>
+        </div>
+
+        <!-- Pane 4: Website Logo & Name Settings -->
+        <div id="tab-branding" class="owner-tab-pane">
           <form id="branding-form">
             <div class="logo-edit-row">
               <div class="logo-preview-box" id="branding-logo-preview">
@@ -946,15 +1014,10 @@
           </form>
         </div>
 
-        <!-- Pane 4: Telegram Info Settings -->
-        <div id="tab-telegram" class="admin-tab-pane">
-          <div class="pane-title-row">
-            <span style="font-size:0.84rem; color:var(--text-muted);">Admin Telegram Username သို့မဟုတ် Link သတ်မှတ်ရန်</span>
-            <span id="tg-status" class="status-pill status-warn">မထည့်ရသေးပါ</span>
-          </div>
+        <!-- Pane 5: Telegram Info Settings -->
+        <div id="tab-telegram" class="owner-tab-pane">
           <form id="telegram-form">
             <div class="field">
-              <label for="tg-link">Admin Telegram Username သို့မဟုတ် Link (ဥပမာ - @epostcardmm သို့မဟုတ် https://t.me/epostcardmm)</label>
               <input type="text" id="tg-link" placeholder="@username သို့မဟုတ် https://t.me/username" required />
             </div>
             <button type="submit" id="btn-save-tg" class="btn-primary">Telegram Info သိမ်းမည်</button>
@@ -963,7 +1026,7 @@
       </div>
     </section>
 
-    <!-- Catalog Section (Hidden while Admin Panel is open; shown on Hide Panel) -->
+    <!-- Catalog Section (Hidden while Owner Panel is open; shown on Hide Panel) -->
     <section id="catalog-section">
       <div class="catalog-controls">
         <div class="catalog-top">
@@ -982,11 +1045,16 @@
     </section>
   </main>
 
-  <!-- Admin Floating Dynamic Bar -->
-  <div id="admin-dynamic-bar" class="admin-dynamic-bar hidden">
-    <button type="button" id="dyn-toggle-panel" class="dyn-btn" title="Admin Control Panel ဖော်/ဖျောက်">
+  <!-- Owner Floating Dynamic Bar -->
+  <div id="owner-dynamic-bar" class="owner-dynamic-bar hidden">
+    <button type="button" id="dyn-toggle-panel" class="dyn-btn" title="Owner Panel ဖော်/ဖျောက်">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
-      <span class="dyn-label" id="dyn-toggle-label">Admin Panel</span>
+      <span class="dyn-label" id="dyn-toggle-label">Owner Panel</span>
+    </button>
+    <button type="button" id="dyn-approvals" class="dyn-btn" title="Approve Requests">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      <span class="dyn-label">Approve</span>
+      <span id="dyn-pending-badge" class="dyn-badge hidden">0</span>
     </button>
     <button type="button" id="dyn-links" class="dyn-btn" title="Generated Links">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -1005,17 +1073,16 @@
     </button>
   </div>
 
-  <!-- Full Screen Live HTML Editor Modal (for Uploaded File OR Existing Template -> Generate Link) -->
+  <!-- Full Screen Live HTML Editor Modal -->
   <div id="upload-editor-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
-        <strong id="upload-editor-title">HTML ကို တိုက်ရိုက်ပြင်ဆင်ပြီး Link ထုတ်ရန်</strong>
+        <strong id="upload-editor-title">HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
           <button type="button" id="btn-apply-edited-html" class="btn-primary">Edit ပြီးသား Link ထုတ်မည်</button>
           <button type="button" id="btn-close-upload-editor" class="btn-neu">ပိတ်မည်</button>
         </div>
       </div>
-      <!-- Shown when editing an existing template card to generate a new link (no slug, no visible email) -->
       <div id="card-editor-meta-bar" class="editor-meta-bar hidden">
         <input type="text" id="card-link-title" placeholder="Card Title (ဥပမာ - Mg Mg & Ma Ma)" />
       </div>
@@ -1047,7 +1114,7 @@
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="preview-edit-link-btn" class="btn-neu hidden">Edit &amp; Link ထုတ်မည်</button>
+          <button type="button" id="preview-edit-link-btn" class="btn-neu">Edit &amp; Link ထုတ်မည်</button>
           <button type="button" id="preview-order-btn" class="btn-primary">Order မယ်</button>
           <button type="button" id="close-preview" class="btn-neu">ပိတ်မည်</button>
         </div>
@@ -1073,13 +1140,13 @@
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
           <button type="button" id="close-order" class="btn-neu">မလုပ်တော့ပါ</button>
-          <button type="submit" class="btn-primary">Admin Telegram ဆီသွားမည်</button>
+          <button type="submit" class="btn-primary">Owner Telegram ဆီသွားမည်</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Edit Existing Template Metadata Modal (Admin Only) -->
+  <!-- Edit Existing Template Metadata Modal (Owner Only) -->
   <div id="edit-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
@@ -1131,16 +1198,25 @@
     </div>
   </div>
 
-  <!-- In-page Confirm Modal -->
-  <div id="confirm-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:380px;">
+  <!-- User's My Links Modal -->
+  <div id="my-links-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
       <div class="modal-head">
-        <h3>အတည်ပြုပါ</h3>
+        <div>
+          <h3>မိမိတင်ထားသော Link များ</h3>
+          <p id="my-links-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-refresh-my-links" class="btn-neu btn-icon" title="ပြန်စစ်မည်">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button type="button" id="close-my-links-x" class="btn-neu btn-icon" title="ပိတ်မည်">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
       </div>
-      <p id="confirm-message" style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:18px;"></p>
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button type="button" id="confirm-cancel" class="btn-neu">မလုပ်တော့ပါ</button>
-        <button type="button" id="confirm-ok" class="btn-danger" style="padding:9px 16px;">ဖျက်မည်</button>
+      <div id="my-links-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
       </div>
     </div>
   </div>
@@ -1168,6 +1244,20 @@
     </div>
   </div>
 
+  <!-- In-page Confirm Modal (z-index: 95 so it always sits above Answers/Other Modals) -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <h3>အတည်ပြုပါ</h3>
+      </div>
+      <p id="confirm-message" style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:18px;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="confirm-cancel" class="btn-neu">မလုပ်တော့ပါ</button>
+        <button type="button" id="confirm-ok" class="btn-danger" style="padding:9px 16px;">ဖျက်မည်</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container"></div>
 
@@ -1187,7 +1277,7 @@
       measurementId: "G-RBZKELP0ZZ"
     };
 
-    const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const OWNER_EMAIL = "kyikhantkyaw167298@gmail.com";
     const PUBLIC_BASE_URL = "https://epostcardmm.github.io/order";
 
     const app = initializeApp(firebaseConfig);
@@ -1196,14 +1286,17 @@
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
-    let isAdminUser = false;
+    let isOwnerUser = false;
     let allTemplates = [];
     let generatedLinks = [];
+    let allLinkRequests = [];
+    let myLinkRequests = [];
+    let activeApproveFilter = "pending";
     let activeCategory = "All";
     let searchQuery = "";
     let selectedTemplate = null;
-    let pendingOrderAfterLogin = null;
-    let adminTelegramUrl = "";
+    let pendingActionAfterLogin = null;
+    let ownerTelegramUrl = "";
     let currentSiteLogo = "";
     let currentSiteName = "Epostcard MM";
 
@@ -1214,33 +1307,36 @@
     let editingSourceTemplate = null;
 
     const PANE_TITLES = {
-      "tab-upload": "HTML Template အသစ်တင်ရန်",
-      "tab-links": "Generated Links များ",
+      "tab-upload": "Template Upload",
+      "tab-approvals": "Approve Requests",
+      "tab-links": "Generated Links",
       "tab-branding": "Website Logo & Name",
       "tab-telegram": "Telegram Info"
     };
 
     // Elements
-    const adminPanelWrap = document.getElementById("admin-panel-wrap");
-    const adminPanelActiveTitle = document.getElementById("admin-panel-active-title");
+    const ownerPanelWrap = document.getElementById("owner-panel-wrap");
+    const ownerPanelActiveTitle = document.getElementById("owner-panel-active-title");
     const catalogSection = document.getElementById("catalog-section");
-    const adminDynamicBar = document.getElementById("admin-dynamic-bar");
+    const ownerDynamicBar = document.getElementById("owner-dynamic-bar");
     const dynTogglePanel = document.getElementById("dyn-toggle-panel");
     const dynToggleLabel = document.getElementById("dyn-toggle-label");
+    const dynApprovalsBtn = document.getElementById("dyn-approvals");
+    const dynPendingBadge = document.getElementById("dyn-pending-badge");
     const dynLinksBtn = document.getElementById("dyn-links");
     const dynBrandingBtn = document.getElementById("dyn-branding");
     const dynTelegramBtn = document.getElementById("dyn-telegram");
-    const adminBadge = document.getElementById("admin-badge");
+    const ownerBadge = document.getElementById("owner-badge");
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
     const btnLogout = document.getElementById("btn-logout");
+    const btnMyLinks = document.getElementById("btn-my-links");
+    const myLinksCountEl = document.getElementById("my-links-count");
     const btnAnswers = document.getElementById("btn-answers");
     const answersCountEl = document.getElementById("answers-count");
     const templateListEl = document.getElementById("template-list");
     const categoryBarEl = document.getElementById("category-bar");
     const searchInputEl = document.getElementById("search-input");
-    const tgStatusEl = document.getElementById("tg-status");
-    const brandingStatusEl = document.getElementById("branding-status");
     const tplFileInput = document.getElementById("tpl-file");
     const btnOpenFileEditor = document.getElementById("btn-open-file-editor");
     const editedStatusPill = document.getElementById("edited-status-pill");
@@ -1251,11 +1347,12 @@
     const uploadEditorTitle = document.getElementById("upload-editor-title");
     const generatedLinksListEl = document.getElementById("generated-links-list");
     const linksCountPill = document.getElementById("links-count-pill");
+    const approvalsListEl = document.getElementById("approvals-list");
     const linkResultModal = document.getElementById("link-result-modal");
     const modalGeneratedLinkInput = document.getElementById("modal-generated-link-input");
 
     function getActiveOwnerEmail() {
-      return (currentUser && currentUser.email ? currentUser.email : ADMIN_EMAIL).trim().toLowerCase();
+      return (currentUser && currentUser.email ? currentUser.email : OWNER_EMAIL).trim().toLowerCase();
     }
 
     function generateShortSlug(length = 7) {
@@ -1393,14 +1490,22 @@
 
     function openUploadEditor(htmlStr, mode = "upload", tpl = null) {
       if (!htmlStr) return;
+      if (mode === "card" && !currentUser) {
+        pendingActionAfterLogin = { type: "edit", tpl };
+        handleLogin();
+        return;
+      }
+
       editorModeContext = mode;
       editingSourceTemplate = tpl;
 
       if (mode === "card" && tpl) {
-        uploadEditorTitle.textContent = `"${tpl.title}" ကို Edit လုပ်ပြီး Link ထုတ်ရန်`;
+        uploadEditorTitle.textContent = isOwnerUser
+          ? `"${tpl.title}" ကို Edit လုပ်ပြီး Link ထုတ်ရန်`
+          : `"${tpl.title}" ကို Edit လုပ်ပြီး Approve တောင်းခံရန်`;
         cardEditorMetaBar.classList.remove("hidden");
         document.getElementById("card-link-title").value = tpl.title;
-        btnApplyEditedHtml.textContent = "Edit ပြီးသား Link ထုတ်မည်";
+        btnApplyEditedHtml.textContent = isOwnerUser ? "Edit ပြီးသား Link ထုတ်မည်" : "Approve တောင်းခံမည်";
         uploadEditorFrame.srcdoc = prepareHtmlForInlineEditor(tpl.rawHtmlContent || tpl.htmlContent);
       } else {
         uploadEditorTitle.textContent = "Upload HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်";
@@ -1438,44 +1543,66 @@
           return;
         }
 
-        // Card mode: Publish edited HTML as a new link using auto slug & logged-in Gmail
-        if (!isAdminUser || !editingSourceTemplate) return;
+        if (!currentUser || !editingSourceTemplate) return;
         btnApplyEditedHtml.disabled = true;
-        btnApplyEditedHtml.textContent = "Link ထုတ်နေပါသည်...";
+        btnApplyEditedHtml.textContent = isOwnerUser ? "Link ထုတ်နေပါသည်..." : "ပေးပို့နေပါသည်...";
 
         const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
         const ownerEmailVal = getActiveOwnerEmail();
-
         let slug = generateShortSlug(7);
         const existingSnap = await getDoc(doc(db, "templates", slug));
         if (existingSnap.exists()) {
           slug = `${slug}-${generateShortSlug(3)}`;
         }
-
         const publicUrl = buildPublicUrl(slug);
-        await setDoc(doc(db, "templates", slug), {
-          title: titleVal,
-          category: editingSourceTemplate.category || "Other",
-          price: editingSourceTemplate.price || "",
-          desc: editingSourceTemplate.desc || "",
-          slug,
-          publicUrl,
-          ownerEmail: ownerEmailVal,
-          htmlContent: finalHtml,
-          isPublishedLink: true,
-          createdAt: serverTimestamp()
-        });
 
-        uploadEditorModal.classList.remove("open");
-        modalGeneratedLinkInput.value = publicUrl;
-        linkResultModal.classList.add("open");
-        await copyText(publicUrl, "Edit ပြီးသား Link ကို Copy ကူးပြီးပါပြီ!");
-        await loadTemplates();
+        if (isOwnerUser) {
+          // Owner publishes immediately
+          await setDoc(doc(db, "templates", slug), {
+            title: titleVal,
+            category: editingSourceTemplate.category || "Other",
+            price: editingSourceTemplate.price || "",
+            desc: editingSourceTemplate.desc || "",
+            slug,
+            publicUrl,
+            ownerEmail: ownerEmailVal,
+            htmlContent: finalHtml,
+            isPublishedLink: true,
+            createdAt: serverTimestamp()
+          });
+
+          uploadEditorModal.classList.remove("open");
+          modalGeneratedLinkInput.value = publicUrl;
+          linkResultModal.classList.add("open");
+          await copyText(publicUrl, "Edit ပြီးသား Link ကို Copy ကူးပြီးပါပြီ!");
+          await loadTemplates();
+        } else {
+          // User submits request for Owner Approval
+          await setDoc(doc(db, "link_requests", slug), {
+            title: titleVal,
+            category: editingSourceTemplate.category || "Other",
+            price: editingSourceTemplate.price || "",
+            desc: editingSourceTemplate.desc || "",
+            slug,
+            publicUrl,
+            ownerEmail: ownerEmailVal,
+            requesterEmail: ownerEmailVal,
+            htmlContent: finalHtml,
+            status: "pending",
+            createdAt: serverTimestamp()
+          });
+
+          uploadEditorModal.classList.remove("open");
+          showToast("Owner ထံသို့ Approve တောင်းခံပြီးပါပြီ! Approve ရပြီးပါက My Links ထဲတွင် Link ရရှိပါမည်။", "success");
+          await loadMyLinkRequests();
+        }
       } catch (err) {
-        showToast("Editor Error: " + err.message, "error");
+        showToast("Error: " + err.message, "error");
       } finally {
         btnApplyEditedHtml.disabled = false;
-        btnApplyEditedHtml.textContent = editorModeContext === "card" ? "Edit ပြီးသား Link ထုတ်မည်" : "Edit ပြီးပြီ (သိမ်းမည်)";
+        btnApplyEditedHtml.textContent = editorModeContext === "card"
+          ? (isOwnerUser ? "Edit ပြီးသား Link ထုတ်မည်" : "Approve တောင်းခံမည်")
+          : "Edit ပြီးပြီ (သိမ်းမည်)";
       }
     });
 
@@ -1490,43 +1617,57 @@
       if (modalGeneratedLinkInput.value) window.open(modalGeneratedLinkInput.value, "_blank");
     });
 
-    // Admin Panel Control (Bottom Dynamic Bar controls everything; hides catalog when open)
-    function setAdminPanelOpen(open, tabId = null) {
-      adminPanelWrap.classList.toggle("open", open);
+    // Owner Panel Control (Bottom Dynamic Bar controls everything; hides catalog when open)
+    function setOwnerPanelOpen(open, tabId = null) {
+      ownerPanelWrap.classList.toggle("open", open);
       catalogSection.classList.toggle("hidden", open);
       dynTogglePanel.classList.toggle("active", open);
-      dynToggleLabel.textContent = open ? "Hide Panel" : "Admin Panel";
+      dynToggleLabel.textContent = open ? "Hide Panel" : "Owner Panel";
 
       if (open && tabId) {
-        switchAdminTab(tabId);
+        switchOwnerTab(tabId);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       if (!open) {
+        dynApprovalsBtn.classList.remove("active");
         dynLinksBtn.classList.remove("active");
         dynBrandingBtn.classList.remove("active");
         dynTelegramBtn.classList.remove("active");
       }
     }
 
-    function switchAdminTab(tabId) {
-      document.querySelectorAll(".admin-tab-pane").forEach((pane) => {
+    function switchOwnerTab(tabId) {
+      document.querySelectorAll(".owner-tab-pane").forEach((pane) => {
         pane.classList.toggle("active", pane.id === tabId);
       });
-      adminPanelActiveTitle.textContent = PANE_TITLES[tabId] || "Admin Panel";
+      ownerPanelActiveTitle.textContent = PANE_TITLES[tabId] || "Owner Panel";
+      dynApprovalsBtn.classList.toggle("active", tabId === "tab-approvals");
       dynLinksBtn.classList.toggle("active", tabId === "tab-links");
       dynBrandingBtn.classList.toggle("active", tabId === "tab-branding");
       dynTelegramBtn.classList.toggle("active", tabId === "tab-telegram");
     }
 
     dynTogglePanel.addEventListener("click", () => {
-      const willOpen = !adminPanelWrap.classList.contains("open");
-      setAdminPanelOpen(willOpen, willOpen ? "tab-upload" : null);
+      const willOpen = !ownerPanelWrap.classList.contains("open");
+      setOwnerPanelOpen(willOpen, willOpen ? "tab-upload" : null);
     });
-    document.getElementById("btn-hide-admin").addEventListener("click", () => setAdminPanelOpen(false));
-    document.getElementById("dyn-upload-plus").addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
-    dynLinksBtn.addEventListener("click", () => setAdminPanelOpen(true, "tab-links"));
-    dynBrandingBtn.addEventListener("click", () => setAdminPanelOpen(true, "tab-branding"));
-    dynTelegramBtn.addEventListener("click", () => setAdminPanelOpen(true, "tab-telegram"));
+    document.getElementById("btn-hide-owner").addEventListener("click", () => setOwnerPanelOpen(false));
+    document.getElementById("dyn-upload-plus").addEventListener("click", () => setOwnerPanelOpen(true, "tab-upload"));
+    dynApprovalsBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-approvals"));
+    dynLinksBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-links"));
+    dynBrandingBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-branding"));
+    dynTelegramBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-telegram"));
+
+    // Approve Filter Sub-tabs
+    document.querySelectorAll(".approve-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeApproveFilter = btn.dataset.status;
+        document.querySelectorAll(".approve-filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.status === activeApproveFilter);
+        });
+        renderApprovalsList();
+      });
+    });
 
     // Custom Category Toggle (Upload & Edit)
     function bindCategorySelect(selectId, wrapId) {
@@ -1561,38 +1702,43 @@
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      isOwnerUser = !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
 
       if (user) {
         btnLogin.classList.add("hidden");
         btnLogout.classList.remove("hidden");
         btnAnswers.classList.remove("hidden");
+        btnMyLinks.classList.toggle("hidden", isOwnerUser);
         userEmailEl.textContent = user.email;
-        adminDynamicBar.classList.toggle("hidden", !isAdminUser);
-        adminBadge.classList.toggle("hidden", !isAdminUser);
-        if (!isAdminUser) setAdminPanelOpen(false);
+        ownerDynamicBar.classList.toggle("hidden", !isOwnerUser);
+        ownerBadge.classList.toggle("hidden", !isOwnerUser);
+        if (!isOwnerUser) setOwnerPanelOpen(false);
 
-        if (pendingOrderAfterLogin) {
-          const tpl = pendingOrderAfterLogin;
-          pendingOrderAfterLogin = null;
-          openOrderModal(tpl);
+        if (pendingActionAfterLogin) {
+          const act = pendingActionAfterLogin;
+          pendingActionAfterLogin = null;
+          if (act.type === "order") openOrderModal(act.tpl);
+          if (act.type === "edit") openUploadEditor(act.tpl.rawHtmlContent, "card", act.tpl);
         }
       } else {
         btnLogin.classList.remove("hidden");
         btnLogout.classList.add("hidden");
         btnAnswers.classList.add("hidden");
+        btnMyLinks.classList.add("hidden");
         answersCountEl.textContent = "0";
-        adminDynamicBar.classList.add("hidden");
-        setAdminPanelOpen(false);
-        adminBadge.classList.add("hidden");
+        myLinksCountEl.textContent = "0";
+        ownerDynamicBar.classList.add("hidden");
+        setOwnerPanelOpen(false);
+        ownerBadge.classList.add("hidden");
         userEmailEl.textContent = "";
       }
 
       await Promise.all([
-        loadBranding(isAdminUser),
-        loadTelegramLink(isAdminUser),
+        loadBranding(isOwnerUser),
+        loadTelegramLink(isOwnerUser),
         loadTemplates(),
-        user ? loadCrushAnswers() : Promise.resolve()
+        user ? loadCrushAnswers() : Promise.resolve(),
+        isOwnerUser ? loadAllLinkRequests() : (user ? loadMyLinkRequests() : Promise.resolve())
       ]);
     });
 
@@ -1618,21 +1764,19 @@
       }
     }
 
-    async function loadBranding(isAdmin) {
+    async function loadBranding(isOwner) {
       try {
         const snap = await getDoc(doc(db, "settings", "branding"));
         if (snap.exists()) {
           const d = snap.data();
           applyBrandingToUI(d.siteName, d.siteLogo);
-          if (isAdmin) {
+          if (isOwner) {
             document.getElementById("brand-name-input").value = d.siteName || "Epostcard MM";
             document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
-            brandingStatusEl.textContent = "Updated";
-            brandingStatusEl.className = "status-pill status-ok";
           }
         } else {
           applyBrandingToUI("Epostcard MM", "");
-          if (isAdmin) {
+          if (isOwner) {
             document.getElementById("brand-name-input").value = "Epostcard MM";
           }
         }
@@ -1692,7 +1836,7 @@
 
     document.getElementById("branding-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const nameVal = document.getElementById("brand-name-input").value.trim() || "Epostcard MM";
       const urlInput = document.getElementById("brand-logo-url").value.trim();
@@ -1709,8 +1853,6 @@
           updatedAt: serverTimestamp()
         });
         applyBrandingToUI(nameVal, logoToSave);
-        brandingStatusEl.textContent = "Saved";
-        brandingStatusEl.className = "status-pill status-ok";
         showToast("Website Logo & Name သိမ်းဆည်းပြီးပါပြီ!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
@@ -1730,18 +1872,14 @@
       return val;
     }
 
-    async function loadTelegramLink(isAdmin) {
+    async function loadTelegramLink(isOwner) {
       try {
         const snap = await getDoc(doc(db, "settings", "telegram"));
         if (snap.exists()) {
           const rawLink = snap.data().teleLink || "";
-          adminTelegramUrl = formatTelegramUrl(rawLink);
-          if (isAdmin) {
+          ownerTelegramUrl = formatTelegramUrl(rawLink);
+          if (isOwner) {
             document.getElementById("tg-link").value = rawLink;
-            if (adminTelegramUrl) {
-              tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
-              tgStatusEl.className = "status-pill status-ok";
-            }
           }
         }
       } catch (err) {
@@ -1751,7 +1889,7 @@
 
     document.getElementById("telegram-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const rawLink = document.getElementById("tg-link").value.trim();
       const btnSave = document.getElementById("btn-save-tg");
@@ -1763,10 +1901,8 @@
           teleLink: rawLink,
           updatedAt: serverTimestamp()
         });
-        adminTelegramUrl = formatTelegramUrl(rawLink);
-        tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
-        tgStatusEl.className = "status-pill status-ok";
-        showToast("Admin Telegram Info သိမ်းဆည်းပြီးပါပြီ!", "success");
+        ownerTelegramUrl = formatTelegramUrl(rawLink);
+        showToast("Owner Telegram Info သိမ်းဆည်းပြီးပါပြီ!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
@@ -1775,10 +1911,10 @@
       }
     });
 
-    // Upload Template (Saves Template only; does NOT output link immediately)
+    // Upload Template (Owner Only)
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const title = document.getElementById("tpl-title").value.trim();
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
@@ -1853,7 +1989,7 @@
             id: docSnap.id,
             slug,
             publicUrl: buildPublicUrl(slug),
-            ownerEmail: data.ownerEmail || ADMIN_EMAIL,
+            ownerEmail: data.ownerEmail || OWNER_EMAIL,
             title: data.title || "Untitled",
             category: data.category || "Other",
             price: data.price || "",
@@ -1881,7 +2017,7 @@
       linksCountPill.textContent = `${generatedLinks.length} Links`;
 
       if (generatedLinks.length === 0) {
-        generatedLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Edit လုပ်ပြီး ထုတ်ထားသော Link များ မရှိသေးပါ။ Template Card ပေါ်မှ Edit (ခဲတံပုံ) နှိပ်၍ Link ထုတ်နိုင်ပါသည်။</p>`;
+        generatedLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Link များ မရှိသေးပါ။</p>`;
         return;
       }
 
@@ -1892,7 +2028,7 @@
         el.innerHTML = `
           <div class="answer-top">
             <span class="answer-title">${escapeHtml(item.title)}</span>
-            <span class="answer-time">Edited Link</span>
+            <span class="answer-time">${escapeHtml(item.ownerEmail)}</span>
           </div>
           <div class="generated-link-row">
             <input type="text" value="${escapeAttr(item.publicUrl)}" readonly />
@@ -1917,6 +2053,236 @@
           }
         });
         generatedLinksListEl.appendChild(el);
+      });
+    }
+
+    // Owner: Load & Manage User Link Requests (Pending / Approved / Rejected)
+    async function loadAllLinkRequests() {
+      if (!isOwnerUser) return;
+      try {
+        const snap = await getDocs(collection(db, "link_requests"));
+        allLinkRequests = [];
+        snap.forEach((d) => {
+          allLinkRequests.push({ id: d.id, ...d.data() });
+        });
+        allLinkRequests.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        const pendingCount = allLinkRequests.filter((r) => (r.status || "pending") === "pending").length;
+        const approvedCount = allLinkRequests.filter((r) => r.status === "approved").length;
+        const rejectedCount = allLinkRequests.filter((r) => r.status === "rejected").length;
+
+        document.getElementById("count-pending").textContent = `(${pendingCount})`;
+        document.getElementById("count-approved").textContent = `(${approvedCount})`;
+        document.getElementById("count-rejected").textContent = `(${rejectedCount})`;
+        dynPendingBadge.textContent = String(pendingCount);
+        dynPendingBadge.classList.toggle("hidden", pendingCount === 0);
+
+        renderApprovalsList();
+      } catch (err) {
+        approvalsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderApprovalsList() {
+      const filtered = allLinkRequests.filter((r) => (r.status || "pending") === activeApproveFilter);
+      if (filtered.length === 0) {
+        approvalsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">${escapeHtml(activeApproveFilter.toUpperCase())} ဖြစ်နေသော Request များ မရှိပါ။</p>`;
+        return;
+      }
+
+      approvalsListEl.innerHTML = "";
+      filtered.forEach((req) => {
+        const status = req.status || "pending";
+        const timeStr = req.createdAt && req.createdAt.toDate ? req.createdAt.toDate().toLocaleString() : "Just now";
+        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
+        const statusLabel = status === "approved" ? "Approved" : (status === "rejected" ? "Rejected" : "Pending");
+
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <div>
+              <span class="answer-title">${escapeHtml(req.title || "Card Request")}</span>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">User: ${escapeHtml(req.requesterEmail || req.ownerEmail || "")}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="status-pill ${statusClass}">${statusLabel}</span>
+              <span class="answer-time">${escapeHtml(timeStr)}</span>
+            </div>
+          </div>
+          ${status === "approved" ? `
+            <div class="generated-link-row">
+              <input type="text" value="${escapeAttr(req.publicUrl || buildPublicUrl(req.slug || req.id))}" readonly />
+              <button type="button" class="btn-neu btn-copy-req">Copy</button>
+            </div>
+          ` : ""}
+          <div class="answer-foot">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-neu btn-preview-req">Preview</button>
+              ${status !== "approved" ? `<button type="button" class="btn-success btn-approve-req">Approve</button>` : ""}
+              ${status !== "rejected" ? `<button type="button" class="btn-danger btn-reject-req" style="padding:8px 12px;">Reject</button>` : ""}
+            </div>
+            <button type="button" class="btn-danger btn-icon btn-del-req" title="ဖျက်မည်">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+
+        el.querySelector(".btn-preview-req").addEventListener("click", () => {
+          previewFrame.srcdoc = req.htmlContent || "";
+          document.getElementById("preview-title").textContent = req.title || "Preview";
+          previewEditLinkBtn.classList.add("hidden");
+          document.getElementById("preview-order-btn").classList.add("hidden");
+          previewModal.classList.add("open");
+        });
+
+        const copyBtn = el.querySelector(".btn-copy-req");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => copyText(req.publicUrl || buildPublicUrl(req.slug || req.id)));
+        }
+
+        const appBtn = el.querySelector(".btn-approve-req");
+        if (appBtn) {
+          appBtn.addEventListener("click", async () => {
+            appBtn.disabled = true;
+            try {
+              const slug = req.slug || req.id;
+              const publicUrl = req.publicUrl || buildPublicUrl(slug);
+              await setDoc(doc(db, "templates", slug), {
+                title: req.title || "Epostcard",
+                category: req.category || "Other",
+                price: req.price || "",
+                desc: req.desc || "",
+                slug,
+                publicUrl,
+                ownerEmail: (req.ownerEmail || req.requesterEmail || OWNER_EMAIL).toLowerCase(),
+                htmlContent: req.htmlContent || "",
+                isPublishedLink: true,
+                createdAt: serverTimestamp()
+              });
+              await updateDoc(doc(db, "link_requests", req.id), {
+                status: "approved",
+                publicUrl,
+                updatedAt: serverTimestamp()
+              });
+              showToast("Approve ပေးပြီးပါပြီ — Link အသုံးပြုနိုင်ပါပြီ!", "success");
+              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+            } catch (err) {
+              showToast("Approve Error: " + err.message, "error");
+            }
+          });
+        }
+
+        const rejBtn = el.querySelector(".btn-reject-req");
+        if (rejBtn) {
+          rejBtn.addEventListener("click", async () => {
+            rejBtn.disabled = true;
+            try {
+              const slug = req.slug || req.id;
+              await updateDoc(doc(db, "link_requests", req.id), {
+                status: "rejected",
+                updatedAt: serverTimestamp()
+              });
+              await deleteDoc(doc(db, "templates", slug)).catch(() => {});
+              showToast("Request ကို Reject လုပ်ပြီးပါပြီ", "info");
+              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+            } catch (err) {
+              showToast("Reject Error: " + err.message, "error");
+            }
+          });
+        }
+
+        el.querySelector(".btn-del-req").addEventListener("click", async () => {
+          const ok = await askConfirm(`"${req.title || "Request"}" ကို ဖျက်မှာ သေချာပါသလား?`);
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "link_requests", req.id));
+            await deleteDoc(doc(db, "templates", req.slug || req.id)).catch(() => {});
+            showToast("ဖျက်ပြီးပါပြီ", "success");
+            await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+
+        approvalsListEl.appendChild(el);
+      });
+    }
+
+    // User: Load & View Own Link Requests (My Links)
+    const myLinksModal = document.getElementById("my-links-modal");
+    const myLinksListEl = document.getElementById("my-links-list");
+
+    btnMyLinks.addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("my-links-email").textContent = `Gmail: ${currentUser.email}`;
+      myLinksModal.classList.add("open");
+      await loadMyLinkRequests();
+    });
+    document.getElementById("close-my-links-x").addEventListener("click", () => myLinksModal.classList.remove("open"));
+    document.getElementById("btn-refresh-my-links").addEventListener("click", async () => {
+      await loadMyLinkRequests();
+      showToast("Link အခြေအနေများကို ပြန်စစ်ပြီးပါပြီ", "success");
+    });
+
+    async function loadMyLinkRequests() {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      try {
+        const q = query(collection(db, "link_requests"), where("requesterEmail", "==", myEmail));
+        const snap = await getDocs(q);
+        myLinkRequests = [];
+        snap.forEach((d) => myLinkRequests.push({ id: d.id, ...d.data() }));
+        myLinkRequests.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        myLinksCountEl.textContent = String(myLinkRequests.length);
+        renderMyLinksList();
+      } catch (err) {
+        myLinksListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderMyLinksList() {
+      if (myLinkRequests.length === 0) {
+        myLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Link တောင်းခံထားခြင်း မရှိသေးပါ။</p>`;
+        return;
+      }
+
+      myLinksListEl.innerHTML = "";
+      myLinkRequests.forEach((req) => {
+        const status = req.status || "pending";
+        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
+        const statusText = status === "approved" ? "Approved (သုံးနိုင်ပါပြီ)" : (status === "rejected" ? "Rejected" : "Pending (Owner စစ်ဆေးနေပါသည်)");
+        const url = req.publicUrl || buildPublicUrl(req.slug || req.id);
+
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(req.title || "My Card")}</span>
+            <span class="status-pill ${statusClass}">${statusText}</span>
+          </div>
+          ${status === "approved" ? `
+            <div class="generated-link-row">
+              <input type="text" value="${escapeAttr(url)}" readonly />
+              <button type="button" class="btn-primary btn-copy-my">Copy</button>
+              <button type="button" class="btn-neu btn-open-my">Open</button>
+            </div>
+          ` : ""}
+        `;
+        if (status === "approved") {
+          el.querySelector(".btn-copy-my").addEventListener("click", () => copyText(url));
+          el.querySelector(".btn-open-my").addEventListener("click", () => window.open(url, "_blank"));
+        }
+        myLinksListEl.appendChild(el);
       });
     }
 
@@ -1990,10 +2356,10 @@
             <div class="card-actions">
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
-              ${isAdminUser ? `
-                <button type="button" class="btn-neu btn-icon btn-visual-edit" title="Edit လုပ်ပြီး Link ထုတ်မည်">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                </button>
+              <button type="button" class="btn-neu btn-icon btn-visual-edit" title="${isOwnerUser ? "Edit လုပ်ပြီး Link ထုတ်မည်" : "Edit လုပ်ပြီး Approve တောင်းမည်"}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              ${isOwnerUser ? `
                 <button type="button" class="btn-neu btn-icon btn-edit" title="Template Info ပြင်ဆင်မည်">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
@@ -2009,9 +2375,9 @@
         card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
+        card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
 
-        if (isAdminUser) {
-          card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
+        if (isOwnerUser) {
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
             const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
@@ -2067,7 +2433,7 @@
 
     document.getElementById("edit-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const id = document.getElementById("edit-tpl-id").value;
       const title = document.getElementById("edit-tpl-title").value.trim();
@@ -2115,12 +2481,14 @@
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
     const previewEditLinkBtn = document.getElementById("preview-edit-link-btn");
+    const previewOrderBtn = document.getElementById("preview-order-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
-      previewEditLinkBtn.classList.toggle("hidden", !isAdminUser);
+      previewEditLinkBtn.classList.remove("hidden");
+      previewOrderBtn.classList.remove("hidden");
       previewModal.classList.add("open");
     }
 
@@ -2136,7 +2504,7 @@
       previewFrame.srcdoc = "";
     });
 
-    document.getElementById("preview-order-btn").addEventListener("click", () => {
+    previewOrderBtn.addEventListener("click", () => {
       previewModal.classList.remove("open");
       previewFrame.srcdoc = "";
       if (selectedTemplate) initiateOrder(selectedTemplate);
@@ -2145,7 +2513,7 @@
     // Order Flow
     function initiateOrder(tpl) {
       if (!currentUser) {
-        pendingOrderAfterLogin = tpl;
+        pendingActionAfterLogin = { type: "order", tpl };
         handleLogin();
         return;
       }
@@ -2167,21 +2535,21 @@
       e.preventDefault();
       if (!selectedTemplate || !currentUser) return;
 
-      if (!adminTelegramUrl) {
-        showToast("Admin မှ Telegram Link မထည့်ရသေးပါ။", "error");
+      if (!ownerTelegramUrl) {
+        showToast("Owner မှ Telegram Link မထည့်ရသေးပါ။", "error");
         return;
       }
 
       const note = document.getElementById("order-note").value.trim();
       const orderText =
-        `မင်္ဂလာပါ Admin ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
+        `မင်္ဂလာပါ Owner ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
         `📌 Template: ${selectedTemplate.title}\n` +
         `🏷️ Category: ${selectedTemplate.category}\n` +
         `💰 Price: ${selectedTemplate.price}\n` +
         `📧 Gmail: ${currentUser.email}\n` +
         `📝 Note: ${note}`;
 
-      const targetUrl = `${adminTelegramUrl}?text=${encodeURIComponent(orderText)}`;
+      const targetUrl = `${ownerTelegramUrl}?text=${encodeURIComponent(orderText)}`;
       orderModal.classList.remove("open");
       e.target.reset();
       window.open(targetUrl, "_blank");
