@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Epostcard MM</title>
+  <title>EPOSTCARDMM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -14,7 +14,7 @@
       height: 100%;
       overflow: hidden;
       background: #e6f0fa;
-      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     #card-frame {
       width: 100%;
@@ -33,48 +33,118 @@
       padding: 24px;
       text-align: center;
       color: #0f172a;
-      gap: 12px;
     }
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 3.5px solid rgba(2, 132, 199, 0.2);
-      border-top-color: #0284c7;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+    .state-card {
+      width: 100%;
+      max-width: 420px;
+      background: #e6f0fa;
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 10px 10px 24px rgba(163, 189, 218, 0.58), -10px -10px 24px rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .wave-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+    }
+    .wave-brand span {
+      display: inline-block;
+      animation: waveFloat 1.5s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px); color: #0ea5e9; }
+      50% { transform: translateY(-7px); color: #2563eb; }
+    }
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      color: #0369a1;
+    }
+    .status-badge.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #b45309;
+    }
+    .status-badge.error {
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+    .state-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .muted {
+      color: #475569;
+      font-size: 0.9rem;
+      max-width: 340px;
+      line-height: 1.55;
     }
     .btn-home {
       margin-top: 6px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      box-shadow: 4px 4px 14px rgba(37, 99, 235, 0.3), -3px -3px 10px rgba(255, 255, 255, 0.8);
+      transition: transform 0.18s ease;
     }
-    .muted {
-      color: #475569;
-      font-size: 0.9rem;
-      max-width: 360px;
-      line-height: 1.5;
+    .btn-home:active {
+      transform: scale(0.96);
     }
   </style>
 </head>
 <body>
+  <!-- Loading Phase -->
   <div id="loading-screen" class="state-screen">
-    <div class="spinner"></div>
-    <p class="muted">Card ကို ဖွင့်နေပါသည်...</p>
+    <div class="state-card">
+      <div class="wave-brand" aria-label="EPOSTCARDMM">
+        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+      </div>
+      <p class="muted">Loading Please Wait...</p>
+    </div>
   </div>
 
+  <!-- Pending Approval Phase -->
+  <div id="pending-screen" class="state-screen" style="display:none;">
+    <div class="state-card">
+      <div class="wave-brand" aria-label="EPOSTCARDMM">
+        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+      </div>
+      <span class="status-badge warn">Pending Approval</span>
+      <h2 class="state-title">Link Not Active Yet</h2>
+      <p class="muted">This card is waiting for owner approval. Please check back again once it has been approved.</p>
+      <a class="btn-home" id="pending-home-link" href="/order/">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- 404 Error Phase -->
   <div id="error-screen" class="state-screen" style="display:none;">
-    <h2 style="font-size:1.3rem;">Card မတွေ့ရှိပါ</h2>
-    <p class="muted" id="error-msg">ဤ Link သည် ဖျက်လိုက်ပြီးဖြစ်နိုင်သည် သို့မဟုတ် မှားယွင်းနေပါသည်။</p>
-    <a class="btn-home" href="./">ပင်မစာမျက်နှာသို့ သွားမည်</a>
+    <div class="state-card">
+      <div class="wave-brand" aria-label="EPOSTCARDMM">
+        <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+      </div>
+      <span class="status-badge error">404 Not Found</span>
+      <h2 class="state-title">Link Not Found</h2>
+      <p class="muted" id="error-msg">This link does not exist, may have been removed, or the address is incorrect.</p>
+      <a class="btn-home" id="error-home-link" href="/order/">Back to Home</a>
+    </div>
   </div>
 
   <iframe id="card-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads"></iframe>
@@ -97,11 +167,16 @@
     const db = getFirestore(app);
 
     const loadingScreen = document.getElementById("loading-screen");
+    const pendingScreen = document.getElementById("pending-screen");
     const errorScreen = document.getElementById("error-screen");
     const errorMsg = document.getElementById("error-msg");
     const cardFrame = document.getElementById("card-frame");
 
-    function extractSlug() {
+    const homePath = window.location.pathname.startsWith("/order") ? "/order/" : "/";
+    document.getElementById("pending-home-link").href = homePath;
+    document.getElementById("error-home-link").href = homePath;
+
+    function extractSlugFromPath() {
       const params = new URLSearchParams(window.location.search);
       const querySlug = params.get("id") || params.get("slug");
       if (querySlug) return decodeURIComponent(querySlug).trim();
@@ -112,17 +187,16 @@
         .filter(Boolean);
 
       if (segments.length === 0) return "";
-      const last = segments[segments.length - 1];
-      if (last === "view.html" || last === "404.html" || last === "index.html" || last === "order") {
-        return "";
-      }
-      return decodeURIComponent(last);
+      const filtered = segments.filter(
+        (s) => s !== "order" && s !== "404.html" && s !== "view.html" && s !== "index.html"
+      );
+      return filtered.length > 0 ? decodeURIComponent(filtered[filtered.length - 1]) : "";
     }
 
     let loadedCardMeta = null;
 
     async function loadCard() {
-      const slug = extractSlug();
+      const slug = extractSlugFromPath();
       if (!slug) {
         loadingScreen.style.display = "none";
         errorScreen.style.display = "flex";
@@ -138,9 +212,15 @@
         }
 
         const data = snap.data();
+        if (data.status === "pending" || data.approved === false) {
+          loadingScreen.style.display = "none";
+          pendingScreen.style.display = "flex";
+          return;
+        }
+
         loadedCardMeta = {
           slug,
-          title: data.title || "Epostcard MM",
+          title: data.title || "EPOSTCARDMM",
           ownerEmail: (data.ownerEmail || "kyikhantkyaw167298@gmail.com").toLowerCase()
         };
 
@@ -150,7 +230,7 @@
         cardFrame.style.display = "block";
       } catch (err) {
         loadingScreen.style.display = "none";
-        errorMsg.textContent = "Error: " + err.message;
+        errorMsg.textContent = "Unable to load this link: " + err.message;
         errorScreen.style.display = "flex";
       }
     }
