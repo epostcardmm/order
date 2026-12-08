@@ -2716,16 +2716,39 @@
       if (!currentUser || !currentUser.email) return;
       const myEmail = currentUser.email.trim().toLowerCase();
       try {
-        const q = query(collection(db, "link_requests"), where("requesterEmail", "==", myEmail));
-        const snap = await getDocs(q);
-        myLinkRequests = [];
-        snap.forEach((d) => myLinkRequests.push({ id: d.id, ...d.data() }));
-        myLinkRequests.sort((a, b) => {
+        let items = [];
+        try {
+          const q = query(collection(db, "link_requests"), where("requesterEmail", "==", myEmail));
+          const snap = await getDocs(q);
+          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        } catch (reqErr) {
+          if (!isOwnerUser) throw reqErr;
+        }
+
+        if (isOwnerUser) {
+          const ownerLinks = generatedLinks
+            .filter((g) => (g.ownerEmail || "").toLowerCase() === myEmail)
+            .map((g) => ({
+              id: g.id,
+              slug: g.slug,
+              title: g.title,
+              publicUrl: g.publicUrl,
+              status: "approved",
+              createdAt: null
+            }));
+          const seenIds = new Set(items.map((x) => x.id));
+          ownerLinks.forEach((ol) => {
+            if (!seenIds.has(ol.id)) items.push(ol);
+          });
+        }
+
+        items.sort((a, b) => {
           const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
           const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
           return tb - ta;
         });
 
+        myLinkRequests = items;
         document.getElementById("pf-links-count").textContent = String(myLinkRequests.length);
         renderMyLinksList();
       } catch (err) {
