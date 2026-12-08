@@ -213,11 +213,22 @@
     }
 
     let answerSubmitted = false;
+    const submittedStepKeys = new Set();
     window.addEventListener("message", async (event) => {
       const msg = event.data;
-      if (!msg || msg.type !== "CRUSH_ANSWER" || !loadedCardMeta || answerSubmitted) return;
+      if (!msg || msg.type !== "CRUSH_ANSWER" || !loadedCardMeta) return;
 
-      answerSubmitted = true;
+      const isMulti = !!msg.allowMultiple || !!msg.step;
+      const stepKey = msg.sessionId || msg.step || "";
+
+      if (isMulti) {
+        if (stepKey && submittedStepKeys.has(stepKey)) return;
+        if (stepKey) submittedStepKeys.add(stepKey);
+      } else {
+        if (answerSubmitted) return;
+        answerSubmitted = true;
+      }
+
       try {
         const clicksText = msg.clickCounts
           ? Object.entries(msg.clickCounts).map(([k, v]) => `${k}: ${v}`).join(", ")
@@ -236,7 +247,8 @@
         });
       } catch (err) {
         console.error("Failed to save crush answer:", err);
-        answerSubmitted = false;
+        if (isMulti && stepKey) submittedStepKeys.delete(stepKey);
+        else answerSubmitted = false;
       }
     });
 
