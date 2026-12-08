@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Epostcard MM — Template Store</title>
+  <title>EPOSTCARDMM — Template Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #e6f0fa;
@@ -24,11 +24,11 @@
       --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
       --accent-soft: rgba(14, 165, 233, 0.14);
       --danger: #dc2626;
-      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --success: #059669;
-      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-soft: rgba(16, 185, 129, 0.16);
       --warn: #b45309;
-      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-soft: rgba(245, 158, 11, 0.16);
       --radius: 20px;
     }
 
@@ -36,7 +36,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -46,6 +46,52 @@
       color: var(--text-main);
       padding-bottom: 100px;
       overflow-x: hidden;
+    }
+
+    /* Wave Loading Animation */
+    .wave-loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 40px 16px;
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+    .wave-brand {
+      display: inline-flex;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+    }
+    .wave-brand span {
+      display: inline-block;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: waveFloat 1.4s ease-in-out infinite;
+    }
+    .wave-brand span:nth-child(1) { animation-delay: 0.00s; }
+    .wave-brand span:nth-child(2) { animation-delay: 0.07s; }
+    .wave-brand span:nth-child(3) { animation-delay: 0.14s; }
+    .wave-brand span:nth-child(4) { animation-delay: 0.21s; }
+    .wave-brand span:nth-child(5) { animation-delay: 0.28s; }
+    .wave-brand span:nth-child(6) { animation-delay: 0.35s; }
+    .wave-brand span:nth-child(7) { animation-delay: 0.42s; }
+    .wave-brand span:nth-child(8) { animation-delay: 0.49s; }
+    .wave-brand span:nth-child(9) { animation-delay: 0.56s; }
+    .wave-brand span:nth-child(10) { animation-delay: 0.63s; }
+    .wave-brand span:nth-child(11) { animation-delay: 0.70s; }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .wave-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     /* Header */
@@ -107,7 +153,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .badge-admin {
+    .badge-owner {
       background: var(--accent-soft);
       color: #0369a1;
       border: 1px solid rgba(14, 165, 233, 0.28);
@@ -129,12 +175,12 @@
       color: var(--text-muted);
       font-weight: 600;
       display: none;
-      max-width: 180px;
+      max-width: 170px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    @media (min-width: 680px) {
+    @media (min-width: 760px) {
       .user-email { display: inline-block; }
     }
 
@@ -163,6 +209,12 @@
     .btn-primary:hover:not(:disabled) {
       box-shadow: 5px 5px 16px rgba(14, 165, 233, 0.36), -3px -3px 10px rgba(255, 255, 255, 0.85);
       transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.25);
     }
 
     .btn-neu {
@@ -206,13 +258,13 @@
       padding: 0 14px;
     }
 
-    /* Collapsible Admin Control Panel */
-    #admin-panel-wrap {
+    /* Collapsible Owner Control Panel */
+    #owner-panel-wrap {
       display: none;
       margin-bottom: 24px;
       animation: slideDown 0.25s ease;
     }
-    #admin-panel-wrap.open {
+    #owner-panel-wrap.open {
       display: block;
     }
     @keyframes slideDown {
@@ -225,43 +277,19 @@
       box-shadow: var(--neu-out);
       border: var(--border-soft);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
     }
 
-    .admin-panel-header {
+    .owner-panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 16px;
     }
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      box-shadow: var(--neu-in);
-      padding: 6px;
-      border-radius: 16px;
-    }
-    .admin-tab-btn {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: none;
-    }
-    .admin-tab-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--neu-out-sm);
-    }
 
-    .admin-tab-pane { display: none; }
-    .admin-tab-pane.active { display: block; }
+    .owner-tab-pane { display: none; }
+    .owner-tab-pane.active { display: block; }
 
     .pane-title-row {
       display: flex;
@@ -271,10 +299,6 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-    .pane-title-row h3 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
 
     .status-pill {
       font-size: 0.74rem;
@@ -282,19 +306,67 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .status-ok { background: var(--success-soft); color: var(--success); }
-    .status-warn { background: var(--warn-soft); color: var(--warn); }
+    .status-ok, .status-approved { background: var(--success-soft); color: var(--success); }
+    .status-warn, .status-pending { background: var(--warn-soft); color: var(--warn); }
+    .status-rejected { background: var(--danger-soft); color: var(--danger); }
 
+    /* Approve Filter Sub-tabs with Distinct Colors */
+    .approve-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .approve-filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .approve-filter-btn[data-status="pending"].active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(217, 119, 6, 0.3);
+    }
+    .approve-filter-btn[data-status="approved"].active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.3);
+    }
+    .approve-filter-btn[data-status="rejected"].active {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(220, 38, 38, 0.3);
+    }
+
+    /* Evenly Aligned 2-Column Form Grid */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
       margin-bottom: 12px;
+      min-width: 0;
+    }
+    .form-grid .field {
+      margin-bottom: 0;
+    }
+    .field.full-span {
+      grid-column: 1 / -1;
     }
     label {
       font-size: 0.8rem;
@@ -303,6 +375,7 @@
     }
     input, textarea, select {
       width: 100%;
+      min-height: 44px;
       background: var(--surface);
       box-shadow: var(--neu-in);
       border: 1px solid rgba(255, 255, 255, 0.55);
@@ -318,26 +391,41 @@
       box-shadow: var(--neu-in), 0 0 0 3px rgba(14, 165, 233, 0.14);
     }
 
+    /* Styled Choose File Button */
+    input[type="file"] {
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    input[type="file"]::file-selector-button {
+      background: var(--accent-grad);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      margin-right: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    input[type="file"]::file-selector-button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
     .upload-actions-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 16px;
     }
 
-    /* Generated Link Result Box */
-    .generated-link-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--surface-soft);
-      box-shadow: var(--neu-in);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
     .generated-link-row {
       display: flex;
       align-items: center;
@@ -357,11 +445,11 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .logo-preview-box {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 16px;
       background: var(--surface);
       box-shadow: var(--neu-out-sm);
@@ -488,7 +576,6 @@
       }
     }
 
-    /* Compact 3:4 Preview Frame */
     .card-preview-wrap {
       position: relative;
       width: 100%;
@@ -553,6 +640,18 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .card-pop-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.28);
+    }
 
     .card-body {
       padding: 10px 4px 2px;
@@ -616,8 +715,8 @@
       .card-actions .btn-icon { width: 31px; height: 31px; border-radius: 10px; }
     }
 
-    /* Admin Floating Dynamic Bar */
-    .admin-dynamic-bar {
+    /* Bottom Floating Bar (Template, Popular, My Profile - visible for both User & Owner) */
+    .floating-dynamic-bar {
       position: fixed;
       bottom: 16px;
       left: 50%;
@@ -641,28 +740,166 @@
       box-shadow: var(--neu-out-sm);
       border: var(--border-soft);
       border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 0.78rem;
+      padding: 8px 14px;
+      font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .dyn-btn.active {
-      box-shadow: var(--neu-in);
-      color: var(--accent);
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.28);
     }
-    .dyn-plus-btn {
-      width: 40px;
-      height: 40px;
+    .dyn-badge {
+      background: var(--warn);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Left Vertical Collapsible Owner Control Bar */
+    .owner-left-dock {
+      position: fixed;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .owner-left-dock.collapsed {
+      transform: translate(calc(-100% + 34px), -50%);
+    }
+    .owner-left-bar {
+      background: rgba(230, 240, 250, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), var(--neu-out);
+      border: var(--border-soft);
+      border-radius: 26px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .owner-left-btn {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text-main);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      position: relative;
+    }
+    .owner-left-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.3);
+    }
+    .owner-left-plus {
+      width: 42px;
+      height: 42px;
       padding: 0;
       border-radius: 999px;
       background: var(--accent-grad);
       color: #fff;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+    .owner-left-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--warn);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+    .owner-dock-handle {
+      width: 28px;
+      height: 52px;
+      padding: 0;
+      border-radius: 0 14px 14px 0;
+      background: rgba(230, 240, 250, 0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      color: var(--accent);
+    }
+
+    /* My Profile Page */
+    .profile-card {
+      max-width: 520px;
+      margin: 12px auto 0;
+      background: var(--surface);
+      box-shadow: var(--neu-out);
+      border: var(--border-soft);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(163, 189, 218, 0.32);
+    }
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-    @media (max-width: 480px) {
-      .dyn-btn span.dyn-label { display: none; }
-      .dyn-btn { padding: 9px 11px; }
+    .profile-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .profile-menu-item {
+      width: 100%;
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .profile-menu-item:hover {
+      background: var(--surface-soft);
+    }
+    .profile-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .profile-menu-item.danger {
+      color: var(--danger);
     }
 
     /* Modals */
@@ -678,6 +915,9 @@
       padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
+    #upload-editor-modal { z-index: 75; }
+    #link-result-modal { z-index: 90; }
+    #confirm-modal { z-index: 95; }
 
     .preview-box {
       background: var(--surface);
@@ -699,6 +939,7 @@
       align-items: center;
       gap: 10px;
       background: var(--surface);
+      flex-wrap: wrap;
     }
     .preview-header strong {
       font-size: 0.95rem;
@@ -711,6 +952,22 @@
       height: 100%;
       border: none;
       background: #fff;
+    }
+
+    .editor-meta-bar {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid rgba(163, 189, 218, 0.35);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .editor-meta-bar input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
     }
 
     .modal-box {
@@ -733,20 +990,14 @@
     }
     .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
 
-    /* Crush Answers Button & Cards */
-    .answers-btn {
-      position: relative;
-      padding: 8px 13px;
-      font-size: 0.82rem;
-    }
     .answers-badge {
       background: var(--accent-grad);
       color: #fff;
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      min-width: 20px;
+      min-width: 22px;
       text-align: center;
     }
     .answers-list {
@@ -796,6 +1047,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -806,7 +1058,7 @@
       position: fixed;
       top: 72px;
       right: 16px;
-      z-index: 80;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -831,140 +1083,7 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-
-    /* Aligned Form Grid & Styled Choose File */
-    .form-grid { align-items: end; }
-    .field { margin-bottom: 12px; }
-    .form-grid .field { margin-bottom: 0; }
-    .form-grid { margin-bottom: 12px; }
-    .field input:not([type="file"]),
-    .field select { height: 42px; }
-    .sr-only-file {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-    .file-picker-box {
-      width: 100%; height: 42px;
-      background: var(--surface); box-shadow: var(--neu-in);
-      border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 13px;
-      padding: 4px 10px 4px 5px; display: flex; align-items: center; gap: 8px; overflow: hidden;
-    }
-    .file-choose-btn {
-      height: 32px; padding: 0 11px; border-radius: 10px;
-      background: var(--accent-grad); color: #fff; font-size: 0.76rem; font-weight: 700;
-      white-space: nowrap; flex-shrink: 0; cursor: pointer;
-      box-shadow: 2px 2px 8px rgba(37, 99, 235, 0.28);
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .file-name-label {
-      font-size: 0.78rem; color: var(--text-muted);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
-    }
-
-    /* Left Vertical Collapsible Owner Dynamic Bar */
-    .admin-dynamic-bar {
-      position: fixed;
-      left: 14px;
-      bottom: auto;
-      top: 50%;
-      transform: translateY(-50%);
-      flex-direction: column;
-      align-items: stretch;
-      border-radius: 22px;
-      padding: 8px;
-      gap: 7px;
-      max-width: none;
-    }
-    .admin-dynamic-bar.collapsed {
-      left: 8px;
-      padding: 6px;
-      border-radius: 16px;
-    }
-    .admin-dynamic-bar.collapsed .dyn-item { display: none; }
-    .admin-dynamic-bar .dyn-btn { justify-content: flex-start; border-radius: 14px; }
-    .admin-dynamic-bar .dyn-plus-btn { width: 100%; height: 38px; border-radius: 14px; }
-    .dyn-collapse-btn {
-      background: var(--surface); color: var(--accent);
-      box-shadow: var(--neu-out-sm); border: var(--border-soft);
-      border-radius: 12px; padding: 7px; font-size: 0.75rem; font-weight: 800;
-    }
-
-
-    /* Bottom Floating Dynamic Bar (Templates | Popular | My Profile) */
-    .bottom-nav-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      background: rgba(230, 240, 250, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), var(--neu-out);
-      border: var(--border-soft);
-      border-radius: 999px;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      max-width: calc(100vw - 24px);
-    }
-    .bottom-nav-btn {
-      background: var(--surface);
-      color: var(--text-muted);
-      box-shadow: var(--neu-out-sm);
-      border: var(--border-soft);
-      border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .bottom-nav-btn.active {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.28), -2px -2px 6px rgba(255, 255, 255, 0.7);
-    }
-
-    /* Main View Tabs (Templates | Popular | My Profile) */
-    .main-view-tabs {
-      display: inline-flex; gap: 6px; background: var(--surface);
-      box-shadow: var(--neu-in); padding: 5px; border-radius: 16px;
-    }
-    .main-view-tab {
-      background: transparent; color: var(--text-muted);
-      padding: 7px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; box-shadow: none;
-    }
-    .main-view-tab.active {
-      background: var(--surface); color: var(--accent); box-shadow: var(--neu-out-sm);
-    }
-
-    /* Wave Loading Phase */
-    .wave-loading-box {
-      grid-column: 1 / -1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 10px;
-      padding: 40px 20px; border-radius: var(--radius);
-      background: var(--surface); box-shadow: var(--neu-out); border: var(--border-soft);
-      text-align: center;
-    }
-    .wave-brand {
-      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-      font-size: 1.35rem; font-weight: 800; letter-spacing: 0.08em; color: #0284c7;
-    }
-    .wave-brand span {
-      display: inline-block; animation: waveFloat 1.5s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.08s);
-    }
-    @keyframes waveFloat {
-      0%, 100% { transform: translateY(0px); color: #0ea5e9; }
-      50% { transform: translateY(-7px); color: #2563eb; }
-    }
-    .wave-subtext { color: var(--text-muted); font-size: 0.86rem; font-weight: 600; }
     .hidden { display: none !important; }
-
   </style>
 </head>
 <body>
@@ -974,47 +1093,36 @@
       <div class="brand-logo-wrap" id="header-logo-wrap">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
       </div>
-      <span class="brand-name" id="header-site-name">Epostcard MM</span>
-      <span id="admin-badge" class="badge-admin hidden">Owner</span>
+      <span class="brand-name" id="header-site-name">EPOSTCARDMM</span>
+      <span id="owner-badge" class="badge-owner hidden">Owner</span>
     </div>
     <div class="user-area">
       <span id="user-email" class="user-email"></span>
-      <button type="button" id="btn-answers" class="btn-neu answers-btn hidden" title="View Responses">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Responses</span>
-        <span id="answers-count" class="answers-badge">0</span>
-      </button>
       <button id="btn-login" class="btn-primary">Gmail Login</button>
-      <button id="btn-logout" class="btn-neu hidden">Logout</button>
     </div>
   </header>
 
   <main id="app-content">
 
-    <!-- Collapsible Admin Control Panel -->
-    <section id="admin-panel-wrap">
+    <!-- Collapsible Owner Control Panel -->
+    <section id="owner-panel-wrap">
       <div class="neu-panel">
-        <div class="admin-panel-header">
-          <div class="admin-tabs" role="tablist">
-            <button type="button" class="admin-tab-btn active" data-tab="tab-upload">Template Upload</button>
-            <button type="button" class="admin-tab-btn" data-tab="tab-branding">Website Logo &amp; Name</button>
-            <button type="button" class="admin-tab-btn" data-tab="tab-telegram">Telegram Info</button>
-          </div>
-          <button type="button" id="btn-hide-admin" class="btn-neu btn-icon" title="Close Owner Panel">
+        <div class="owner-panel-header">
+          <h3 id="owner-panel-active-title" style="font-size:1.05rem; font-weight:800;">Template Upload</h3>
+          <button type="button" id="btn-hide-owner" class="btn-neu btn-icon" title="Hide Panel">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <!-- Tab 1: Upload Template, Edit Inline & Generate Link -->
-        <div id="tab-upload" class="admin-tab-pane active">
-          <div class="pane-title-row">
-            <h3>Upload HTML Template &amp; Generate Link</h3>
+        <!-- Pane 1: Upload Template -->
+        <div id="tab-upload" class="owner-tab-pane active">
+          <div class="pane-title-row" style="margin-bottom:10px;">
             <span id="edited-status-pill" class="status-pill status-ok hidden">Edited HTML Ready</span>
           </div>
           <form id="upload-form">
             <div class="form-grid">
               <div class="field">
-                <label for="tpl-title">Template Name</label>
+                <label for="tpl-title">Template Title</label>
                 <input type="text" id="tpl-title" placeholder="e.g. Anniversary Card" required />
               </div>
               <div class="field">
@@ -1030,57 +1138,66 @@
                   <option value="__custom__">+ Custom Category...</option>
                 </select>
               </div>
-              <div class="field hidden" id="tpl-category-custom-wrap">
+              <div class="field hidden full-span" id="tpl-category-custom-wrap">
                 <label for="tpl-category-custom">Custom Category Name</label>
-                <input type="text" id="tpl-category-custom" placeholder="Enter new category" />
+                <input type="text" id="tpl-category-custom" placeholder="Enter custom category name" />
               </div>
               <div class="field">
                 <label for="tpl-price">Price (MMK)</label>
                 <input type="text" id="tpl-price" placeholder="e.g. 5,000 MMK" required />
               </div>
               <div class="field">
-                <label for="tpl-slug">Custom Link Slug (Optional)</label>
-                <input type="text" id="tpl-slug" placeholder="e.g. universe-love" />
-              </div>
-
-              <div class="field">
                 <label for="tpl-file">HTML File (.html)</label>
-                <div class="file-picker-box"><input type="file" id="tpl-file" accept=".html" class="sr-only-file" required /><label for="tpl-file" class="file-choose-btn">Choose File</label><span id="tpl-file-name" class="file-name-label">No file chosen</span></div>
+                <input type="file" id="tpl-file" accept=".html" required />
               </div>
-            </div>
-            <div class="field">
-              <label for="tpl-desc">Short Description</label>
-              <input type="text" id="tpl-desc" placeholder="Write a short description about this template" />
+              <div class="field full-span">
+                <label for="tpl-desc">Short Description</label>
+                <input type="text" id="tpl-desc" placeholder="Brief description of this template" />
+              </div>
             </div>
             <div class="upload-actions-row">
               <button type="button" id="btn-open-file-editor" class="btn-neu hidden">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Edit Uploaded File
+                Edit HTML File
               </button>
               <button type="submit" id="btn-upload" class="btn-primary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                Upload &amp; Generate Link
+                Upload Template
               </button>
             </div>
           </form>
+        </div>
 
-          <!-- Generated Link Result -->
-          <div id="generated-link-box" class="generated-link-box hidden">
-            <span style="font-size:0.82rem; font-weight:700; color:var(--success);">Link generated successfully — ready to share!</span>
-            <div class="generated-link-row">
-              <input type="text" id="generated-link-input" readonly />
-              <button type="button" id="btn-copy-generated-link" class="btn-primary">Copy Link</button>
-              <button type="button" id="btn-open-generated-link" class="btn-neu">Open</button>
-            </div>
+        <!-- Pane 2: Generated Links List -->
+        <div id="tab-links" class="owner-tab-pane">
+          <div class="pane-title-row">
+            <span id="links-count-pill" class="status-pill status-ok">0 Links</span>
+          </div>
+          <div id="generated-links-list" class="answers-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">No links generated yet.</p>
           </div>
         </div>
 
-        <!-- Tab 2: Website Logo & Name Settings -->
-        <div id="tab-branding" class="admin-tab-pane">
-          <div class="pane-title-row">
-            <h3>Website Logo &amp; Name Settings</h3>
-            <span id="branding-status" class="status-pill status-ok">Default</span>
+        <!-- Pane 3: Approve Requests (Pending / Approved / Rejected) -->
+        <div id="tab-approvals" class="owner-tab-pane">
+          <div class="approve-filter-bar">
+            <button type="button" class="approve-filter-btn active" data-status="pending">
+              Pending <span id="count-pending">(0)</span>
+            </button>
+            <button type="button" class="approve-filter-btn" data-status="approved">
+              Approved <span id="count-approved">(0)</span>
+            </button>
+            <button type="button" class="approve-filter-btn" data-status="rejected">
+              Rejected <span id="count-rejected">(0)</span>
+            </button>
           </div>
+          <div id="approvals-list" class="answers-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+          </div>
+        </div>
+
+        <!-- Pane 4: Website Logo & Name Settings -->
+        <div id="tab-branding" class="owner-tab-pane">
           <form id="branding-form">
             <div class="logo-edit-row">
               <div class="logo-preview-box" id="branding-logo-preview">
@@ -1088,33 +1205,30 @@
               </div>
               <div style="flex:1; min-width: 200px;">
                 <label for="brand-logo-file">Upload Website Logo (PNG / JPG / SVG)</label>
-                <div class="file-picker-box" style="margin-top:6px;"><input type="file" id="brand-logo-file" accept="image/*" class="sr-only-file" /><label for="brand-logo-file" class="file-choose-btn">Choose File</label><span id="brand-logo-name" class="file-name-label">No file chosen</span></div>
+                <input type="file" id="brand-logo-file" accept="image/*" style="margin-top:6px;" />
               </div>
               <button type="button" id="btn-clear-logo" class="btn-neu">Clear Logo</button>
             </div>
             <div class="form-grid">
               <div class="field">
                 <label for="brand-name-input">Website Name</label>
-                <input type="text" id="brand-name-input" placeholder="e.g. Epostcard MM" required />
+                <input type="text" id="brand-name-input" placeholder="e.g. EPOSTCARDMM" required />
               </div>
               <div class="field">
-                <label for="brand-logo-url">Or Logo Image URL (Optional)</label>
+                <label for="brand-logo-url">Logo Image URL (Optional)</label>
                 <input type="text" id="brand-logo-url" placeholder="https://..." />
               </div>
             </div>
-            <button type="submit" id="btn-save-branding" class="btn-primary">Save Website Info</button>
+            <div class="upload-actions-row">
+              <button type="submit" id="btn-save-branding" class="btn-primary">Save Site Info</button>
+            </div>
           </form>
         </div>
 
-        <!-- Tab 3: Telegram Info Settings -->
-        <div id="tab-telegram" class="admin-tab-pane">
-          <div class="pane-title-row">
-            <h3>Admin Telegram Info</h3>
-            <span id="tg-status" class="status-pill status-warn">Not Connected</span>
-          </div>
+        <!-- Pane 5: Telegram Info Settings -->
+        <div id="tab-telegram" class="owner-tab-pane">
           <form id="telegram-form">
             <div class="field">
-              <label for="tg-link">Admin Telegram Username or Link (e.g. @epostcardmm or https://t.me/epostcardmm)</label>
               <input type="text" id="tg-link" placeholder="@username or https://t.me/username" required />
             </div>
             <button type="submit" id="btn-save-tg" class="btn-primary">Save Telegram Info</button>
@@ -1123,58 +1237,149 @@
       </div>
     </section>
 
-    <!-- Catalog Header, Search & Category Filter -->
-    <div class="catalog-controls">
-      <div class="catalog-top">
-        <h3 class="section-title" id="catalog-heading">Browse Templates</h3>
-        <div class="search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="search-input" placeholder="Search templates..." />
+    <!-- Catalog Section (Template / Popular) -->
+    <section id="catalog-section">
+      <div class="catalog-controls">
+        <div class="catalog-top">
+          <h3 class="section-title" id="catalog-heading">Browse Templates</h3>
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="search-input" placeholder="Search templates..." />
+          </div>
+        </div>
+        <div id="category-bar" class="category-bar"></div>
+      </div>
+
+      <div id="template-list" class="grid">
+        <div class="wave-loader-box">
+          <div class="wave-brand" aria-label="EPOSTCARDMM">
+            <span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span>
+          </div>
+          <p class="wave-sub">Loading Please Wait...</p>
         </div>
       </div>
-      <div id="category-bar" class="category-bar"></div>
-    </div>
+    </section>
 
-    <!-- Templates Grid -->
-    <div id="profile-view" class="neu-panel hidden" style="max-width:720px; margin:0 auto;"></div>
-    <div id="template-list" class="grid">
-      <div class="wave-loading-box"><div class="wave-brand"><span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span></div><p class="wave-subtext">Loading Please Wait...</p></div>
-    </div>
+    <!-- My Profile Section (Visible for both User & Owner) -->
+    <section id="profile-section" class="hidden">
+      <div class="profile-card">
+        <div class="profile-head">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div style="min-width:0; flex:1;">
+            <h3 style="font-size:1rem; font-weight:800;">My Profile</h3>
+            <p id="profile-email" style="font-size:0.8rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></p>
+          </div>
+        </div>
+        <div class="profile-menu-list">
+          <button type="button" class="profile-menu-item" id="pf-btn-my-links">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              My Link
+            </span>
+            <span class="answers-badge" id="pf-links-count">0</span>
+          </button>
+          <button type="button" class="profile-menu-item" id="pf-btn-my-drafts">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              My Draft
+            </span>
+            <span class="answers-badge" id="pf-drafts-count">0</span>
+          </button>
+          <button type="button" class="profile-menu-item" id="pf-btn-my-messages">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              My Message
+            </span>
+            <span class="answers-badge" id="pf-messages-count">0</span>
+          </button>
+          <button type="button" class="profile-menu-item danger" id="pf-btn-logout">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Log Out
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Left Vertical Collapsible Owner Control Panel -->
-  <div id="admin-dynamic-bar" class="admin-dynamic-bar hidden">
-    <button type="button" id="dyn-collapse-btn" class="dyn-collapse-btn" title="Collapse / Expand">
-      <svg id="dyn-collapse-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+  <!-- Bottom Floating Dynamic Bar (Template, Popular, My Profile - Visible for ALL) -->
+  <div id="user-dynamic-bar" class="floating-dynamic-bar">
+    <button type="button" id="udyn-template" class="dyn-btn active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Template</span>
     </button>
-    <button type="button" id="dyn-toggle-panel" class="dyn-btn dyn-item" title="Owner Control Panel">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
-      <span class="dyn-label" id="dyn-toggle-label">Owner Panel</span>
+    <button type="button" id="udyn-popular" class="dyn-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <span>Popular</span>
     </button>
-    <button type="button" id="dyn-branding" class="dyn-btn dyn-item" title="Site Info">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span class="dyn-label">Site Info</span>
-    </button>
-    <button type="button" id="dyn-telegram" class="dyn-btn dyn-item" title="Telegram Info">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-      <span class="dyn-label">Tele Info</span>
-    </button>
-    <button type="button" id="dyn-upload-plus" class="dyn-plus-btn dyn-item" title="Upload New Template (+)">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <button type="button" id="udyn-profile" class="dyn-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>My Profile</span>
     </button>
   </div>
 
-  <!-- Full Screen Live HTML Editor Modal (for Uploaded File before Generating Link) -->
+  <!-- Left Vertical Collapsible Owner Control Dock -->
+  <div id="owner-left-dock" class="owner-left-dock hidden">
+    <div class="owner-left-bar">
+      <button type="button" id="dyn-toggle-panel" class="owner-left-btn" title="Owner Panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg>
+      </button>
+      <button type="button" id="dyn-approvals" class="owner-left-btn" title="Approve Requests">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <span id="dyn-pending-badge" class="owner-left-badge hidden">0</span>
+      </button>
+      <button type="button" id="dyn-links" class="owner-left-btn" title="Generated Links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+      <button type="button" id="dyn-branding" class="owner-left-btn" title="Site Info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button type="button" id="dyn-telegram" class="owner-left-btn" title="Telegram Info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+      <button type="button" id="dyn-upload-plus" class="owner-left-plus" title="Upload Template (+)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <button type="button" id="owner-dock-handle" class="owner-dock-handle" title="Collapse / Expand Owner Bar">
+      <svg id="owner-dock-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Full Screen Live HTML Editor Modal -->
   <div id="upload-editor-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
-        <strong>Edit Uploaded HTML</strong>
+        <strong id="upload-editor-title">Edit HTML</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="btn-apply-edited-html" class="btn-primary">Done Editing (Save)</button>
+          <button type="button" id="btn-save-draft" class="btn-neu hidden">Save Draft</button>
+          <button type="button" id="btn-apply-edited-html" class="btn-primary">Generate Link</button>
           <button type="button" id="btn-close-upload-editor" class="btn-neu">Close</button>
         </div>
       </div>
+      <div id="card-editor-meta-bar" class="editor-meta-bar hidden">
+        <input type="text" id="card-link-title" placeholder="Card Title (e.g. Alex & Mia)" />
+      </div>
       <iframe id="upload-editor-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
+    </div>
+  </div>
+
+  <!-- Generated Link Result Modal -->
+  <div id="link-result-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Link Ready</h3>
+        <button type="button" id="close-link-result-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Your customized card link is ready to share.</p>
+      <div class="generated-link-row">
+        <input type="text" id="modal-generated-link-input" readonly />
+        <button type="button" id="btn-modal-copy-link" class="btn-primary">Copy Link</button>
+        <button type="button" id="btn-modal-open-link" class="btn-neu">Open</button>
+      </div>
     </div>
   </div>
 
@@ -1184,7 +1389,7 @@
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="preview-open-link-btn" class="btn-neu hidden">Open Link</button>
+          <button type="button" id="preview-edit-link-btn" class="btn-neu">Edit &amp; Get Link</button>
           <button type="button" id="preview-order-btn" class="btn-primary">Order Now</button>
           <button type="button" id="close-preview" class="btn-neu">Close</button>
         </div>
@@ -1205,22 +1410,22 @@
       <p id="order-tpl-name" style="color:var(--accent); font-weight:700; margin-bottom:14px; font-size:0.9rem;"></p>
       <form id="order-form">
         <div class="field">
-          <label for="order-note">Names, Date, or Custom Notes</label>
-          <textarea id="order-note" rows="3" placeholder="e.g. For Mg Mg & Ma Ma, date 14-02-2026..." required></textarea>
+          <label for="order-note">Names / Date / Custom Notes</label>
+          <textarea id="order-note" rows="3" placeholder="Enter names, date, or custom details you want..." required></textarea>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
           <button type="button" id="close-order" class="btn-neu">Cancel</button>
-          <button type="submit" class="btn-primary">Continue to Telegram</button>
+          <button type="submit" class="btn-primary">Message Owner on Telegram</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Edit Existing Template Modal (Admin Only) -->
+  <!-- Edit Existing Template Metadata Modal (Owner Only) -->
   <div id="edit-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Edit Template</h3>
+        <h3>Edit Template Info</h3>
         <button type="button" id="close-edit-x" class="btn-neu btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -1228,7 +1433,7 @@
       <form id="edit-form">
         <input type="hidden" id="edit-tpl-id" />
         <div class="field">
-          <label for="edit-tpl-title">Template Name</label>
+          <label for="edit-tpl-title">Template Title</label>
           <input type="text" id="edit-tpl-title" required />
         </div>
         <div class="field">
@@ -1246,20 +1451,19 @@
         </div>
         <div class="field hidden" id="edit-tpl-category-custom-wrap">
           <label for="edit-tpl-category-custom">Custom Category Name</label>
-          <input type="text" id="edit-tpl-category-custom" placeholder="Enter new category" />
+          <input type="text" id="edit-tpl-category-custom" placeholder="Enter custom category name" />
         </div>
         <div class="field">
           <label for="edit-tpl-price">Price (MMK)</label>
           <input type="text" id="edit-tpl-price" required />
         </div>
-
         <div class="field">
           <label for="edit-tpl-desc">Description</label>
           <textarea id="edit-tpl-desc" rows="2"></textarea>
         </div>
         <div class="field">
           <label for="edit-tpl-file">Replace HTML File (Optional)</label>
-          <div class="file-picker-box"><input type="file" id="edit-tpl-file" accept=".html" class="sr-only-file" /><label for="edit-tpl-file" class="file-choose-btn">Choose File</label><span id="edit-tpl-file-name" class="file-name-label">Keep existing file</span></div>
+          <input type="file" id="edit-tpl-file" accept=".html" />
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
           <button type="button" id="close-edit" class="btn-neu">Cancel</button>
@@ -1269,7 +1473,71 @@
     </div>
   </div>
 
-  <!-- In-page Confirm Modal -->
+  <!-- User's My Links Modal -->
+  <div id="my-links-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h3>My Link</h3>
+          <p id="my-links-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-refresh-my-links" class="btn-neu btn-icon" title="Refresh">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button type="button" id="close-my-links-x" class="btn-neu btn-icon" title="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="my-links-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- User's My Drafts Modal -->
+  <div id="my-drafts-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h3>My Draft</h3>
+          <p id="my-drafts-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <button type="button" id="close-my-drafts-x" class="btn-neu btn-icon" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="my-drafts-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crush Answers / My Message Modal -->
+  <div id="answers-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h3>My Message</h3>
+          <p id="answers-owner-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-refresh-answers" class="btn-neu btn-icon" title="Refresh">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button type="button" id="close-answers-x" class="btn-neu btn-icon" title="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="answers-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page Confirm Modal (z-index: 95) -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
@@ -1283,45 +1551,6 @@
     </div>
   </div>
 
-  <!-- Crush Answers Modal (Matched by Logged-in Gmail) -->
-  <div id="answers-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width: 540px;">
-      <div class="modal-head">
-        <div>
-          <h3>Received Responses</h3>
-          <p id="answers-owner-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" id="btn-refresh-answers" class="btn-neu btn-icon" title="Refresh">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          </button>
-          <button type="button" id="close-answers-x" class="btn-neu btn-icon" title="Close">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-      <div id="answers-list" class="answers-list">
-        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Floating Dynamic Bar (Templates | Popular | My Profile) -->
-  <nav class="bottom-nav-bar" aria-label="Primary Navigation">
-    <button type="button" class="bottom-nav-btn active" data-view="templates">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Templates</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="popular">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span>Popular</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-view="profile">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>My Profile</span>
-    </button>
-  </nav>
-
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container"></div>
 
@@ -1329,7 +1558,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
@@ -1341,8 +1570,8 @@
       measurementId: "G-RBZKELP0ZZ"
     };
 
-    const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
-    const PUBLIC_BASE_URL = (window.location.origin && window.location.origin.startsWith("http")) ? window.location.origin + (window.location.pathname.startsWith("/order") ? "/order" : "") : "https://epost.cards/order";
+    const OWNER_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const PUBLIC_BASE_URL = "https://epostcardmm.github.io/order";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1350,45 +1579,90 @@
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
-    let isAdminUser = false;
+    let isOwnerUser = false;
     let allTemplates = [];
+    let generatedLinks = [];
+    let allLinkRequests = [];
+    let myLinkRequests = [];
+    let myDrafts = [];
+    let templateStatsMap = {};
+    let activeApproveFilter = "pending";
     let activeCategory = "All";
+    let userViewMode = "template"; // "template" | "popular" | "profile"
     let searchQuery = "";
     let selectedTemplate = null;
-    let pendingOrderAfterLogin = null;
-    let adminTelegramUrl = "";
+    let pendingActionAfterLogin = null;
+    let ownerTelegramUrl = "";
     let currentSiteLogo = "";
-    let currentSiteName = "Epostcard MM";
+    let currentSiteName = "EPOSTCARDMM";
 
     // Upload & Inline Edit State
     let rawUploadedHtml = "";
     let editedUploadedHtml = "";
+    let editorModeContext = "upload"; // "upload" | "card"
+    let editingSourceTemplate = null;
+    let activeDraftId = null;
+
+    const PANE_TITLES = {
+      "tab-upload": "Template Upload",
+      "tab-approvals": "Approve Requests",
+      "tab-links": "Generated Links",
+      "tab-branding": "Website Logo & Name",
+      "tab-telegram": "Telegram Info"
+    };
+
+    const WAVE_LOADER_HTML = `
+      <div class="wave-loader-box">
+        <div class="wave-brand" aria-label="EPOSTCARDMM">
+          <span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span>
+        </div>
+        <p class="wave-sub">Loading Please Wait...</p>
+      </div>
+    `;
 
     // Elements
-    const adminPanelWrap = document.getElementById("admin-panel-wrap");
-    const adminDynamicBar = document.getElementById("admin-dynamic-bar");
+    const ownerPanelWrap = document.getElementById("owner-panel-wrap");
+    const ownerPanelActiveTitle = document.getElementById("owner-panel-active-title");
+    const catalogSection = document.getElementById("catalog-section");
+    const catalogHeading = document.getElementById("catalog-heading");
+    const profileSection = document.getElementById("profile-section");
+    const udynTemplateBtn = document.getElementById("udyn-template");
+    const udynPopularBtn = document.getElementById("udyn-popular");
+    const udynProfileBtn = document.getElementById("udyn-profile");
+    const ownerLeftDock = document.getElementById("owner-left-dock");
+    const ownerDockHandle = document.getElementById("owner-dock-handle");
+    const ownerDockChevron = document.getElementById("owner-dock-chevron");
     const dynTogglePanel = document.getElementById("dyn-toggle-panel");
-    const dynToggleLabel = document.getElementById("dyn-toggle-label");
-    const adminBadge = document.getElementById("admin-badge");
+    const dynApprovalsBtn = document.getElementById("dyn-approvals");
+    const dynPendingBadge = document.getElementById("dyn-pending-badge");
+    const dynLinksBtn = document.getElementById("dyn-links");
+    const dynBrandingBtn = document.getElementById("dyn-branding");
+    const dynTelegramBtn = document.getElementById("dyn-telegram");
+    const ownerBadge = document.getElementById("owner-badge");
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
-    const btnLogout = document.getElementById("btn-logout");
-    const btnAnswers = document.getElementById("btn-answers");
-    const answersCountEl = document.getElementById("answers-count");
     const templateListEl = document.getElementById("template-list");
     const categoryBarEl = document.getElementById("category-bar");
     const searchInputEl = document.getElementById("search-input");
-    const tgStatusEl = document.getElementById("tg-status");
-    const brandingStatusEl = document.getElementById("branding-status");
-    const generatedLinkBox = document.getElementById("generated-link-box");
-    const generatedLinkInput = document.getElementById("generated-link-input");
     const tplFileInput = document.getElementById("tpl-file");
     const btnOpenFileEditor = document.getElementById("btn-open-file-editor");
     const editedStatusPill = document.getElementById("edited-status-pill");
     const uploadEditorModal = document.getElementById("upload-editor-modal");
     const uploadEditorFrame = document.getElementById("upload-editor-frame");
+    const cardEditorMetaBar = document.getElementById("card-editor-meta-bar");
+    const btnSaveDraft = document.getElementById("btn-save-draft");
+    const btnApplyEditedHtml = document.getElementById("btn-apply-edited-html");
+    const uploadEditorTitle = document.getElementById("upload-editor-title");
+    const generatedLinksListEl = document.getElementById("generated-links-list");
+    const linksCountPill = document.getElementById("links-count-pill");
+    const approvalsListEl = document.getElementById("approvals-list");
+    const linkResultModal = document.getElementById("link-result-modal");
+    const modalGeneratedLinkInput = document.getElementById("modal-generated-link-input");
 
-    // Helper: Generate clean short slug or sanitize custom slug
+    function getActiveOwnerEmail() {
+      return (currentUser && currentUser.email ? currentUser.email : OWNER_EMAIL).trim().toLowerCase();
+    }
+
     function generateShortSlug(length = 7) {
       const chars = "abcdefghjkmnpqrstuvwxyz23456789";
       let out = "";
@@ -1398,19 +1672,31 @@
       return out;
     }
 
-    function sanitizeSlug(raw) {
-      return raw
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9-_]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-    }
-
     function buildPublicUrl(slug) {
       return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
     }
 
-    // Fallback cleaner if file wasn't exported via getSelfEditedHTML()
+    function prepareHtmlForInlineEditor(htmlStr) {
+      try {
+        const parser = new DOMParser();
+        const parsedDoc = parser.parseFromString(htmlStr, "text/html");
+        if (parsedDoc.documentElement.dataset && parsedDoc.documentElement.dataset.selfEditable === "true") {
+          parsedDoc.documentElement.removeAttribute("data-published");
+          if (parsedDoc.body) {
+            parsedDoc.body.classList.remove("published-mode");
+            parsedDoc.body.classList.add("edit-mode");
+          }
+          parsedDoc.querySelectorAll(".editable-text").forEach((el) => {
+            el.setAttribute("contenteditable", "true");
+          });
+          return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
+        }
+        return htmlStr;
+      } catch {
+        return htmlStr;
+      }
+    }
+
     function cleanUploadedHtml(rawHtml) {
       try {
         const parser = new DOMParser();
@@ -1454,7 +1740,6 @@
       }
     }
 
-    // Toast Helper
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -1468,7 +1753,6 @@
       }, 3200);
     }
 
-    // Confirm Modal Helper
     function askConfirm(message) {
       return new Promise((resolve) => {
         const modal = document.getElementById("confirm-modal");
@@ -1488,6 +1772,75 @@
       });
     }
 
+    // Left Owner Dock Collapse / Expand Toggle
+    ownerDockHandle.addEventListener("click", () => {
+      const isCollapsed = ownerLeftDock.classList.toggle("collapsed");
+      ownerDockChevron.innerHTML = isCollapsed
+        ? '<path d="m9 18 6-6-6-6"/>'
+        : '<path d="m15 18-6-6 6-6"/>';
+    });
+
+    // Bottom Dynamic Bar Switching (Template / Popular / My Profile — available for BOTH Owner & Users)
+    function setUserViewMode(mode) {
+      if (mode === "profile" && !currentUser) {
+        pendingActionAfterLogin = { type: "profile" };
+        handleLogin();
+        return;
+      }
+      userViewMode = mode;
+      udynTemplateBtn.classList.toggle("active", mode === "template");
+      udynPopularBtn.classList.toggle("active", mode === "popular");
+      udynProfileBtn.classList.toggle("active", mode === "profile");
+
+      if (isOwnerUser) {
+        setOwnerPanelOpen(false);
+      }
+
+      if (mode === "profile") {
+        catalogSection.classList.add("hidden");
+        profileSection.classList.remove("hidden");
+        updateProfileCardHeader();
+      } else {
+        profileSection.classList.add("hidden");
+        catalogSection.classList.remove("hidden");
+        catalogHeading.textContent = mode === "popular" ? "Popular Templates" : "Browse Templates";
+        renderTemplateGrid();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    udynTemplateBtn.addEventListener("click", () => setUserViewMode("template"));
+    udynPopularBtn.addEventListener("click", () => setUserViewMode("popular"));
+    udynProfileBtn.addEventListener("click", () => setUserViewMode("profile"));
+
+    function updateProfileCardHeader() {
+      if (!currentUser) return;
+      const email = currentUser.email || "";
+      document.getElementById("profile-email").textContent = email;
+      document.getElementById("profile-avatar").textContent = (email[0] || "U").toUpperCase();
+    }
+
+    // Profile Menu Buttons
+    document.getElementById("pf-btn-my-links").addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("my-links-email").textContent = `Gmail: ${currentUser.email}`;
+      document.getElementById("my-links-modal").classList.add("open");
+      await loadMyLinkRequests();
+    });
+    document.getElementById("pf-btn-my-drafts").addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("my-drafts-email").textContent = `Gmail: ${currentUser.email}`;
+      document.getElementById("my-drafts-modal").classList.add("open");
+      await loadMyDrafts();
+    });
+    document.getElementById("pf-btn-my-messages").addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("answers-owner-email").textContent = `Gmail: ${currentUser.email}`;
+      document.getElementById("answers-modal").classList.add("open");
+      await loadCrushAnswers();
+    });
+    document.getElementById("pf-btn-logout").addEventListener("click", () => signOut(auth));
+
     // Upload File Selection & Live Editor Modal
     tplFileInput.addEventListener("change", async (e) => {
       const file = e.target.files[0];
@@ -1501,7 +1854,7 @@
       }
 
       if (file.size > 900 * 1024) {
-        showToast("HTML file exceeds 900KB. Please reduce file size.", "error");
+        showToast("HTML file size exceeds 900KB. Please reduce file size.", "error");
         e.target.value = "";
         btnOpenFileEditor.classList.add("hidden");
         return;
@@ -1509,97 +1862,262 @@
 
       rawUploadedHtml = await file.text();
       btnOpenFileEditor.classList.remove("hidden");
-      openUploadEditor(rawUploadedHtml);
+      openUploadEditor(rawUploadedHtml, "upload");
     });
 
-    function openUploadEditor(htmlStr) {
+    function openUploadEditor(htmlStr, mode = "upload", tpl = null, draftId = null) {
       if (!htmlStr) return;
-      uploadEditorFrame.srcdoc = htmlStr;
+      if (mode === "card" && !currentUser) {
+        pendingActionAfterLogin = { type: "edit", tpl };
+        handleLogin();
+        return;
+      }
+
+      editorModeContext = mode;
+      editingSourceTemplate = tpl;
+      activeDraftId = draftId;
+
+      if (mode === "card" && tpl) {
+        uploadEditorTitle.textContent = isOwnerUser
+          ? `Edit "${tpl.title}" & Generate Link`
+          : `Edit "${tpl.title}" & Request Link`;
+        cardEditorMetaBar.classList.remove("hidden");
+        btnSaveDraft.classList.remove("hidden");
+        document.getElementById("card-link-title").value = tpl.title;
+        btnApplyEditedHtml.textContent = isOwnerUser ? "Generate Link" : "Request Approval";
+        uploadEditorFrame.srcdoc = prepareHtmlForInlineEditor(tpl.rawHtmlContent || tpl.htmlContent);
+      } else {
+        uploadEditorTitle.textContent = "Edit Uploaded HTML";
+        cardEditorMetaBar.classList.add("hidden");
+        btnSaveDraft.classList.add("hidden");
+        btnApplyEditedHtml.textContent = "Save Edits";
+        uploadEditorFrame.srcdoc = htmlStr;
+      }
+
       uploadEditorModal.classList.add("open");
     }
 
     btnOpenFileEditor.addEventListener("click", () => {
-      openUploadEditor(editedUploadedHtml || rawUploadedHtml);
+      openUploadEditor(editedUploadedHtml || rawUploadedHtml, "upload");
     });
 
     document.getElementById("btn-close-upload-editor").addEventListener("click", () => {
       uploadEditorModal.classList.remove("open");
     });
 
-    document.getElementById("btn-apply-edited-html").addEventListener("click", () => {
+    function extractEditedHtmlFromFrame() {
+      const win = uploadEditorFrame.contentWindow;
+      if (win && typeof win.getSelfEditedHTML === "function") {
+        return win.getSelfEditedHTML();
+      }
+      if (uploadEditorFrame.contentDocument) {
+        return cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
+      }
+      return "";
+    }
+
+    // Save Draft
+    btnSaveDraft.addEventListener("click", async () => {
+      if (!currentUser || !editingSourceTemplate) return;
+      btnSaveDraft.disabled = true;
+      btnSaveDraft.textContent = "Saving...";
       try {
-        const win = uploadEditorFrame.contentWindow;
-        if (win && typeof win.getSelfEditedHTML === "function") {
-          editedUploadedHtml = win.getSelfEditedHTML();
-        } else if (uploadEditorFrame.contentDocument) {
-          editedUploadedHtml = cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
-        }
-        editedStatusPill.classList.remove("hidden");
-        uploadEditorModal.classList.remove("open");
-        showToast("Edited HTML saved! Ready to upload and generate link.", "success");
+        const finalHtml = extractEditedHtmlFromFrame();
+        const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
+        const ownerEmail = getActiveOwnerEmail();
+        const draftDocId = activeDraftId || `${editingSourceTemplate.id}_${Date.now()}`;
+
+        await setDoc(doc(db, "user_drafts", draftDocId), {
+          ownerEmail,
+          templateId: editingSourceTemplate.templateId || editingSourceTemplate.id,
+          title: titleVal,
+          category: editingSourceTemplate.category || "Other",
+          price: editingSourceTemplate.price || "",
+          desc: editingSourceTemplate.desc || "",
+          htmlContent: finalHtml,
+          updatedAt: serverTimestamp()
+        });
+
+        activeDraftId = draftDocId;
+        showToast("Saved to My Draft!", "success");
+        await loadMyDrafts();
       } catch (err) {
-        showToast("Editor Error: " + err.message, "error");
+        showToast("Draft Error: " + err.message, "error");
+      } finally {
+        btnSaveDraft.disabled = false;
+        btnSaveDraft.textContent = "Save Draft";
       }
     });
 
-    // Admin Panel Tab & Dynamic Bar Logic
-    function setAdminPanelOpen(open, tabId = null) {
-      adminPanelWrap.classList.toggle("open", open);
-      dynTogglePanel.classList.toggle("active", open);
-      dynToggleLabel.textContent = open ? "Hide Panel" : "Owner Panel";
-      const catalogControls = document.querySelector(".catalog-controls");
-      const profileView = document.getElementById("profile-view");
-      if (open) {
-        if (catalogControls) catalogControls.classList.add("hidden");
-        templateListEl.classList.add("hidden");
-        if (profileView) profileView.classList.add("hidden");
-      } else {
-        if (currentMainView === "profile") {
-          if (catalogControls) catalogControls.classList.add("hidden");
-          templateListEl.classList.add("hidden");
-          if (profileView) profileView.classList.remove("hidden");
-        } else {
-          if (catalogControls) catalogControls.classList.remove("hidden");
-          templateListEl.classList.remove("hidden");
-          if (profileView) profileView.classList.add("hidden");
-        }
-      }
-      if (tabId) {
-        switchAdminTab(tabId);
-        if (open) window.scrollTo({ top: 0, behavior: "smooth" });
+    async function incrementTemplateUsage(templateId) {
+      if (!templateId) return;
+      try {
+        await setDoc(doc(db, "template_stats", templateId), {
+          usageCount: increment(1),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        templateStatsMap[templateId] = (templateStatsMap[templateId] || 0) + 1;
+      } catch (err) {
+        console.error("Stats update skipped:", err);
       }
     }
 
-    function switchAdminTab(tabId) {
-      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".admin-tab-pane").forEach((pane) => {
+    btnApplyEditedHtml.addEventListener("click", async () => {
+      try {
+        const finalHtml = extractEditedHtmlFromFrame();
+
+        if (editorModeContext === "upload") {
+          editedUploadedHtml = finalHtml;
+          editedStatusPill.classList.remove("hidden");
+          uploadEditorModal.classList.remove("open");
+          showToast("HTML edits saved!", "success");
+          return;
+        }
+
+        if (!currentUser || !editingSourceTemplate) return;
+        btnApplyEditedHtml.disabled = true;
+        btnApplyEditedHtml.textContent = isOwnerUser ? "Generating..." : "Submitting...";
+
+        const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
+        const ownerEmailVal = getActiveOwnerEmail();
+        const sourceTplId = editingSourceTemplate.templateId || editingSourceTemplate.id;
+        let slug = generateShortSlug(7);
+        const existingSnap = await getDoc(doc(db, "templates", slug));
+        if (existingSnap.exists()) {
+          slug = `${slug}-${generateShortSlug(3)}`;
+        }
+        const publicUrl = buildPublicUrl(slug);
+
+        if (isOwnerUser) {
+          await setDoc(doc(db, "templates", slug), {
+            title: titleVal,
+            category: editingSourceTemplate.category || "Other",
+            price: editingSourceTemplate.price || "",
+            desc: editingSourceTemplate.desc || "",
+            slug,
+            publicUrl,
+            ownerEmail: ownerEmailVal,
+            htmlContent: finalHtml,
+            sourceTemplateId: sourceTplId,
+            isPublishedLink: true,
+            createdAt: serverTimestamp()
+          });
+          await incrementTemplateUsage(sourceTplId);
+
+          if (activeDraftId) {
+            await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
+            activeDraftId = null;
+          }
+
+          uploadEditorModal.classList.remove("open");
+          modalGeneratedLinkInput.value = publicUrl;
+          linkResultModal.classList.add("open");
+          await copyText(publicUrl, "Link generated & copied!");
+          await loadTemplates();
+        } else {
+          await setDoc(doc(db, "link_requests", slug), {
+            title: titleVal,
+            category: editingSourceTemplate.category || "Other",
+            price: editingSourceTemplate.price || "",
+            desc: editingSourceTemplate.desc || "",
+            slug,
+            publicUrl,
+            ownerEmail: ownerEmailVal,
+            requesterEmail: ownerEmailVal,
+            sourceTemplateId: sourceTplId,
+            htmlContent: finalHtml,
+            status: "pending",
+            createdAt: serverTimestamp()
+          });
+          await incrementTemplateUsage(sourceTplId);
+
+          if (activeDraftId) {
+            await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
+            activeDraftId = null;
+            await loadMyDrafts();
+          }
+
+          uploadEditorModal.classList.remove("open");
+          showToast("Approval requested! Check My Profile -> My Link once approved.", "success");
+          await loadMyLinkRequests();
+        }
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      } finally {
+        btnApplyEditedHtml.disabled = false;
+        btnApplyEditedHtml.textContent = editorModeContext === "card"
+          ? (isOwnerUser ? "Generate Link" : "Request Approval")
+          : "Save Edits";
+      }
+    });
+
+    // Generated Link Result Modal Buttons
+    document.getElementById("close-link-result-x").addEventListener("click", () => {
+      linkResultModal.classList.remove("open");
+    });
+    document.getElementById("btn-modal-copy-link").addEventListener("click", () => {
+      if (modalGeneratedLinkInput.value) copyText(modalGeneratedLinkInput.value);
+    });
+    document.getElementById("btn-modal-open-link").addEventListener("click", () => {
+      if (modalGeneratedLinkInput.value) window.open(modalGeneratedLinkInput.value, "_blank");
+    });
+
+    // Owner Panel Control (Left Vertical Sidebar)
+    function setOwnerPanelOpen(open, tabId = null) {
+      ownerPanelWrap.classList.toggle("open", open);
+      if (open) {
+        catalogSection.classList.add("hidden");
+        profileSection.classList.add("hidden");
+        if (tabId) switchOwnerTab(tabId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        if (userViewMode === "profile" && currentUser) {
+          profileSection.classList.remove("hidden");
+          catalogSection.classList.add("hidden");
+        } else {
+          profileSection.classList.add("hidden");
+          catalogSection.classList.remove("hidden");
+        }
+        dynTogglePanel.classList.remove("active");
+        dynApprovalsBtn.classList.remove("active");
+        dynLinksBtn.classList.remove("active");
+        dynBrandingBtn.classList.remove("active");
+        dynTelegramBtn.classList.remove("active");
+      }
+    }
+
+    function switchOwnerTab(tabId) {
+      document.querySelectorAll(".owner-tab-pane").forEach((pane) => {
         pane.classList.toggle("active", pane.id === tabId);
       });
+      ownerPanelActiveTitle.textContent = PANE_TITLES[tabId] || "Owner Panel";
+      dynTogglePanel.classList.toggle("active", tabId === "tab-upload");
+      dynApprovalsBtn.classList.toggle("active", tabId === "tab-approvals");
+      dynLinksBtn.classList.toggle("active", tabId === "tab-links");
+      dynBrandingBtn.classList.toggle("active", tabId === "tab-branding");
+      dynTelegramBtn.classList.toggle("active", tabId === "tab-telegram");
     }
 
-    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
-    });
-
     dynTogglePanel.addEventListener("click", () => {
-      const willOpen = !adminPanelWrap.classList.contains("open");
-      setAdminPanelOpen(willOpen);
+      const willOpen = !ownerPanelWrap.classList.contains("open");
+      setOwnerPanelOpen(willOpen, willOpen ? "tab-upload" : null);
     });
-    document.getElementById("btn-hide-admin").addEventListener("click", () => setAdminPanelOpen(false));
-    document.getElementById("dyn-upload-plus").addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
-    document.getElementById("dyn-branding").addEventListener("click", () => setAdminPanelOpen(true, "tab-branding"));
-    document.getElementById("dyn-telegram").addEventListener("click", () => setAdminPanelOpen(true, "tab-telegram"));
+    document.getElementById("btn-hide-owner").addEventListener("click", () => setOwnerPanelOpen(false));
+    document.getElementById("dyn-upload-plus").addEventListener("click", () => setOwnerPanelOpen(true, "tab-upload"));
+    dynApprovalsBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-approvals"));
+    dynLinksBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-links"));
+    dynBrandingBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-branding"));
+    dynTelegramBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-telegram"));
 
-    // Generated Link Box Buttons
-    document.getElementById("btn-copy-generated-link").addEventListener("click", () => {
-      const url = generatedLinkInput.value;
-      if (url) copyText(url);
-    });
-    document.getElementById("btn-open-generated-link").addEventListener("click", () => {
-      const url = generatedLinkInput.value;
-      if (url) window.open(url, "_blank");
+    // Approve Filter Sub-tabs
+    document.querySelectorAll(".approve-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeApproveFilter = btn.dataset.status;
+        document.querySelectorAll(".approve-filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.status === activeApproveFilter);
+        });
+        renderApprovalsList();
+      });
     });
 
     // Custom Category Toggle (Upload & Edit)
@@ -1631,52 +2149,49 @@
       }
     };
     btnLogin.addEventListener("click", handleLogin);
-    btnLogout.addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      isOwnerUser = !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
 
       if (user) {
         btnLogin.classList.add("hidden");
-        btnLogout.classList.remove("hidden");
-        btnAnswers.classList.remove("hidden");
         userEmailEl.textContent = user.email;
-        adminDynamicBar.classList.toggle("hidden", !isAdminUser);
-        adminBadge.classList.toggle("hidden", !isAdminUser);
-        if (isAdminUser) {
+        ownerLeftDock.classList.toggle("hidden", !isOwnerUser);
+        ownerBadge.classList.toggle("hidden", !isOwnerUser);
+        if (!isOwnerUser) setOwnerPanelOpen(false);
+        updateProfileCardHeader();
 
-        } else {
-          setAdminPanelOpen(false);
-        }
-
-        if (pendingOrderAfterLogin) {
-          const tpl = pendingOrderAfterLogin;
-          pendingOrderAfterLogin = null;
-          openOrderModal(tpl);
+        if (pendingActionAfterLogin) {
+          const act = pendingActionAfterLogin;
+          pendingActionAfterLogin = null;
+          if (act.type === "order") openOrderModal(act.tpl);
+          if (act.type === "edit") openUploadEditor(act.tpl.rawHtmlContent, "card", act.tpl);
+          if (act.type === "profile") setUserViewMode("profile");
         }
       } else {
         btnLogin.classList.remove("hidden");
-        btnLogout.classList.add("hidden");
-        btnAnswers.classList.add("hidden");
-        answersCountEl.textContent = "0";
-        adminDynamicBar.classList.add("hidden");
-        setAdminPanelOpen(false);
-        adminBadge.classList.add("hidden");
+        ownerLeftDock.classList.add("hidden");
+        setOwnerPanelOpen(false);
+        ownerBadge.classList.add("hidden");
         userEmailEl.textContent = "";
+        if (userViewMode === "profile") setUserViewMode("template");
       }
 
       await Promise.all([
-        loadBranding(isAdminUser),
-        loadTelegramLink(isAdminUser),
+        loadBranding(isOwnerUser),
+        loadTelegramLink(isOwnerUser),
         loadTemplates(),
-        user ? loadCrushAnswers() : Promise.resolve()
+        user ? loadCrushAnswers() : Promise.resolve(),
+        user ? loadMyLinkRequests() : Promise.resolve(),
+        user ? loadMyDrafts() : Promise.resolve(),
+        isOwnerUser ? loadAllLinkRequests() : Promise.resolve()
       ]);
     });
 
     // Website Branding (Logo & Name)
     function applyBrandingToUI(name, logo) {
-      const finalName = (name || "Epostcard MM").trim();
+      const finalName = (name || "EPOSTCARDMM").trim();
       currentSiteName = finalName;
       currentSiteLogo = logo || "";
 
@@ -1696,22 +2211,20 @@
       }
     }
 
-    async function loadBranding(isAdmin) {
+    async function loadBranding(isOwner) {
       try {
         const snap = await getDoc(doc(db, "settings", "branding"));
         if (snap.exists()) {
           const d = snap.data();
           applyBrandingToUI(d.siteName, d.siteLogo);
-          if (isAdmin) {
-            document.getElementById("brand-name-input").value = d.siteName || "Epostcard MM";
+          if (isOwner) {
+            document.getElementById("brand-name-input").value = d.siteName || "EPOSTCARDMM";
             document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
-            brandingStatusEl.textContent = "Updated";
-            brandingStatusEl.className = "status-pill status-ok";
           }
         } else {
-          applyBrandingToUI("Epostcard MM", "");
-          if (isAdmin) {
-            document.getElementById("brand-name-input").value = "Epostcard MM";
+          applyBrandingToUI("EPOSTCARDMM", "");
+          if (isOwner) {
+            document.getElementById("brand-name-input").value = "EPOSTCARDMM";
           }
         }
       } catch (err) {
@@ -1770,9 +2283,9 @@
 
     document.getElementById("branding-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
-      const nameVal = document.getElementById("brand-name-input").value.trim() || "Epostcard MM";
+      const nameVal = document.getElementById("brand-name-input").value.trim() || "EPOSTCARDMM";
       const urlInput = document.getElementById("brand-logo-url").value.trim();
       const logoToSave = urlInput ? urlInput : currentSiteLogo;
 
@@ -1787,18 +2300,15 @@
           updatedAt: serverTimestamp()
         });
         applyBrandingToUI(nameVal, logoToSave);
-        brandingStatusEl.textContent = "Saved";
-        brandingStatusEl.className = "status-pill status-ok";
-        showToast("Website Logo & Name saved!", "success");
+        showToast("Site Info saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save Website Info";
+        btn.textContent = "Save Site Info";
       }
     });
 
-    // Normalize Telegram Link
     function formatTelegramUrl(raw) {
       const val = raw.trim();
       if (!val) return "";
@@ -1809,18 +2319,14 @@
       return val;
     }
 
-    async function loadTelegramLink(isAdmin) {
+    async function loadTelegramLink(isOwner) {
       try {
         const snap = await getDoc(doc(db, "settings", "telegram"));
         if (snap.exists()) {
           const rawLink = snap.data().teleLink || "";
-          adminTelegramUrl = formatTelegramUrl(rawLink);
-          if (isAdmin) {
+          ownerTelegramUrl = formatTelegramUrl(rawLink);
+          if (isOwner) {
             document.getElementById("tg-link").value = rawLink;
-            if (adminTelegramUrl) {
-              tgStatusEl.textContent = "Connected";
-              tgStatusEl.className = "status-pill status-ok";
-            }
           }
         }
       } catch (err) {
@@ -1830,7 +2336,7 @@
 
     document.getElementById("telegram-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const rawLink = document.getElementById("tg-link").value.trim();
       const btnSave = document.getElementById("btn-save-tg");
@@ -1842,9 +2348,7 @@
           teleLink: rawLink,
           updatedAt: serverTimestamp()
         });
-        adminTelegramUrl = formatTelegramUrl(rawLink);
-        tgStatusEl.textContent = "Connected";
-        tgStatusEl.className = "status-pill status-ok";
+        ownerTelegramUrl = formatTelegramUrl(rawLink);
         showToast("Telegram Info saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
@@ -1854,45 +2358,36 @@
       }
     });
 
-    // Upload New (or Edited) HTML Template & Generate Direct Link
+    // Upload Template (Owner Only)
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const title = document.getElementById("tpl-title").value.trim();
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
       const price = document.getElementById("tpl-price").value.trim();
       const desc = document.getElementById("tpl-desc").value.trim();
-      const rawSlug = document.getElementById("tpl-slug").value.trim();
-      const ownerEmail = (currentUser && currentUser.email ? currentUser.email : ADMIN_EMAIL).toLowerCase();
+      const ownerEmail = getActiveOwnerEmail();
       const file = tplFileInput.files[0];
 
       if (!file && !editedUploadedHtml && !rawUploadedHtml) return;
 
       const btnUpload = document.getElementById("btn-upload");
       btnUpload.disabled = true;
-      btnUpload.textContent = "Generating Link...";
+      btnUpload.textContent = "Uploading...";
 
       try {
-        let htmlContent = editedUploadedHtml;
-        if (!htmlContent) {
-          const sourceHtml = rawUploadedHtml || (await file.text());
-          htmlContent = cleanUploadedHtml(sourceHtml);
-        }
+        const sourceRaw = rawUploadedHtml || (await file.text());
+        const htmlContent = editedUploadedHtml || cleanUploadedHtml(sourceRaw);
 
-        let slug = rawSlug ? sanitizeSlug(rawSlug) : generateShortSlug(7);
-        if (!slug) slug = generateShortSlug(7);
-
+        let slug = generateShortSlug(7);
         const existingSnap = await getDoc(doc(db, "templates", slug));
         if (existingSnap.exists()) {
-          if (rawSlug) {
-            showToast(`"${slug}" Slug already exists. Please choose another.`, "error");
-            return;
-          }
           slug = `${slug}-${generateShortSlug(3)}`;
         }
 
         const publicUrl = buildPublicUrl(slug);
+        const minOrder = allTemplates.reduce((min, t) => Math.min(min, typeof t.sortOrder === "number" ? t.sortOrder : 0), 0) - 1;
 
         await setDoc(doc(db, "templates", slug), {
           title,
@@ -1903,6 +2398,9 @@
           publicUrl,
           ownerEmail,
           htmlContent,
+          rawHtmlContent: sourceRaw,
+          isPublishedLink: false,
+          sortOrder: minOrder,
           createdAt: serverTimestamp()
         });
 
@@ -1911,51 +2409,440 @@
         editedUploadedHtml = "";
         btnOpenFileEditor.classList.add("hidden");
         editedStatusPill.classList.add("hidden");
-        
         document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
 
-        generatedLinkInput.value = publicUrl;
-        generatedLinkBox.classList.remove("hidden");
-
-        await copyText(publicUrl, "Edit ပြီးသား Link copied to clipboard!");
+        showToast("Template uploaded!", "success");
         await loadTemplates();
       } catch (err) {
         showToast("Upload Error: " + err.message, "error");
       } finally {
         btnUpload.disabled = false;
-        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload &amp; Generate Link`;
+        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload Template`;
       }
     });
 
-    // Load Templates from Firestore
+    // Load Templates, Stats & Generated Links
     async function loadTemplates() {
-      templateListEl.innerHTML = `<div class="wave-loading-box"><div class="wave-brand"><span>E</span><span>P</span><span>O</span><span>S</span><span>T</span><span>C</span><span>A</span><span>R</span><span>D</span><span>M</span><span>M</span></div><p class="wave-subtext">Loading Please Wait...</p></div>`;
+      templateListEl.innerHTML = WAVE_LOADER_HTML;
       try {
-        const q = query(collection(db, "templates"), orderBy("createdAt", "desc"));
-        const snapshot = await getDocs(q);
+        const [snapshot, statsSnap] = await Promise.all([
+          getDocs(query(collection(db, "templates"), orderBy("createdAt", "desc"))),
+          getDocs(collection(db, "template_stats")).catch(() => null)
+        ]);
+
+        templateStatsMap = {};
+        if (statsSnap) {
+          statsSnap.forEach((d) => {
+            templateStatsMap[d.id] = d.data().usageCount || 0;
+          });
+        }
 
         allTemplates = [];
+        generatedLinks = [];
+
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           const slug = data.slug || docSnap.id;
-          allTemplates.push({
+          const createdMs = data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : 0;
+          const item = {
             id: docSnap.id,
             slug,
-            publicUrl: data.publicUrl || buildPublicUrl(slug),
-            ownerEmail: data.ownerEmail || ADMIN_EMAIL,
+            publicUrl: buildPublicUrl(slug),
+            ownerEmail: data.ownerEmail || OWNER_EMAIL,
             title: data.title || "Untitled",
             category: data.category || "Other",
             price: data.price || "",
             desc: data.desc || "",
-            htmlContent: data.htmlContent || ""
-          });
+            htmlContent: data.htmlContent || "",
+            rawHtmlContent: data.rawHtmlContent || data.htmlContent || "",
+            isPublishedLink: !!data.isPublishedLink,
+            sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : -createdMs,
+            createdMs
+          };
+          if (item.isPublishedLink) {
+            generatedLinks.push(item);
+          } else {
+            allTemplates.push(item);
+          }
         });
+
+        allTemplates.sort((a, b) => a.sortOrder - b.sortOrder);
 
         renderCategoryBar();
         renderTemplateGrid();
+        renderGeneratedLinksList();
       } catch (err) {
         templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
+    }
+
+    // Owner: Reorder Template Up/Down
+    async function moveTemplateOrder(tplIndex, direction) {
+      if (!isOwnerUser) return;
+      const targetIndex = tplIndex + direction;
+      if (targetIndex < 0 || targetIndex >= allTemplates.length) return;
+
+      allTemplates.forEach((t, idx) => { t.sortOrder = idx * 10; });
+
+      const current = allTemplates[tplIndex];
+      const neighbor = allTemplates[targetIndex];
+      const tempOrder = current.sortOrder;
+      current.sortOrder = neighbor.sortOrder;
+      neighbor.sortOrder = tempOrder;
+
+      allTemplates.sort((a, b) => a.sortOrder - b.sortOrder);
+      renderTemplateGrid();
+
+      try {
+        await Promise.all([
+          updateDoc(doc(db, "templates", current.id), { sortOrder: current.sortOrder }),
+          updateDoc(doc(db, "templates", neighbor.id), { sortOrder: neighbor.sortOrder })
+        ]);
+      } catch (err) {
+        showToast("Order Error: " + err.message, "error");
+      }
+    }
+
+    function renderGeneratedLinksList() {
+      linksCountPill.textContent = `${generatedLinks.length} Links`;
+
+      if (generatedLinks.length === 0) {
+        generatedLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No links generated yet.</p>`;
+        return;
+      }
+
+      generatedLinksListEl.innerHTML = "";
+      generatedLinks.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(item.title)}</span>
+            <span class="answer-time">${escapeHtml(item.ownerEmail)}</span>
+          </div>
+          <div class="generated-link-row">
+            <input type="text" value="${escapeAttr(item.publicUrl)}" readonly />
+            <button type="button" class="btn-primary btn-copy-item">Copy</button>
+            <button type="button" class="btn-neu btn-open-item">Open</button>
+            <button type="button" class="btn-danger btn-icon btn-del-item" title="Delete">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+        el.querySelector(".btn-copy-item").addEventListener("click", () => copyText(item.publicUrl));
+        el.querySelector(".btn-open-item").addEventListener("click", () => window.open(item.publicUrl, "_blank"));
+        el.querySelector(".btn-del-item").addEventListener("click", async () => {
+          const ok = await askConfirm(`Delete link "${item.title}"?`);
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "templates", item.id));
+            showToast("Link deleted.", "success");
+            await loadTemplates();
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+        generatedLinksListEl.appendChild(el);
+      });
+    }
+
+    // Owner: Load & Manage User Link Requests
+    async function loadAllLinkRequests() {
+      if (!isOwnerUser) return;
+      try {
+        const snap = await getDocs(collection(db, "link_requests"));
+        allLinkRequests = [];
+        snap.forEach((d) => {
+          allLinkRequests.push({ id: d.id, ...d.data() });
+        });
+        allLinkRequests.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        const pendingCount = allLinkRequests.filter((r) => (r.status || "pending") === "pending").length;
+        const approvedCount = allLinkRequests.filter((r) => r.status === "approved").length;
+        const rejectedCount = allLinkRequests.filter((r) => r.status === "rejected").length;
+
+        document.getElementById("count-pending").textContent = `(${pendingCount})`;
+        document.getElementById("count-approved").textContent = `(${approvedCount})`;
+        document.getElementById("count-rejected").textContent = `(${rejectedCount})`;
+        dynPendingBadge.textContent = String(pendingCount);
+        dynPendingBadge.classList.toggle("hidden", pendingCount === 0);
+
+        renderApprovalsList();
+      } catch (err) {
+        approvalsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderApprovalsList() {
+      const filtered = allLinkRequests.filter((r) => (r.status || "pending") === activeApproveFilter);
+      if (filtered.length === 0) {
+        approvalsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No ${escapeHtml(activeApproveFilter)} requests found.</p>`;
+        return;
+      }
+
+      approvalsListEl.innerHTML = "";
+      filtered.forEach((req) => {
+        const status = req.status || "pending";
+        const timeStr = req.createdAt && req.createdAt.toDate ? req.createdAt.toDate().toLocaleString() : "Just now";
+        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
+        const statusLabel = status === "approved" ? "Approved" : (status === "rejected" ? "Rejected" : "Pending");
+
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <div>
+              <span class="answer-title">${escapeHtml(req.title || "Card Request")}</span>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">User: ${escapeHtml(req.requesterEmail || req.ownerEmail || "")}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="status-pill ${statusClass}">${statusLabel}</span>
+              <span class="answer-time">${escapeHtml(timeStr)}</span>
+            </div>
+          </div>
+          ${status === "approved" ? `
+            <div class="generated-link-row">
+              <input type="text" value="${escapeAttr(req.publicUrl || buildPublicUrl(req.slug || req.id))}" readonly />
+              <button type="button" class="btn-neu btn-copy-req">Copy</button>
+            </div>
+          ` : ""}
+          <div class="answer-foot">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-neu btn-preview-req">Preview</button>
+              ${status !== "approved" ? `<button type="button" class="btn-success btn-approve-req">Approve</button>` : ""}
+              ${status !== "rejected" ? `<button type="button" class="btn-danger btn-reject-req" style="padding:8px 12px;">Reject</button>` : ""}
+            </div>
+            <button type="button" class="btn-danger btn-icon btn-del-req" title="Delete">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+
+        el.querySelector(".btn-preview-req").addEventListener("click", () => {
+          previewFrame.srcdoc = req.htmlContent || "";
+          document.getElementById("preview-title").textContent = req.title || "Preview";
+          previewEditLinkBtn.classList.add("hidden");
+          previewOrderBtn.classList.add("hidden");
+          previewModal.classList.add("open");
+        });
+
+        const copyBtn = el.querySelector(".btn-copy-req");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => copyText(req.publicUrl || buildPublicUrl(req.slug || req.id)));
+        }
+
+        const appBtn = el.querySelector(".btn-approve-req");
+        if (appBtn) {
+          appBtn.addEventListener("click", async () => {
+            appBtn.disabled = true;
+            try {
+              const slug = req.slug || req.id;
+              const publicUrl = req.publicUrl || buildPublicUrl(slug);
+              await setDoc(doc(db, "templates", slug), {
+                title: req.title || "EPOSTCARDMM",
+                category: req.category || "Other",
+                price: req.price || "",
+                desc: req.desc || "",
+                slug,
+                publicUrl,
+                ownerEmail: (req.ownerEmail || req.requesterEmail || OWNER_EMAIL).toLowerCase(),
+                htmlContent: req.htmlContent || "",
+                isPublishedLink: true,
+                createdAt: serverTimestamp()
+              });
+              await updateDoc(doc(db, "link_requests", req.id), {
+                status: "approved",
+                publicUrl,
+                updatedAt: serverTimestamp()
+              });
+              showToast("Approved! Link is now live.", "success");
+              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+            } catch (err) {
+              showToast("Approve Error: " + err.message, "error");
+            }
+          });
+        }
+
+        const rejBtn = el.querySelector(".btn-reject-req");
+        if (rejBtn) {
+          rejBtn.addEventListener("click", async () => {
+            rejBtn.disabled = true;
+            try {
+              const slug = req.slug || req.id;
+              await updateDoc(doc(db, "link_requests", req.id), {
+                status: "rejected",
+                updatedAt: serverTimestamp()
+              });
+              await deleteDoc(doc(db, "templates", slug)).catch(() => {});
+              showToast("Request rejected.", "info");
+              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+            } catch (err) {
+              showToast("Reject Error: " + err.message, "error");
+            }
+          });
+        }
+
+        el.querySelector(".btn-del-req").addEventListener("click", async () => {
+          const ok = await askConfirm(`Delete request "${req.title || "Request"}"?`);
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "link_requests", req.id));
+            await deleteDoc(doc(db, "templates", req.slug || req.id)).catch(() => {});
+            showToast("Deleted.", "success");
+            await Promise.all([loadAllLinkRequests(), loadTemplates()]);
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+
+        approvalsListEl.appendChild(el);
+      });
+    }
+
+    // My Links
+    const myLinksModal = document.getElementById("my-links-modal");
+    const myLinksListEl = document.getElementById("my-links-list");
+    document.getElementById("close-my-links-x").addEventListener("click", () => myLinksModal.classList.remove("open"));
+    document.getElementById("btn-refresh-my-links").addEventListener("click", async () => {
+      await loadMyLinkRequests();
+      showToast("Refreshed link statuses.", "success");
+    });
+
+    async function loadMyLinkRequests() {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      try {
+        const q = query(collection(db, "link_requests"), where("requesterEmail", "==", myEmail));
+        const snap = await getDocs(q);
+        myLinkRequests = [];
+        snap.forEach((d) => myLinkRequests.push({ id: d.id, ...d.data() }));
+        myLinkRequests.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        document.getElementById("pf-links-count").textContent = String(myLinkRequests.length);
+        renderMyLinksList();
+      } catch (err) {
+        myLinksListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderMyLinksList() {
+      if (myLinkRequests.length === 0) {
+        myLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No link requests yet.</p>`;
+        return;
+      }
+
+      myLinksListEl.innerHTML = "";
+      myLinkRequests.forEach((req) => {
+        const status = req.status || "pending";
+        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
+        const statusText = status === "approved" ? "Approved" : (status === "rejected" ? "Rejected" : "Pending Approval");
+        const url = req.publicUrl || buildPublicUrl(req.slug || req.id);
+
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(req.title || "My Card")}</span>
+            <span class="status-pill ${statusClass}">${statusText}</span>
+          </div>
+          ${status === "approved" ? `
+            <div class="generated-link-row">
+              <input type="text" value="${escapeAttr(url)}" readonly />
+              <button type="button" class="btn-primary btn-copy-my">Copy</button>
+              <button type="button" class="btn-neu btn-open-my">Open</button>
+            </div>
+          ` : ""}
+        `;
+        if (status === "approved") {
+          el.querySelector(".btn-copy-my").addEventListener("click", () => copyText(url));
+          el.querySelector(".btn-open-my").addEventListener("click", () => window.open(url, "_blank"));
+        }
+        myLinksListEl.appendChild(el);
+      });
+    }
+
+    // My Drafts
+    const myDraftsModal = document.getElementById("my-drafts-modal");
+    const myDraftsListEl = document.getElementById("my-drafts-list");
+    document.getElementById("close-my-drafts-x").addEventListener("click", () => myDraftsModal.classList.remove("open"));
+
+    async function loadMyDrafts() {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      try {
+        const q = query(collection(db, "user_drafts"), where("ownerEmail", "==", myEmail));
+        const snap = await getDocs(q);
+        myDrafts = [];
+        snap.forEach((d) => myDrafts.push({ id: d.id, ...d.data() }));
+        myDrafts.sort((a, b) => {
+          const ta = a.updatedAt && a.updatedAt.toMillis ? a.updatedAt.toMillis() : 0;
+          const tb = b.updatedAt && b.updatedAt.toMillis ? b.updatedAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        document.getElementById("pf-drafts-count").textContent = String(myDrafts.length);
+        renderMyDraftsList();
+      } catch (err) {
+        myDraftsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderMyDraftsList() {
+      if (myDrafts.length === 0) {
+        myDraftsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No saved drafts yet.</p>`;
+        return;
+      }
+
+      myDraftsListEl.innerHTML = "";
+      myDrafts.forEach((draft) => {
+        const timeStr = draft.updatedAt && draft.updatedAt.toDate ? draft.updatedAt.toDate().toLocaleString() : "Just now";
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(draft.title || "Draft")}</span>
+            <span class="answer-time">${escapeHtml(timeStr)}</span>
+          </div>
+          <div class="answer-foot">
+            <button type="button" class="btn-primary btn-continue-draft">Continue Editing</button>
+            <button type="button" class="btn-danger btn-icon btn-del-draft" title="Delete">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+        el.querySelector(".btn-continue-draft").addEventListener("click", () => {
+          myDraftsModal.classList.remove("open");
+          openUploadEditor(draft.htmlContent, "card", {
+            id: draft.templateId || draft.id,
+            templateId: draft.templateId || draft.id,
+            title: draft.title || "Draft",
+            category: draft.category || "Other",
+            price: draft.price || "",
+            desc: draft.desc || "",
+            rawHtmlContent: draft.htmlContent
+          }, draft.id);
+        });
+        el.querySelector(".btn-del-draft").addEventListener("click", async () => {
+          const ok = await askConfirm(`Delete draft "${draft.title || "Draft"}"?`);
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "user_drafts", draft.id));
+            showToast("Draft deleted.", "success");
+            await loadMyDrafts();
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+        myDraftsListEl.appendChild(el);
+      });
     }
 
     // Category Filter Bar
@@ -1990,7 +2877,7 @@
     });
 
     function renderTemplateGrid() {
-      const filtered = allTemplates.filter((tpl) => {
+      let filtered = allTemplates.filter((tpl) => {
         const matchCat = activeCategory === "All" || tpl.category === activeCategory;
         const matchSearch =
           !searchQuery ||
@@ -2000,6 +2887,15 @@
         return matchCat && matchSearch;
       });
 
+      if (userViewMode === "popular") {
+        filtered = [...filtered].sort((a, b) => {
+          const ca = templateStatsMap[a.id] || 0;
+          const cb = templateStatsMap[b.id] || 0;
+          if (cb !== ca) return cb - ca;
+          return a.sortOrder - b.sortOrder;
+        });
+      }
+
       if (filtered.length === 0) {
         templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; grid-column:1/-1;">No templates found.</p>`;
         return;
@@ -2007,14 +2903,17 @@
 
       templateListEl.innerHTML = "";
       filtered.forEach((tpl) => {
+        const popCount = templateStatsMap[tpl.id] || 0;
+        const globalIndex = allTemplates.findIndex((t) => t.id === tpl.id);
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div class="card-preview-wrap" title="Click to preview">
             <iframe sandbox="allow-scripts" loading="lazy"></iframe>
             <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
+            ${popCount > 0 ? `<span class="card-pop-badge">🔥 ${popCount}</span>` : ""}
             <div class="preview-overlay">
-              <span class="preview-pill">Live Preview</span>
+              <span class="preview-pill">Preview</span>
             </div>
           </div>
           <div class="card-body">
@@ -2028,12 +2927,18 @@
             <div class="card-actions">
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
-              ${isAdminUser ? `
-                <button type="button" class="btn-neu btn-icon btn-copy-link" title="Copy Link (${escapeAttr(tpl.publicUrl)})">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <button type="button" class="btn-neu btn-icon btn-visual-edit" title="${isOwnerUser ? "Edit & Generate Link" : "Edit & Request Link"}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              ${isOwnerUser ? `
+                <button type="button" class="btn-neu btn-icon btn-move-up" title="Move Up" ${globalIndex <= 0 ? "disabled" : ""}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
                 </button>
-                <button type="button" class="btn-neu btn-icon btn-edit" title="Edit Template">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <button type="button" class="btn-neu btn-icon btn-move-down" title="Move Down" ${globalIndex >= allTemplates.length - 1 ? "disabled" : ""}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <button type="button" class="btn-neu btn-icon btn-edit" title="Edit Template Info">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
                 <button type="button" class="btn-danger btn-icon btn-delete" title="Delete Template">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -2047,16 +2952,18 @@
         card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
+        card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
 
-        if (isAdminUser) {
-          card.querySelector(".btn-copy-link").addEventListener("click", () => copyText(tpl.publicUrl));
+        if (isOwnerUser) {
+          card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(globalIndex, -1));
+          card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(globalIndex, 1));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
-            const ok = await askConfirm(`"${tpl.title}" — are you sure you want to delete this template?`);
+            const ok = await askConfirm(`Delete template "${tpl.title}"?`);
             if (ok) {
               try {
                 await deleteDoc(doc(db, "templates", tpl.id));
-                showToast("Template deleted", "success");
+                showToast("Template deleted.", "success");
                 await loadTemplates();
               } catch (err) {
                 showToast("Delete Error: " + err.message, "error");
@@ -2069,14 +2976,13 @@
       });
     }
 
-    // Edit Existing Template Modal
+    // Edit Existing Template Metadata Modal
     const editModal = document.getElementById("edit-modal");
 
     function openEditModal(tpl) {
       document.getElementById("edit-tpl-id").value = tpl.id;
       document.getElementById("edit-tpl-title").value = tpl.title;
       document.getElementById("edit-tpl-price").value = tpl.price;
-      
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
       document.getElementById("edit-tpl-file").value = "";
 
@@ -2106,18 +3012,17 @@
 
     document.getElementById("edit-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminUser) return;
+      if (!isOwnerUser) return;
 
       const id = document.getElementById("edit-tpl-id").value;
       const title = document.getElementById("edit-tpl-title").value.trim();
       const category = resolveCategoryValue("edit-tpl-category-select", "edit-tpl-category-custom");
       const price = document.getElementById("edit-tpl-price").value.trim();
-      const ownerEmail = (currentUser && currentUser.email ? currentUser.email : ADMIN_EMAIL).toLowerCase();
       const desc = document.getElementById("edit-tpl-desc").value.trim();
       const file = document.getElementById("edit-tpl-file").files[0];
 
       if (file && file.size > 900 * 1024) {
-        showToast("HTML file exceeds 900KB.", "error");
+        showToast("HTML file size exceeds 900KB.", "error");
         return;
       }
 
@@ -2130,12 +3035,14 @@
           title,
           category,
           price,
-          ownerEmail,
+          ownerEmail: getActiveOwnerEmail(),
           desc,
           updatedAt: serverTimestamp()
         };
         if (file) {
-          payload.htmlContent = cleanUploadedHtml(await file.text());
+          const raw = await file.text();
+          payload.rawHtmlContent = raw;
+          payload.htmlContent = cleanUploadedHtml(raw);
         }
         await updateDoc(doc(db, "templates", id), payload);
         closeEditModal();
@@ -2152,20 +3059,23 @@
     // Full Screen Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
-    const previewOpenLinkBtn = document.getElementById("preview-open-link-btn");
+    const previewEditLinkBtn = document.getElementById("preview-edit-link-btn");
+    const previewOrderBtn = document.getElementById("preview-order-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
-      previewOpenLinkBtn.classList.toggle("hidden", !isAdminUser);
+      previewEditLinkBtn.classList.remove("hidden");
+      previewOrderBtn.classList.remove("hidden");
       previewModal.classList.add("open");
     }
 
-    previewOpenLinkBtn.addEventListener("click", () => {
-      if (selectedTemplate && selectedTemplate.publicUrl) {
-        window.open(selectedTemplate.publicUrl, "_blank");
-      }
+    previewEditLinkBtn.addEventListener("click", () => {
+      if (!selectedTemplate) return;
+      previewModal.classList.remove("open");
+      previewFrame.srcdoc = "";
+      openUploadEditor(selectedTemplate.rawHtmlContent, "card", selectedTemplate);
     });
 
     document.getElementById("close-preview").addEventListener("click", () => {
@@ -2173,7 +3083,7 @@
       previewFrame.srcdoc = "";
     });
 
-    document.getElementById("preview-order-btn").addEventListener("click", () => {
+    previewOrderBtn.addEventListener("click", () => {
       previewModal.classList.remove("open");
       previewFrame.srcdoc = "";
       if (selectedTemplate) initiateOrder(selectedTemplate);
@@ -2182,7 +3092,7 @@
     // Order Flow
     function initiateOrder(tpl) {
       if (!currentUser) {
-        pendingOrderAfterLogin = tpl;
+        pendingActionAfterLogin = { type: "order", tpl };
         handleLogin();
         return;
       }
@@ -2204,37 +3114,29 @@
       e.preventDefault();
       if (!selectedTemplate || !currentUser) return;
 
-      if (!adminTelegramUrl) {
-        showToast("Admin မှ Telegram Link Not Connected။", "error");
+      if (!ownerTelegramUrl) {
+        showToast("Owner has not set a Telegram link yet.", "error");
         return;
       }
 
       const note = document.getElementById("order-note").value.trim();
       const orderText =
-        `မင်္ဂလာပါ Admin ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
+        `Hello Owner, I would like to order a template.\n\n` +
         `📌 Template: ${selectedTemplate.title}\n` +
         `🏷️ Category: ${selectedTemplate.category}\n` +
         `💰 Price: ${selectedTemplate.price}\n` +
-        `🔗 Link: ${selectedTemplate.publicUrl}\n` +
         `📧 Gmail: ${currentUser.email}\n` +
         `📝 Note: ${note}`;
 
-      const targetUrl = `${adminTelegramUrl}?text=${encodeURIComponent(orderText)}`;
+      const targetUrl = `${ownerTelegramUrl}?text=${encodeURIComponent(orderText)}`;
       orderModal.classList.remove("open");
       e.target.reset();
       window.open(targetUrl, "_blank");
     });
 
-    // Crush Answers (Matched by Logged-in Gmail)
+    // Crush Answers / My Message
     const answersModal = document.getElementById("answers-modal");
     const answersListEl = document.getElementById("answers-list");
-
-    btnAnswers.addEventListener("click", async () => {
-      if (!currentUser) return;
-      document.getElementById("answers-owner-email").textContent = `Gmail: ${currentUser.email}`;
-      answersModal.classList.add("open");
-      await loadCrushAnswers();
-    });
 
     document.getElementById("close-answers-x").addEventListener("click", () => {
       answersModal.classList.remove("open");
@@ -2242,7 +3144,7 @@
 
     document.getElementById("btn-refresh-answers").addEventListener("click", async () => {
       await loadCrushAnswers();
-      showToast("Responses refreshed", "success");
+      showToast("Messages refreshed.", "success");
     });
 
     async function loadCrushAnswers() {
@@ -2266,10 +3168,10 @@
           return tb - ta;
         });
 
-        answersCountEl.textContent = String(items.length);
+        document.getElementById("pf-messages-count").textContent = String(items.length);
 
         if (items.length === 0) {
-          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">ဤ Gmail (${escapeHtml(currentUser.email)}) အတွက် ဝင်ရောက်ထားသော အဖြေများ မရှိသေးပါ။</p>`;
+          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No messages received for ${escapeHtml(currentUser.email)} yet.</p>`;
           return;
         }
 
@@ -2279,7 +3181,7 @@
             ? item.createdAt.toDate().toLocaleString()
             : (item.timeText || "Just now");
           const cardTitle = item.cardTitle || "Crush Card";
-          const answerBody = item.answer || item.message || "အဖြေပေးပြီးပါပြီ";
+          const answerBody = item.answer || item.message || "Answered";
           const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
 
           const el = document.createElement("div");
@@ -2299,11 +3201,11 @@
           `;
 
           el.querySelector(".btn-del-ans").addEventListener("click", async () => {
-            const ok = await askConfirm("ဤအဖြေ— are you sure you want to delete this template?");
+            const ok = await askConfirm("Delete this message?");
             if (!ok) return;
             try {
               await deleteDoc(doc(db, "crush_answers", item.id));
-              showToast("Response deleted", "success");
+              showToast("Message deleted.", "success");
               await loadCrushAnswers();
             } catch (err) {
               showToast("Delete Error: " + err.message, "error");
@@ -2316,87 +3218,6 @@
         answersListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
     }
-
-
-    // File name labels
-    tplFileInput.addEventListener("change", () => {
-      const f = tplFileInput.files && tplFileInput.files[0];
-      const lbl = document.getElementById("tpl-file-name");
-      if (lbl) lbl.textContent = f ? f.name : "No file chosen";
-    });
-    const brandLogoFile = document.getElementById("brand-logo-file");
-    if (brandLogoFile) {
-      brandLogoFile.addEventListener("change", () => {
-        const f = brandLogoFile.files && brandLogoFile.files[0];
-        const lbl = document.getElementById("brand-logo-name");
-        if (lbl) lbl.textContent = f ? f.name : "No file chosen";
-      });
-    }
-    const editTplFile = document.getElementById("edit-tpl-file");
-    if (editTplFile) {
-      editTplFile.addEventListener("change", () => {
-        const f = editTplFile.files && editTplFile.files[0];
-        const lbl = document.getElementById("edit-tpl-file-name");
-        if (lbl) lbl.textContent = f ? f.name : "Keep existing file";
-      });
-    }
-
-    // Left vertical dock collapse/expand
-    const dynCollapseBtn = document.getElementById("dyn-collapse-btn");
-    const dynCollapseIcon = document.getElementById("dyn-collapse-icon");
-    if (dynCollapseBtn) {
-      dynCollapseBtn.addEventListener("click", () => {
-        const collapsed = adminDynamicBar.classList.toggle("collapsed");
-        if (dynCollapseIcon) {
-          dynCollapseIcon.innerHTML = collapsed
-            ? '<path d="m9 18 6-6-6-6"/>'
-            : '<path d="m15 18-6-6 6-6"/>';
-        }
-      });
-    }
-
-    // Bottom Dynamic Bar: Templates | Popular | My Profile
-    let currentMainView = "templates";
-    document.querySelectorAll(".bottom-nav-btn").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        currentMainView = tab.dataset.view;
-        document.querySelectorAll(".bottom-nav-btn").forEach((t) => {
-          t.classList.toggle("active", t.dataset.view === currentMainView);
-        });
-        setAdminPanelOpen(false);
-        const profileView = document.getElementById("profile-view");
-        const catalogControls = document.querySelector(".catalog-controls");
-        const catalogHeading = document.getElementById("catalog-heading");
-        if (currentMainView === "profile") {
-          if (catalogControls) catalogControls.classList.add("hidden");
-          templateListEl.classList.add("hidden");
-          profileView.classList.remove("hidden");
-          if (currentUser) {
-            profileView.innerHTML = `
-              <h3 style="margin-bottom:8px;">My Profile</h3>
-              <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">Signed in as <strong>${escapeHtml(currentUser.email)}</strong></p>
-              <button type="button" id="profile-open-responses" class="btn-primary">View Received Responses (${answersCountEl.textContent})</button>
-            `;
-            document.getElementById("profile-open-responses").addEventListener("click", () => btnAnswers.click());
-          } else {
-            profileView.innerHTML = `
-              <h3 style="margin-bottom:8px;">My Profile</h3>
-              <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">Sign in with Gmail to view your profile and received responses.</p>
-              <button type="button" id="profile-login-btn" class="btn-primary">Gmail Login</button>
-            `;
-            document.getElementById("profile-login-btn").addEventListener("click", handleLogin);
-          }
-        } else {
-          profileView.classList.add("hidden");
-          if (catalogControls) catalogControls.classList.remove("hidden");
-          templateListEl.classList.remove("hidden");
-          if (catalogHeading) {
-            catalogHeading.textContent = currentMainView === "popular" ? "Popular Templates" : "Browse Templates";
-          }
-          renderTemplateGrid();
-        }
-      });
-    });
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, (m) => ({
