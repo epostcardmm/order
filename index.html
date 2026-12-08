@@ -855,7 +855,12 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      max-height: 204px;
+      overflow-y: auto;
+      scrollbar-width: none;
     }
+    .owner-left-bar::-webkit-scrollbar { display: none; }
+    .owner-left-btn, .owner-left-plus { flex-shrink: 0; }
     .owner-left-btn {
       width: 40px;
       height: 40px;
@@ -1341,23 +1346,27 @@
           </form>
         </div>
 
-        <!-- Pane: Registered Users List -->
+        <!-- Pane: Registered Users List & Ban Control -->
         <div id="tab-users" class="owner-tab-pane">
           <div class="pane-title-row">
             <span id="users-count-pill" class="status-pill status-ok">0 Users</span>
           </div>
+          <form id="ban-email-form" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <input type="email" id="ban-email-input" placeholder="Enter Gmail to Ban..." style="flex:1; min-width:200px;" required />
+            <button type="submit" class="btn-danger" style="padding:10px 16px;">Ban Gmail</button>
+          </form>
           <div id="users-list" class="answers-list">
             <p style="color:var(--text-muted); font-size:0.86rem;">Loading Please Wait...</p>
           </div>
         </div>
 
-        <!-- Pane 5: Send Notification to Users -->
+        <!-- Pane 5: Send Notification & Privacy Policy Editor -->
         <div id="tab-notify" class="owner-tab-pane">
           <form id="notify-form">
             <div class="form-grid">
               <div class="field">
-                <label for="noti-target">Target User Gmail (or leave blank for All Users)</label>
-                <input type="text" id="noti-target" placeholder="All Users (or enter user@gmail.com)" />
+                <label for="noti-target">Target User Gmail (leave blank for All Users)</label>
+                <input type="text" id="noti-target" placeholder="All Users (or user@gmail.com)" />
               </div>
               <div class="field">
                 <label for="noti-title">Notification Title</label>
@@ -1367,10 +1376,24 @@
                 <label for="noti-message">Message</label>
                 <textarea id="noti-message" rows="3" placeholder="Write notification message for users..." required></textarea>
               </div>
+              <div class="field full-span">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="noti-require-accept" style="width:18px; height:18px; min-height:auto; box-shadow:none;" checked />
+                  <span>Require "Accept" button (User must click Accept to dismiss popup)</span>
+                </label>
+              </div>
             </div>
-            <div class="upload-actions-row">
+            <div class="upload-actions-row" style="margin-bottom:22px;">
               <button type="submit" id="btn-send-noti" class="btn-primary">Send Notification</button>
             </div>
+          </form>
+
+          <form id="privacy-edit-form" style="padding-top:16px; border-top:1px solid rgba(163,189,218,0.4);">
+            <div class="field">
+              <label for="brand-privacy-input">Privacy &amp; Policy</label>
+              <textarea id="brand-privacy-input" rows="5" placeholder="Write your Privacy &amp; Policy here..."></textarea>
+            </div>
+            <button type="submit" id="btn-save-privacy" class="btn-primary">Save Privacy &amp; Policy</button>
           </form>
         </div>
 
@@ -1396,9 +1419,21 @@
                 <label for="brand-logo-url">Logo Image URL (Optional)</label>
                 <input type="text" id="brand-logo-url" placeholder="https://..." />
               </div>
-              <div class="field full-span">
-                <label for="brand-privacy-input">Privacy &amp; Policy</label>
-                <textarea id="brand-privacy-input" rows="5" placeholder="Write your Privacy &amp; Policy here..."></textarea>
+              <div class="field">
+                <label for="brand-owner-telegram">Owner Telegram Link</label>
+                <input type="text" id="brand-owner-telegram" placeholder="https://t.me/username" />
+              </div>
+              <div class="field">
+                <label for="brand-owner-channel">Telegram Channel Link</label>
+                <input type="text" id="brand-owner-channel" placeholder="https://t.me/channel" />
+              </div>
+              <div class="field">
+                <label for="brand-owner-bot">Telegram Bot Link</label>
+                <input type="text" id="brand-owner-bot" placeholder="https://t.me/yourbot" />
+              </div>
+              <div class="field">
+                <label for="brand-owner-tiktok">TikTok Link</label>
+                <input type="text" id="brand-owner-tiktok" placeholder="https://www.tiktok.com/@username" />
               </div>
             </div>
             <div class="upload-actions-row">
@@ -1498,6 +1533,12 @@
             </span>
             <span class="answers-badge" id="pf-messages-count">0</span>
           </button>
+          <button type="button" class="profile-menu-item" id="pf-btn-owner-info">
+            <span class="profile-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Owner Info
+            </span>
+          </button>
           <button type="button" class="profile-menu-item" id="pf-btn-privacy">
             <span class="profile-menu-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1532,9 +1573,12 @@
     </button>
   </div>
 
-  <!-- Left Vertical Collapsible Owner Control Dock -->
+  <!-- Left Vertical Collapsible Owner Control Dock (+ and 3 icons visible, scrollable) -->
   <div id="owner-left-dock" class="owner-left-dock hidden">
     <div class="owner-left-bar">
+      <button type="button" id="dyn-upload-plus" class="owner-left-plus" title="Upload Template (+)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
       <button type="button" id="dyn-toggle-panel" class="owner-left-btn" title="Owner Panel">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg>
       </button>
@@ -1542,26 +1586,23 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
         <span id="dyn-pending-badge" class="owner-left-badge hidden">0</span>
       </button>
+      <button type="button" id="dyn-users" class="owner-left-btn" title="Registered Users">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </button>
       <button type="button" id="dyn-links" class="owner-left-btn" title="Generated Links">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </button>
       <button type="button" id="dyn-payment" class="owner-left-btn" title="Payment Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
       </button>
-      <button type="button" id="dyn-users" class="owner-left-btn" title="Registered Users">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </button>
-      <button type="button" id="dyn-notify" class="owner-left-btn" title="Send Notification">
+      <button type="button" id="dyn-notify" class="owner-left-btn" title="Notifications &amp; Policy">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </button>
-      <button type="button" id="dyn-branding" class="owner-left-btn" title="Site Info">
+      <button type="button" id="dyn-branding" class="owner-left-btn" title="Site &amp; Owner Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
-      <button type="button" id="dyn-telegram" class="owner-left-btn" title="Telegram & Bot Info">
+      <button type="button" id="dyn-telegram" class="owner-left-btn" title="Telegram &amp; Bot Info">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-      </button>
-      <button type="button" id="dyn-upload-plus" class="owner-left-plus" title="Upload Template (+)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </div>
     <button type="button" id="owner-dock-handle" class="owner-dock-handle" title="Collapse / Expand Owner Bar">
@@ -1843,6 +1884,59 @@
     </div>
   </div>
 
+  <!-- Owner Info Modal -->
+  <div id="owner-info-modal" class="modal-backdrop" style="z-index:86;">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-head">
+        <h3>Owner Info</h3>
+        <button type="button" id="close-owner-info-x" class="btn-neu btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="owner-info-links-list" class="profile-menu-list"></div>
+    </div>
+  </div>
+
+  <!-- User Detail Modal (Links Tab & Privacy Accept Tab) -->
+  <div id="user-detail-modal" class="modal-backdrop" style="z-index:87;">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="ud-title">User Details</h3>
+          <p id="ud-email" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" id="ud-btn-ban" class="btn-danger" style="padding:7px 12px; font-size:0.78rem;">Ban</button>
+          <button type="button" id="close-ud-x" class="btn-neu btn-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="approve-filter-bar" style="margin-bottom:12px;">
+        <button type="button" class="btn-neu ud-tab-btn active" data-udtab="links">Links</button>
+        <button type="button" class="btn-neu ud-tab-btn" data-udtab="privacy">Privacy Accept</button>
+      </div>
+      <div id="ud-pane-links" class="answers-list"></div>
+      <div id="ud-pane-privacy" class="answers-list hidden"></div>
+    </div>
+  </div>
+
+  <!-- Notification Popup Modal (User Screen) -->
+  <div id="noti-popup-modal" class="modal-backdrop" style="z-index:89;">
+    <div class="modal-box" style="max-width: 460px;">
+      <div class="modal-head">
+        <h3 id="noti-popup-title">Notification</h3>
+        <button type="button" id="close-noti-popup-x" class="btn-neu btn-icon hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="noti-popup-body" class="answer-body" style="margin-bottom:16px;"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" id="btn-noti-popup-accept" class="btn-primary hidden">Accept</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Privacy & Policy Modal -->
   <div id="privacy-modal" class="modal-backdrop" style="z-index:88;">
     <div class="modal-box" style="max-width: 540px;">
@@ -1930,6 +2024,9 @@
     const DEFAULT_PRIVACY_POLICY = "1. Account & Gmail: We collect your Gmail address and display name only to manage your templates, drafts, link requests, and card replies.\n2. Payment Receipts: Uploaded payment screenshots are used strictly to verify your link request and are visible only to the Owner.\n3. User Content: You are responsible for the text, images, and audio you upload or share via generated links.";
     let currentPrivacyPolicy = DEFAULT_PRIVACY_POLICY;
     let currentPrivacyVersion = 0;
+    let ownerSocialLinks = { telegram: "", channel: "", bot: "", tiktok: "" };
+    let activePopupNoti = null;
+    let activeDetailUser = null;
 
     let paymentInfo = {
       kpayName: "Kyi Khant Kyaw",
@@ -2803,6 +2900,70 @@
     document.getElementById("pf-btn-privacy").addEventListener("click", () => openPrivacyModal(false));
     document.getElementById("close-privacy-x").addEventListener("click", () => privacyModal.classList.remove("open"));
 
+    // Owner Info Modal (Profile -> Owner Info)
+    const ownerInfoModal = document.getElementById("owner-info-modal");
+    document.getElementById("close-owner-info-x").addEventListener("click", () => ownerInfoModal.classList.remove("open"));
+    document.getElementById("pf-btn-owner-info").addEventListener("click", () => {
+      const listEl = document.getElementById("owner-info-links-list");
+      const items = [
+        { label: "Telegram", url: ownerSocialLinks.telegram || ownerTelegramUrl, color: "#0284c7" },
+        { label: "Channel", url: ownerSocialLinks.channel, color: "#2563eb" },
+        { label: "Bot", url: ownerSocialLinks.bot, color: "#059669" },
+        { label: "TikTok", url: ownerSocialLinks.tiktok, color: "#0f172a" }
+      ];
+      listEl.innerHTML = "";
+      items.forEach((it) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "profile-menu-item";
+        btn.innerHTML = `<span class="profile-menu-left" style="color:${it.color};">${escapeHtml(it.label)}</span><span style="font-size:0.76rem; color:var(--text-muted);">${it.url ? "Open ↗" : "Not set"}</span>`;
+        btn.addEventListener("click", () => {
+          if (!it.url) {
+            showToast(`${it.label} link is not set yet.`, "info");
+            return;
+          }
+          const finalUrl = it.url.startsWith("http") ? it.url : (it.url.startsWith("@") ? `https://t.me/${it.url.slice(1)}` : `https://${it.url}`);
+          window.open(finalUrl, "_blank");
+        });
+        listEl.appendChild(btn);
+      });
+      ownerInfoModal.classList.add("open");
+    });
+
+    // Notification Popup Modal (User Screen)
+    const notiPopupModal = document.getElementById("noti-popup-modal");
+    const closeNotiPopupX = document.getElementById("close-noti-popup-x");
+    const btnNotiPopupAccept = document.getElementById("btn-noti-popup-accept");
+
+    function showNotificationPopup(noti) {
+      activePopupNoti = noti;
+      document.getElementById("noti-popup-title").textContent = noti.title || "Notification";
+      document.getElementById("noti-popup-body").textContent = noti.message || "";
+      const reqAccept = noti.requireAccept !== false;
+      btnNotiPopupAccept.classList.toggle("hidden", !reqAccept);
+      closeNotiPopupX.classList.toggle("hidden", reqAccept);
+      notiPopupModal.classList.add("open");
+    }
+
+    async function dismissActiveNotiPopup() {
+      if (activePopupNoti && currentUser && currentUser.email) {
+        const myEmail = currentUser.email.trim().toLowerCase();
+        await updateDoc(doc(db, "notifications", activePopupNoti.id), {
+          readBy: arrayUnion(myEmail)
+        }).catch(() => {});
+        activePopupNoti.readBy = [...(activePopupNoti.readBy || []), myEmail];
+        updateProfileBadgeCount();
+      }
+      notiPopupModal.classList.remove("open");
+      activePopupNoti = null;
+      const myEmail = currentUser && currentUser.email ? currentUser.email.toLowerCase() : "";
+      const nextUnread = myNotifications.find((n) => !Array.isArray(n.readBy) || !n.readBy.includes(myEmail));
+      if (nextUnread) showNotificationPopup(nextUnread);
+    }
+
+    btnNotiPopupAccept.addEventListener("click", dismissActiveNotiPopup);
+    closeNotiPopupX.addEventListener("click", dismissActiveNotiPopup);
+
     document.getElementById("btn-accept-privacy").addEventListener("click", async () => {
       if (currentUser && currentUser.email) {
         const myEmail = currentUser.email.trim().toLowerCase();
@@ -2812,6 +2973,10 @@
           photoURL: currentUser.photoURL || "",
           privacyAccepted: true,
           privacyAcceptedAt: serverTimestamp(),
+          privacyHistory: arrayUnion({
+            policyText: currentPrivacyPolicy || DEFAULT_PRIVACY_POLICY,
+            acceptedAt: new Date().toISOString()
+          }),
           lastLoginAt: serverTimestamp()
         }, { merge: true }).catch(() => {});
       }
@@ -2827,12 +2992,18 @@
         const snap = await getDoc(userRef);
         const existing = snap.exists() ? snap.data() : null;
 
+        if (existing && existing.banned) {
+          showToast("This Gmail account has been banned by the Owner.", "error");
+          await signOut(auth);
+          return;
+        }
+
         await setDoc(userRef, {
           email: myEmail,
           displayName: user.displayName || "",
           photoURL: user.photoURL || "",
           lastLoginAt: serverTimestamp(),
-          ...(existing ? {} : { createdAt: serverTimestamp(), privacyAccepted: false })
+          ...(existing ? {} : { createdAt: serverTimestamp(), privacyAccepted: false, banned: false })
         }, { merge: true });
 
         const acceptedAtMs = existing && existing.privacyAcceptedAt && existing.privacyAcceptedAt.toMillis
@@ -2845,6 +3016,134 @@
       } catch (err) {
         console.error("User sync error:", err);
       }
+    }
+
+    // Owner: Ban Email Form & Registered Users Detail Modal
+    document.getElementById("ban-email-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOwnerUser) return;
+      const targetEmail = document.getElementById("ban-email-input").value.trim().toLowerCase();
+      if (!targetEmail || targetEmail === OWNER_EMAIL.toLowerCase()) {
+        showToast("Invalid Gmail to ban.", "error");
+        return;
+      }
+      try {
+        await setDoc(doc(db, "registered_users", targetEmail), {
+          email: targetEmail,
+          banned: true,
+          bannedAt: serverTimestamp()
+        }, { merge: true });
+        e.target.reset();
+        showToast(`Banned ${targetEmail}`, "success");
+        await loadRegisteredUsers();
+      } catch (err) {
+        showToast("Ban Error: " + err.message, "error");
+      }
+    });
+
+    const userDetailModal = document.getElementById("user-detail-modal");
+    const udPaneLinks = document.getElementById("ud-pane-links");
+    const udPanePrivacy = document.getElementById("ud-pane-privacy");
+    const udBtnBan = document.getElementById("ud-btn-ban");
+
+    document.getElementById("close-ud-x").addEventListener("click", () => userDetailModal.classList.remove("open"));
+    document.querySelectorAll(".ud-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.udtab;
+        document.querySelectorAll(".ud-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.udtab === t));
+        udPaneLinks.classList.toggle("hidden", t !== "links");
+        udPanePrivacy.classList.toggle("hidden", t !== "privacy");
+      });
+    });
+
+    udBtnBan.addEventListener("click", async () => {
+      if (!isOwnerUser || !activeDetailUser) return;
+      const nextBanned = !activeDetailUser.banned;
+      try {
+        await setDoc(doc(db, "registered_users", activeDetailUser.email || activeDetailUser.id), {
+          banned: nextBanned
+        }, { merge: true });
+        activeDetailUser.banned = nextBanned;
+        udBtnBan.textContent = nextBanned ? "Unban" : "Ban";
+        showToast(nextBanned ? "User banned." : "User unbanned.", "success");
+        await loadRegisteredUsers();
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      }
+    });
+
+    async function openUserDetailModal(u) {
+      activeDetailUser = u;
+      const email = (u.email || u.id || "").toLowerCase();
+      document.getElementById("ud-title").textContent = u.displayName || email;
+      document.getElementById("ud-email").textContent = email;
+      udBtnBan.textContent = u.banned ? "Unban" : "Ban";
+      udBtnBan.classList.toggle("hidden", email === OWNER_EMAIL.toLowerCase());
+
+      // Reset to Links tab
+      document.querySelectorAll(".ud-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.udtab === "links"));
+      udPaneLinks.classList.remove("hidden");
+      udPanePrivacy.classList.add("hidden");
+
+      // Populate User's Links
+      const userReqs = allLinkRequests.filter((r) => (r.requesterEmail || r.ownerEmail || "").toLowerCase() === email);
+      if (userReqs.length === 0) {
+        udPaneLinks.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No links created by this user yet.</p>`;
+      } else {
+        udPaneLinks.innerHTML = "";
+        userReqs.forEach((req) => {
+          const status = req.status || "pending";
+          const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
+          const url = req.publicUrl || buildPublicUrl(req.slug || req.id);
+          const item = document.createElement("div");
+          item.className = "answer-item";
+          item.innerHTML = `
+            <div class="answer-top">
+              <span class="answer-title">${escapeHtml(req.title || "Card")}</span>
+              <span class="status-pill ${statusClass}">${escapeHtml(status.toUpperCase())}</span>
+            </div>
+            <div class="generated-link-row">
+              <input type="text" value="${escapeAttr(url)}" readonly />
+              <button type="button" class="btn-neu btn-ud-copy">Copy</button>
+              <button type="button" class="btn-primary btn-ud-open">Open</button>
+            </div>
+          `;
+          item.querySelector(".btn-ud-copy").addEventListener("click", () => copyText(url));
+          item.querySelector(".btn-ud-open").addEventListener("click", () => window.open(url, "_blank"));
+          udPaneLinks.appendChild(item);
+        });
+      }
+
+      // Populate Privacy Accept History (each clickable to reveal accepted policyText)
+      const history = Array.isArray(u.privacyHistory) ? [...u.privacyHistory].reverse() : [];
+      if (history.length === 0 && u.privacyAccepted) {
+        const t = u.privacyAcceptedAt && u.privacyAcceptedAt.toDate ? u.privacyAcceptedAt.toDate().toLocaleString() : "Accepted";
+        history.push({ policyText: currentPrivacyPolicy || DEFAULT_PRIVACY_POLICY, acceptedAt: t });
+      }
+      if (history.length === 0) {
+        udPanePrivacy.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">User has not accepted Privacy &amp; Policy yet.</p>`;
+      } else {
+        udPanePrivacy.innerHTML = "";
+        history.forEach((h, idx) => {
+          const dStr = h.acceptedAt ? (isNaN(Date.parse(h.acceptedAt)) ? h.acceptedAt : new Date(h.acceptedAt).toLocaleString()) : "Accepted";
+          const item = document.createElement("div");
+          item.className = "answer-item";
+          item.style.cursor = "pointer";
+          item.innerHTML = `
+            <div class="answer-top">
+              <span class="answer-title">Accepted #${history.length - idx}</span>
+              <span class="answer-time">${escapeHtml(dStr)}</span>
+            </div>
+            <div class="answer-body hidden ud-policy-text">${escapeHtml(h.policyText || "")}</div>
+          `;
+          item.addEventListener("click", () => {
+            item.querySelector(".ud-policy-text").classList.toggle("hidden");
+          });
+          udPanePrivacy.appendChild(item);
+        });
+      }
+
+      userDetailModal.classList.add("open");
     }
 
     async function loadRegisteredUsers() {
@@ -2870,20 +3169,27 @@
         users.forEach((u) => {
           const lastLogin = u.lastLoginAt && u.lastLoginAt.toDate ? u.lastLoginAt.toDate().toLocaleString() : "-";
           const accepted = !!u.privacyAccepted;
+          const isBanned = !!u.banned;
           const el = document.createElement("div");
           el.className = "answer-item";
+          el.style.cursor = "pointer";
           el.innerHTML = `
             <div class="answer-top">
               <div>
                 <span class="answer-title">${escapeHtml(u.displayName || u.email || "User")}</span>
                 <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(u.email || u.id)}</div>
               </div>
-              <span class="status-pill ${accepted ? "status-approved" : "status-pending"}">${accepted ? "Policy Accepted" : "Pending Policy"}</span>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                ${isBanned ? `<span class="status-pill status-rejected">Banned</span>` : ""}
+                <span class="status-pill ${accepted ? "status-approved" : "status-pending"}">${accepted ? "Policy Accepted" : "Pending Policy"}</span>
+              </div>
             </div>
             <div class="answer-foot">
               <span>Last Login: ${escapeHtml(lastLogin)}</span>
+              <span style="color:var(--accent); font-weight:700;">View Details →</span>
             </div>
           `;
+          el.addEventListener("click", () => openUserDetailModal(u));
           listEl.appendChild(el);
         });
       } catch (err) {
@@ -2954,6 +3260,7 @@
       const targetEmail = rawTarget ? rawTarget : "all";
       const title = document.getElementById("noti-title").value.trim();
       const message = document.getElementById("noti-message").value.trim();
+      const requireAccept = document.getElementById("noti-require-accept").checked;
       const btn = document.getElementById("btn-send-noti");
       btn.disabled = true;
       btn.textContent = "Sending...";
@@ -2962,16 +3269,41 @@
           targetEmail,
           title,
           message,
+          requireAccept,
           readBy: [],
           createdAt: serverTimestamp()
         });
         e.target.reset();
+        document.getElementById("noti-require-accept").checked = true;
         showToast("Notification sent!", "success");
       } catch (err) {
         showToast("Send Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Send Notification";
+      }
+    });
+
+    document.getElementById("privacy-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOwnerUser) return;
+      const privacyVal = document.getElementById("brand-privacy-input").value.trim() || DEFAULT_PRIVACY_POLICY;
+      const btn = document.getElementById("btn-save-privacy");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        await setDoc(doc(db, "settings", "branding"), {
+          privacyPolicy: privacyVal,
+          privacyUpdatedAt: serverTimestamp()
+        }, { merge: true });
+        currentPrivacyPolicy = privacyVal;
+        currentPrivacyVersion = Date.now();
+        showToast("Privacy & Policy updated!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Privacy & Policy";
       }
     });
 
@@ -3012,6 +3344,10 @@
 
         renderNotificationsList();
         updateProfileBadgeCount();
+        if (!markRead && !isOwnerUser) {
+          const unread = list.find((n) => !Array.isArray(n.readBy) || !n.readBy.includes(myEmail));
+          if (unread) showNotificationPopup(unread);
+        }
       } catch (err) {
         notificationsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
@@ -3068,10 +3404,20 @@
           applyBrandingToUI(d.siteName, d.siteLogo);
           currentPrivacyPolicy = d.privacyPolicy || DEFAULT_PRIVACY_POLICY;
           currentPrivacyVersion = d.privacyUpdatedAt && d.privacyUpdatedAt.toMillis ? d.privacyUpdatedAt.toMillis() : 0;
+          ownerSocialLinks = {
+            telegram: d.ownerTelegram || "",
+            channel: d.ownerChannel || "",
+            bot: d.ownerBot || "",
+            tiktok: d.ownerTiktok || ""
+          };
           if (isOwner) {
             document.getElementById("brand-name-input").value = d.siteName || "EPOSTCARDMM";
             document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
             document.getElementById("brand-privacy-input").value = currentPrivacyPolicy;
+            document.getElementById("brand-owner-telegram").value = ownerSocialLinks.telegram;
+            document.getElementById("brand-owner-channel").value = ownerSocialLinks.channel;
+            document.getElementById("brand-owner-bot").value = ownerSocialLinks.bot;
+            document.getElementById("brand-owner-tiktok").value = ownerSocialLinks.tiktok;
           }
         } else {
           applyBrandingToUI("EPOSTCARDMM", "");
@@ -3142,7 +3488,12 @@
       const nameVal = document.getElementById("brand-name-input").value.trim() || "EPOSTCARDMM";
       const urlInput = document.getElementById("brand-logo-url").value.trim();
       const logoToSave = urlInput ? urlInput : currentSiteLogo;
-      const privacyVal = document.getElementById("brand-privacy-input").value.trim() || DEFAULT_PRIVACY_POLICY;
+      const nextSocials = {
+        telegram: document.getElementById("brand-owner-telegram").value.trim(),
+        channel: document.getElementById("brand-owner-channel").value.trim(),
+        bot: document.getElementById("brand-owner-bot").value.trim(),
+        tiktok: document.getElementById("brand-owner-tiktok").value.trim()
+      };
 
       const btn = document.getElementById("btn-save-branding");
       btn.disabled = true;
@@ -3152,13 +3503,15 @@
         await setDoc(doc(db, "settings", "branding"), {
           siteName: nameVal,
           siteLogo: logoToSave,
-          privacyPolicy: privacyVal,
-          privacyUpdatedAt: serverTimestamp(),
+          ownerTelegram: nextSocials.telegram,
+          ownerChannel: nextSocials.channel,
+          ownerBot: nextSocials.bot,
+          ownerTiktok: nextSocials.tiktok,
           updatedAt: serverTimestamp()
-        });
-        currentPrivacyPolicy = privacyVal;
+        }, { merge: true });
+        ownerSocialLinks = nextSocials;
         applyBrandingToUI(nameVal, logoToSave);
-        showToast("Site Info & Privacy Policy saved!", "success");
+        showToast("Site & Owner Info saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
