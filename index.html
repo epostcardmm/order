@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Epostcard MM — Template Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #e6f0fa;
@@ -24,11 +24,11 @@
       --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
       --accent-soft: rgba(14, 165, 233, 0.14);
       --danger: #dc2626;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.12);
       --success: #059669;
-      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-soft: rgba(16, 185, 129, 0.14);
       --warn: #b45309;
-      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-soft: rgba(245, 158, 11, 0.14);
       --radius: 20px;
     }
 
@@ -36,7 +36,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -44,7 +44,7 @@
       min-height: 100vh;
       background: var(--bg);
       color: var(--text-main);
-      padding-bottom: 100px;
+      padding-bottom: 64px;
       overflow-x: hidden;
     }
 
@@ -129,12 +129,12 @@
       color: var(--text-muted);
       font-weight: 600;
       display: none;
-      max-width: 160px;
+      max-width: 180px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    @media (min-width: 760px) {
+    @media (min-width: 680px) {
       .user-email { display: inline-block; }
     }
 
@@ -163,12 +163,6 @@
     .btn-primary:hover:not(:disabled) {
       box-shadow: 5px 5px 16px rgba(14, 165, 233, 0.36), -3px -3px 10px rgba(255, 255, 255, 0.85);
       transform: translateY(-1px);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.25);
     }
 
     .btn-neu {
@@ -208,17 +202,91 @@
     /* Main Container */
     main {
       max-width: 1180px;
-      margin: 20px auto 40px;
+      margin: 18px auto 40px;
       padding: 0 14px;
     }
 
+    /* Main Primary Navigation (Templates | Popular | My Profile) */
+    .main-nav-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .main-nav-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      border: var(--border-soft);
+      padding: 6px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .main-nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: none;
+    }
+    .main-nav-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.28), -2px -2px 6px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Wave Loading Phase */
+    .wave-loading-box {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 46px 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--neu-out);
+      border: var(--border-soft);
+      text-align: center;
+    }
+    .wave-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+    }
+    .wave-brand span {
+      display: inline-block;
+      animation: waveFloat 1.5s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px); color: #0ea5e9; }
+      50% { transform: translateY(-7px); color: #2563eb; }
+    }
+    .wave-subtext {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
     /* Collapsible Owner Control Panel */
-    #owner-panel-wrap {
+    #admin-panel-wrap {
       display: none;
       margin-bottom: 24px;
       animation: slideDown 0.25s ease;
     }
-    #owner-panel-wrap.open {
+    #admin-panel-wrap.open {
       display: block;
     }
     @keyframes slideDown {
@@ -231,19 +299,43 @@
       box-shadow: var(--neu-out);
       border: var(--border-soft);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
     }
 
-    .owner-panel-header {
+    .admin-panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      padding: 6px;
+      border-radius: 16px;
+    }
+    .admin-tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .admin-tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
     }
 
-    .owner-tab-pane { display: none; }
-    .owner-tab-pane.active { display: block; }
+    .admin-tab-pane { display: none; }
+    .admin-tab-pane.active { display: block; }
 
     .pane-title-row {
       display: flex;
@@ -253,6 +345,10 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+    .pane-title-row h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
 
     .status-pill {
       font-size: 0.74rem;
@@ -260,74 +356,117 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .status-ok, .status-approved { background: var(--success-soft); color: var(--success); }
-    .status-warn, .status-pending { background: var(--warn-soft); color: var(--warn); }
-    .status-rejected { background: var(--danger-soft); color: var(--danger); }
+    .status-ok { background: var(--success-soft); color: var(--success); }
+    .status-warn { background: var(--warn-soft); color: var(--warn); }
 
-    /* Approve Filter Sub-tabs with Distinct Colors */
-    .approve-filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .approve-filter-btn {
-      background: var(--surface);
-      color: var(--text-muted);
-      box-shadow: var(--neu-out-sm);
-      border: var(--border-soft);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .approve-filter-btn[data-status="pending"].active {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(217, 119, 6, 0.3);
-    }
-    .approve-filter-btn[data-status="approved"].active {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(5, 150, 105, 0.3);
-    }
-    .approve-filter-btn[data-status="rejected"].active {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(220, 38, 38, 0.3);
-    }
-
+    /* Evenly Aligned Form Grid & Uniform 44px Controls */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 14px;
     }
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
+    }
+    .field-full {
+      margin-bottom: 14px;
     }
     label {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
+      line-height: 1.25;
     }
-    input, textarea, select {
+    input[type="text"],
+    input[type="email"],
+    input[type="search"],
+    select {
+      width: 100%;
+      height: 44px;
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 13px;
+      padding: 0 13px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    textarea {
       width: 100%;
       background: var(--surface);
       box-shadow: var(--neu-in);
       border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 13px;
       padding: 10px 13px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-main);
       outline: none;
       transition: box-shadow 0.2s, border-color 0.2s;
+      resize: vertical;
     }
     input:focus, textarea:focus, select:focus {
       border-color: rgba(14, 165, 233, 0.65);
       box-shadow: var(--neu-in), 0 0 0 3px rgba(14, 165, 233, 0.14);
+    }
+
+    /* Custom Styled File Picker Box */
+    .sr-only-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .file-picker-box {
+      width: 100%;
+      height: 44px;
+      background: var(--surface);
+      box-shadow: var(--neu-in);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 13px;
+      padding: 4px 10px 4px 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .file-choose-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 8px rgba(37, 99, 235, 0.28);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .file-choose-btn:hover {
+      filter: brightness(1.06);
+    }
+    .file-name-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
     }
 
     .upload-actions-row {
@@ -335,9 +474,21 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
+    /* Generated Link Result Box */
+    .generated-link-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      box-shadow: var(--neu-in);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .generated-link-row {
       display: flex;
       align-items: center;
@@ -351,13 +502,60 @@
       color: var(--accent);
     }
 
+    /* Approve & Links List inside Owner Panel */
+    .owner-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .owner-row {
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .owner-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+    .owner-row-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    .owner-row-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .owner-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     /* Logo Preview inside Branding Settings */
     .logo-edit-row {
       display: flex;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .logo-preview-box {
       width: 56px;
@@ -557,13 +755,13 @@
       position: absolute;
       top: 7px;
       right: 7px;
-      background: linear-gradient(135deg, #f97316, #ef4444);
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #fff;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.28);
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
     }
 
     .card-body {
@@ -628,130 +826,120 @@
       .card-actions .btn-icon { width: 31px; height: 31px; border-radius: 10px; }
     }
 
-    /* Floating Dynamic Bars (Owner & User) */
-    .floating-dynamic-bar {
+    /* My Profile View */
+    .profile-card {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .profile-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Left Vertical Collapsible Owner Control Dock */
+    .owner-left-dock {
       position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
       background: rgba(230, 240, 250, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), var(--neu-out);
       border: var(--border-soft);
-      border-radius: 999px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      max-width: calc(100vw - 24px);
-      overflow-x: auto;
-      scrollbar-width: none;
+      border-radius: 22px;
+      padding: 10px 8px;
+      transition: all 0.25s ease;
     }
-    .floating-dynamic-bar::-webkit-scrollbar { display: none; }
-    .dyn-btn {
+    .owner-left-dock.collapsed {
+      left: 8px;
+      padding: 6px;
+      border-radius: 16px;
+    }
+    .owner-left-dock.collapsed .dock-item {
+      display: none;
+    }
+    .dock-toggle-btn {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+      border: var(--border-soft);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      justify-content: center;
+    }
+    .dock-btn {
       background: var(--surface);
       color: var(--text-main);
       box-shadow: var(--neu-out-sm);
       border: var(--border-soft);
-      border-radius: 999px;
-      padding: 8px 13px;
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      justify-content: flex-start;
+      white-space: nowrap;
+    }
+    .dock-btn.active {
+      box-shadow: var(--neu-in);
+      color: var(--accent);
+    }
+    .dock-plus-btn {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32);
+      border-radius: 14px;
+      padding: 10px 11px;
       font-size: 0.78rem;
       font-weight: 700;
+      justify-content: flex-start;
       white-space: nowrap;
-      flex-shrink: 0;
     }
-    .dyn-btn.active {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 3px 3px 10px rgba(37, 99, 235, 0.28);
-    }
-    .dyn-badge {
-      background: var(--warn);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-    .dyn-plus-btn {
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      border-radius: 999px;
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-      flex-shrink: 0;
-    }
-    @media (max-width: 560px) {
-      .owner-bar .dyn-btn span.dyn-label { display: none; }
-      .owner-bar .dyn-btn { padding: 9px 11px; }
-    }
-
-    /* My Profile Page / Section */
-    .profile-card {
-      max-width: 520px;
-      margin: 12px auto 0;
-      background: var(--surface);
-      box-shadow: var(--neu-out);
-      border: var(--border-soft);
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .profile-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(163, 189, 218, 0.32);
-    }
-    .profile-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: var(--accent-grad);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .profile-menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .profile-menu-item {
-      width: 100%;
-      background: var(--surface);
-      box-shadow: var(--neu-out-sm);
-      border: var(--border-soft);
-      border-radius: 16px;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .profile-menu-item:hover {
-      background: var(--surface-soft);
-    }
-    .profile-menu-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .profile-menu-item.danger {
-      color: var(--danger);
+    @media (max-width: 720px) {
+      .owner-left-dock {
+        left: 8px;
+        padding: 8px 6px;
+      }
+      .dock-btn span.dock-label,
+      .dock-plus-btn span.dock-label {
+        display: none;
+      }
+      .dock-btn,
+      .dock-plus-btn {
+        justify-content: center;
+        padding: 9px;
+      }
     }
 
     /* Modals */
@@ -767,9 +955,6 @@
       padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
-    #upload-editor-modal { z-index: 75; }
-    #link-result-modal { z-index: 90; }
-    #confirm-modal { z-index: 95; }
 
     .preview-box {
       background: var(--surface);
@@ -791,7 +976,6 @@
       align-items: center;
       gap: 10px;
       background: var(--surface);
-      flex-wrap: wrap;
     }
     .preview-header strong {
       font-size: 0.95rem;
@@ -804,22 +988,6 @@
       height: 100%;
       border: none;
       background: #fff;
-    }
-
-    .editor-meta-bar {
-      padding: 10px 14px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid rgba(163, 189, 218, 0.35);
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .editor-meta-bar input {
-      flex: 1;
-      min-width: 180px;
-      padding: 8px 11px;
-      font-size: 0.82rem;
     }
 
     .modal-box {
@@ -842,7 +1010,7 @@
     }
     .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
 
-    /* Header Action Pills */
+    /* Responses Button & Cards */
     .answers-btn {
       position: relative;
       padding: 8px 13px;
@@ -905,7 +1073,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -916,7 +1083,7 @@
       position: fixed;
       top: 72px;
       right: 16px;
-      z-index: 100;
+      z-index: 80;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -956,38 +1123,45 @@
     </div>
     <div class="user-area">
       <span id="user-email" class="user-email"></span>
-      <button type="button" id="btn-answers" class="btn-neu answers-btn hidden" title="Crush အဖြေများကြည့်ရန်">
+      <button type="button" id="btn-answers" class="btn-neu answers-btn hidden" title="View Responses">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>အဖြေများ</span>
+        <span>Responses</span>
         <span id="answers-count" class="answers-badge">0</span>
       </button>
-      <button id="btn-login" class="btn-primary">Gmail Login</button>
-      <button id="btn-logout" class="btn-neu hidden">Logout</button>
+      <button type="button" id="btn-login" class="btn-primary">Gmail Login</button>
+      <button type="button" id="btn-logout" class="btn-neu hidden">Logout</button>
     </div>
   </header>
 
   <main id="app-content">
 
     <!-- Collapsible Owner Control Panel -->
-    <section id="owner-panel-wrap">
+    <section id="admin-panel-wrap">
       <div class="neu-panel">
-        <div class="owner-panel-header">
-          <h3 id="owner-panel-active-title" style="font-size:1.05rem; font-weight:800;">Template Upload</h3>
-          <button type="button" id="btn-hide-owner" class="btn-neu btn-icon" title="Owner Panel ဖျောက်မည်">
+        <div class="admin-panel-header">
+          <div class="admin-tabs" role="tablist">
+            <button type="button" class="admin-tab-btn active" data-tab="tab-upload">Template Upload</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-approve">Approve</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-links">Links</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-branding">Site Info</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-telegram">Tele Info</button>
+          </div>
+          <button type="button" id="btn-hide-admin" class="btn-neu btn-icon" title="Close Owner Panel">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <!-- Pane 1: Upload Template -->
-        <div id="tab-upload" class="owner-tab-pane active">
-          <div class="pane-title-row" style="margin-bottom:8px;">
+        <!-- Tab 1: Upload Template, Edit Inline & Generate Link -->
+        <div id="tab-upload" class="admin-tab-pane active">
+          <div class="pane-title-row">
+            <h3>Upload HTML Template &amp; Generate Link</h3>
             <span id="edited-status-pill" class="status-pill status-ok hidden">Edited HTML Ready</span>
           </div>
           <form id="upload-form">
             <div class="form-grid">
               <div class="field">
-                <label for="tpl-title">Template အမည်</label>
-                <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+                <label for="tpl-title">Template Name</label>
+                <input type="text" id="tpl-title" placeholder="e.g. Anniversary Card" required />
               </div>
               <div class="field">
                 <label for="tpl-category-select">Category</label>
@@ -1003,204 +1177,196 @@
                 </select>
               </div>
               <div class="field hidden" id="tpl-category-custom-wrap">
-                <label for="tpl-category-custom">Custom Category အမည်</label>
-                <input type="text" id="tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
+                <label for="tpl-category-custom">Custom Category Name</label>
+                <input type="text" id="tpl-category-custom" placeholder="Enter new category" />
               </div>
               <div class="field">
-                <label for="tpl-price">ဈေးနှုန်း (MMK)</label>
-                <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
+                <label for="tpl-price">Price (MMK)</label>
+                <input type="text" id="tpl-price" placeholder="e.g. 5,000 MMK" required />
               </div>
               <div class="field">
-                <label for="tpl-file">HTML File ရွေးရန် (.html)</label>
-                <input type="file" id="tpl-file" accept=".html" required />
+                <label for="tpl-file">HTML File (.html)</label>
+                <div class="file-picker-box">
+                  <input type="file" id="tpl-file" accept=".html" class="sr-only-file" required />
+                  <label for="tpl-file" class="file-choose-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Choose File
+                  </label>
+                  <span id="tpl-file-name" class="file-name-label">No file chosen</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="tpl-slug">Custom Link Slug (Optional)</label>
+                <input type="text" id="tpl-slug" placeholder="e.g. universe-love" />
+              </div>
+              <div class="field">
+                <label for="tpl-owner-email">Receiver Gmail (Card Responses)</label>
+                <input type="email" id="tpl-owner-email" placeholder="owner@gmail.com" />
               </div>
             </div>
-            <div class="field">
-              <label for="tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
-              <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
+            <div class="field field-full">
+              <label for="tpl-desc">Short Description</label>
+              <input type="text" id="tpl-desc" placeholder="Write a short description about this template" />
             </div>
             <div class="upload-actions-row">
               <button type="button" id="btn-open-file-editor" class="btn-neu hidden">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                ဖိုင်ကို Edit လုပ်မည်
+                Edit Uploaded File
               </button>
               <button type="submit" id="btn-upload" class="btn-primary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                Upload တင်မည်
+                Upload &amp; Generate Link
               </button>
             </div>
           </form>
+
+          <div id="generated-link-box" class="generated-link-box hidden">
+            <span style="font-size:0.82rem; font-weight:700; color:var(--success);">Link generated successfully — ready to share!</span>
+            <div class="generated-link-row">
+              <input type="text" id="generated-link-input" readonly />
+              <button type="button" id="btn-copy-generated-link" class="btn-primary">Copy Link</button>
+              <button type="button" id="btn-open-generated-link" class="btn-neu">Open</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Pane 2: Generated Links List -->
-        <div id="tab-links" class="owner-tab-pane">
+        <!-- Tab 2: Approve Management -->
+        <div id="tab-approve" class="admin-tab-pane">
           <div class="pane-title-row">
-            <span id="links-count-pill" class="status-pill status-ok">0 Links</span>
+            <h3>Template Link Approval</h3>
+            <span class="status-pill status-ok" id="approve-summary">0 Templates</span>
           </div>
-          <div id="generated-links-list" class="answers-list">
-            <p style="color:var(--text-muted); font-size:0.86rem;">Link များ မရှိသေးပါ။</p>
-          </div>
-        </div>
-
-        <!-- Pane 3: Approve Requests (Pending / Approved / Rejected) -->
-        <div id="tab-approvals" class="owner-tab-pane">
-          <div class="approve-filter-bar">
-            <button type="button" class="approve-filter-btn active" data-status="pending">
-              Pending <span id="count-pending">(0)</span>
-            </button>
-            <button type="button" class="approve-filter-btn" data-status="approved">
-              Approved <span id="count-approved">(0)</span>
-            </button>
-            <button type="button" class="approve-filter-btn" data-status="rejected">
-              Rejected <span id="count-rejected">(0)</span>
-            </button>
-          </div>
-          <div id="approvals-list" class="answers-list">
+          <div id="approve-list" class="owner-list">
             <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
           </div>
         </div>
 
-        <!-- Pane 4: Website Logo & Name Settings -->
-        <div id="tab-branding" class="owner-tab-pane">
+        <!-- Tab 3: Generated Links -->
+        <div id="tab-links" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>All Generated Links</h3>
+            <span class="status-pill status-ok" id="links-summary">0 Links</span>
+          </div>
+          <div id="links-list" class="owner-list">
+            <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Website Logo & Name Settings -->
+        <div id="tab-branding" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>Website Logo &amp; Name Settings</h3>
+            <span id="branding-status" class="status-pill status-ok">Default</span>
+          </div>
           <form id="branding-form">
             <div class="logo-edit-row">
               <div class="logo-preview-box" id="branding-logo-preview">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
               </div>
-              <div style="flex:1; min-width: 200px;">
-                <label for="brand-logo-file">Website Logo ပုံတင်ရန် (PNG / JPG / SVG)</label>
-                <input type="file" id="brand-logo-file" accept="image/*" style="margin-top:6px;" />
+              <div style="flex:1; min-width: 220px;" class="field">
+                <label for="brand-logo-file">Upload Website Logo (PNG / JPG / SVG)</label>
+                <div class="file-picker-box">
+                  <input type="file" id="brand-logo-file" accept="image/*" class="sr-only-file" />
+                  <label for="brand-logo-file" class="file-choose-btn">Choose File</label>
+                  <span id="brand-logo-name" class="file-name-label">No file chosen</span>
+                </div>
               </div>
-              <button type="button" id="btn-clear-logo" class="btn-neu">Logo ဖျက်မည်</button>
+              <button type="button" id="btn-clear-logo" class="btn-neu">Clear Logo</button>
             </div>
             <div class="form-grid">
               <div class="field">
                 <label for="brand-name-input">Website Name</label>
-                <input type="text" id="brand-name-input" placeholder="ဥပမာ - Epostcard MM" required />
+                <input type="text" id="brand-name-input" placeholder="e.g. Epostcard MM" required />
               </div>
               <div class="field">
-                <label for="brand-logo-url">သို့မဟုတ် Logo Image URL (Optional)</label>
+                <label for="brand-logo-url">Or Logo Image URL (Optional)</label>
                 <input type="text" id="brand-logo-url" placeholder="https://..." />
               </div>
             </div>
-            <button type="submit" id="btn-save-branding" class="btn-primary">Website Info သိမ်းမည်</button>
+            <button type="submit" id="btn-save-branding" class="btn-primary">Save Website Info</button>
           </form>
         </div>
 
-        <!-- Pane 5: Telegram Info Settings -->
-        <div id="tab-telegram" class="owner-tab-pane">
+        <!-- Tab 5: Telegram Info Settings -->
+        <div id="tab-telegram" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>Admin Telegram Info</h3>
+            <span id="tg-status" class="status-pill status-warn">Not Connected</span>
+          </div>
           <form id="telegram-form">
-            <div class="field">
-              <input type="text" id="tg-link" placeholder="@username သို့မဟုတ် https://t.me/username" required />
+            <div class="field field-full">
+              <label for="tg-link">Admin Telegram Username or Link (e.g. @epostcardmm or https://t.me/epostcardmm)</label>
+              <input type="text" id="tg-link" placeholder="@username or https://t.me/username" required />
             </div>
-            <button type="submit" id="btn-save-tg" class="btn-primary">Telegram Info သိမ်းမည်</button>
+            <button type="submit" id="btn-save-tg" class="btn-primary">Save Telegram Info</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- Catalog Section (Template / Popular) -->
-    <section id="catalog-section">
+    <!-- Main Navigation: Templates | Popular | My Profile -->
+    <div class="main-nav-wrap">
+      <div class="main-nav-bar" role="tablist">
+        <button type="button" class="main-nav-btn active" data-view="templates">Templates</button>
+        <button type="button" class="main-nav-btn" data-view="popular">Popular</button>
+        <button type="button" class="main-nav-btn" data-view="profile">My Profile</button>
+      </div>
+    </div>
+
+    <!-- Templates & Popular View -->
+    <section id="catalog-view">
       <div class="catalog-controls">
         <div class="catalog-top">
-          <h3 class="section-title" id="catalog-heading">Template များ ရွေးချယ်ရန်</h3>
+          <h3 class="section-title" id="catalog-heading">Browse Templates</h3>
           <div class="search-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="search-input" placeholder="Template ရှာရန်..." />
+            <input type="search" id="search-input" placeholder="Search templates..." />
           </div>
         </div>
         <div id="category-bar" class="category-bar"></div>
       </div>
 
       <div id="template-list" class="grid">
-        <p style="color:var(--text-muted); font-size:0.9rem;">Loading templates...</p>
+        <div class="wave-loading-box">
+          <div class="wave-brand" aria-label="EPOSTCARDMM">
+            <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+          </div>
+          <p class="wave-subtext">Loading Please Wait...</p>
+        </div>
       </div>
     </section>
 
-    <!-- User My Profile Section -->
-    <section id="profile-section" class="hidden">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar" id="profile-avatar">U</div>
-          <div style="min-width:0; flex:1;">
-            <h3 style="font-size:1rem; font-weight:800;">My Profile</h3>
-            <p id="profile-email" style="font-size:0.8rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></p>
-          </div>
-        </div>
-        <div class="profile-menu-list">
-          <button type="button" class="profile-menu-item" id="pf-btn-my-links">
-            <span class="profile-menu-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              My Link
-            </span>
-            <span class="answers-badge" id="pf-links-count">0</span>
-          </button>
-          <button type="button" class="profile-menu-item" id="pf-btn-my-drafts">
-            <span class="profile-menu-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              My Draft
-            </span>
-            <span class="answers-badge" id="pf-drafts-count">0</span>
-          </button>
-          <button type="button" class="profile-menu-item" id="pf-btn-my-messages">
-            <span class="profile-menu-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              My Message
-            </span>
-            <span class="answers-badge" id="pf-messages-count">0</span>
-          </button>
-          <button type="button" class="profile-menu-item danger" id="pf-btn-logout">
-            <span class="profile-menu-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              Log Out
-            </span>
-          </button>
-        </div>
-      </div>
+    <!-- My Profile View -->
+    <section id="profile-view" class="hidden">
+      <div class="neu-panel profile-card" id="profile-card-content"></div>
     </section>
+
   </main>
 
-  <!-- User Floating Dynamic Bar (Template, Popular, My Profile) -->
-  <div id="user-dynamic-bar" class="floating-dynamic-bar">
-    <button type="button" id="udyn-template" class="dyn-btn active">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Template</span>
+  <!-- Left Vertical Collapsible Owner Control Panel Dock -->
+  <div id="owner-left-dock" class="owner-left-dock hidden">
+    <button type="button" id="dock-collapse-btn" class="dock-toggle-btn" title="Collapse / Expand Owner Dock">
+      <svg id="dock-collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
     </button>
-    <button type="button" id="udyn-popular" class="dyn-btn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-      <span>Popular</span>
+    <button type="button" id="dock-upload-plus" class="dock-plus-btn dock-item" title="Upload Template">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="dock-label">Upload</span>
     </button>
-    <button type="button" id="udyn-profile" class="dyn-btn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>My Profile</span>
+    <button type="button" id="dock-approve" class="dock-btn dock-item" title="Approve Templates">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span class="dock-label">Approve</span>
     </button>
-  </div>
-
-  <!-- Owner Floating Dynamic Bar -->
-  <div id="owner-dynamic-bar" class="floating-dynamic-bar owner-bar hidden">
-    <button type="button" id="dyn-toggle-panel" class="dyn-btn" title="Owner Panel ဖော်/ဖျောက်">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
-      <span class="dyn-label" id="dyn-toggle-label">Owner Panel</span>
+    <button type="button" id="dock-links" class="dock-btn dock-item" title="Generated Links">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span class="dock-label">Links</span>
     </button>
-    <button type="button" id="dyn-approvals" class="dyn-btn" title="Approve Requests">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-      <span class="dyn-label">Approve</span>
-      <span id="dyn-pending-badge" class="dyn-badge hidden">0</span>
+    <button type="button" id="dock-branding" class="dock-btn dock-item" title="Site Info">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="dock-label">Site Info</span>
     </button>
-    <button type="button" id="dyn-links" class="dyn-btn" title="Generated Links">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      <span class="dyn-label">Links</span>
-    </button>
-    <button type="button" id="dyn-branding" class="dyn-btn" title="Website Logo & Name">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span class="dyn-label">Site Info</span>
-    </button>
-    <button type="button" id="dyn-telegram" class="dyn-btn" title="Telegram Info">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-      <span class="dyn-label">Tele Info</span>
-    </button>
-    <button type="button" id="dyn-upload-plus" class="dyn-plus-btn" title="Template အသစ်တင်ရန် (+)">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <button type="button" id="dock-telegram" class="dock-btn dock-item" title="Telegram Info">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      <span class="dock-label">Tele Info</span>
     </button>
   </div>
 
@@ -1208,35 +1374,13 @@
   <div id="upload-editor-modal" class="modal-backdrop">
     <div class="preview-box">
       <div class="preview-header">
-        <strong id="upload-editor-title">HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်</strong>
+        <strong>Edit Uploaded HTML Template</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="btn-save-draft" class="btn-neu hidden">Draft သိမ်းမည်</button>
-          <button type="button" id="btn-apply-edited-html" class="btn-primary">Edit ပြီးသား Link ထုတ်မည်</button>
-          <button type="button" id="btn-close-upload-editor" class="btn-neu">ပိတ်မည်</button>
+          <button type="button" id="btn-apply-edited-html" class="btn-primary">Done Editing (Save)</button>
+          <button type="button" id="btn-close-upload-editor" class="btn-neu">Close</button>
         </div>
       </div>
-      <div id="card-editor-meta-bar" class="editor-meta-bar hidden">
-        <input type="text" id="card-link-title" placeholder="Card Title (ဥပမာ - Mg Mg & Ma Ma)" />
-      </div>
       <iframe id="upload-editor-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
-    </div>
-  </div>
-
-  <!-- Generated Link Result Modal -->
-  <div id="link-result-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Link ထုတ်ပေးပြီးပါပြီ</h3>
-        <button type="button" id="close-link-result-x" class="btn-neu btn-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Edit ပြီးသား Card Link ကို Copy ကူး၍ မျှဝေအသုံးပြုနိုင်ပါပြီ။</p>
-      <div class="generated-link-row">
-        <input type="text" id="modal-generated-link-input" readonly />
-        <button type="button" id="btn-modal-copy-link" class="btn-primary">Copy Link</button>
-        <button type="button" id="btn-modal-open-link" class="btn-neu">Open</button>
-      </div>
     </div>
   </div>
 
@@ -1246,9 +1390,9 @@
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="preview-edit-link-btn" class="btn-neu">Edit &amp; Link ထုတ်မည်</button>
-          <button type="button" id="preview-order-btn" class="btn-primary">Order မယ်</button>
-          <button type="button" id="close-preview" class="btn-neu">ပိတ်မည်</button>
+          <button type="button" id="preview-open-link-btn" class="btn-neu hidden">Open Link</button>
+          <button type="button" id="preview-order-btn" class="btn-primary">Order Now</button>
+          <button type="button" id="close-preview" class="btn-neu">Close</button>
         </div>
       </div>
       <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
@@ -1259,41 +1403,41 @@
   <div id="order-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Telegram မှတစ်ဆင့် Order တင်မည်</h3>
+        <h3>Order via Telegram</h3>
         <button type="button" id="close-order-x" class="btn-neu btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <p id="order-tpl-name" style="color:var(--accent); font-weight:700; margin-bottom:14px; font-size:0.9rem;"></p>
       <form id="order-form">
-        <div class="field">
-          <label for="order-note">ထည့်သွင်းလိုသည့် နာမည် / ရက်စွဲ / မှတ်ချက်</label>
-          <textarea id="order-note" rows="3" placeholder="ဥပမာ - မောင်မောင် နဲ့ မမ အတွက် 2-4-2023 ရက်စွဲနဲ့ လုပ်ချင်ပါတယ်..." required></textarea>
+        <div class="field field-full">
+          <label for="order-note">Names, Date, or Custom Notes</label>
+          <textarea id="order-note" rows="3" placeholder="e.g. For Mg Mg & Ma Ma, date 14-02-2026..." required></textarea>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" id="close-order" class="btn-neu">မလုပ်တော့ပါ</button>
-          <button type="submit" class="btn-primary">Owner Telegram ဆီသွားမည်</button>
+          <button type="button" id="close-order" class="btn-neu">Cancel</button>
+          <button type="submit" class="btn-primary">Continue to Telegram</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Edit Existing Template Metadata Modal (Owner Only) -->
+  <!-- Edit Existing Template Modal (Owner Only) -->
   <div id="edit-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Template အချက်အလက် ပြင်ဆင်ရန်</h3>
+        <h3>Edit Template</h3>
         <button type="button" id="close-edit-x" class="btn-neu btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="edit-form">
         <input type="hidden" id="edit-tpl-id" />
-        <div class="field">
-          <label for="edit-tpl-title">Template အမည်</label>
+        <div class="field field-full">
+          <label for="edit-tpl-title">Template Name</label>
           <input type="text" id="edit-tpl-title" required />
         </div>
-        <div class="field">
+        <div class="field field-full">
           <label for="edit-tpl-category-select">Category</label>
           <select id="edit-tpl-category-select">
             <option value="Love & Romantic">Love &amp; Romantic</option>
@@ -1306,116 +1450,80 @@
             <option value="__custom__">+ Custom Category...</option>
           </select>
         </div>
-        <div class="field hidden" id="edit-tpl-category-custom-wrap">
-          <label for="edit-tpl-category-custom">Custom Category အမည်</label>
-          <input type="text" id="edit-tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
+        <div class="field field-full hidden" id="edit-tpl-category-custom-wrap">
+          <label for="edit-tpl-category-custom">Custom Category Name</label>
+          <input type="text" id="edit-tpl-category-custom" placeholder="Enter new category" />
         </div>
-        <div class="field">
-          <label for="edit-tpl-price">ဈေးနှုန်း (MMK)</label>
+        <div class="field field-full">
+          <label for="edit-tpl-price">Price (MMK)</label>
           <input type="text" id="edit-tpl-price" required />
         </div>
-        <div class="field">
-          <label for="edit-tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
+        <div class="field field-full">
+          <label for="edit-tpl-owner-email">Receiver Gmail</label>
+          <input type="email" id="edit-tpl-owner-email" placeholder="owner@gmail.com" />
+        </div>
+        <div class="field field-full">
+          <label for="edit-tpl-desc">Description</label>
           <textarea id="edit-tpl-desc" rows="2"></textarea>
         </div>
-        <div class="field">
-          <label for="edit-tpl-file">HTML File အသစ်လဲလိုပါက ရွေးပါ (မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်)</label>
-          <input type="file" id="edit-tpl-file" accept=".html" />
+        <div class="field field-full">
+          <label for="edit-tpl-file">Replace HTML File (Optional)</label>
+          <div class="file-picker-box">
+            <input type="file" id="edit-tpl-file" accept=".html" class="sr-only-file" />
+            <label for="edit-tpl-file" class="file-choose-btn">Choose File</label>
+            <span id="edit-tpl-file-name" class="file-name-label">Keep existing file</span>
+          </div>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" id="close-edit" class="btn-neu">မလုပ်တော့ပါ</button>
-          <button type="submit" id="btn-save-edit" class="btn-primary">ပြင်ဆင်မှု သိမ်းမည်</button>
+          <button type="button" id="close-edit" class="btn-neu">Cancel</button>
+          <button type="submit" id="btn-save-edit" class="btn-primary">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- User's My Links Modal -->
-  <div id="my-links-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width: 540px;">
+  <!-- In-page Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
-        <div>
-          <h3>My Link</h3>
-          <p id="my-links-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" id="btn-refresh-my-links" class="btn-neu btn-icon" title="ပြန်စစ်မည်">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          </button>
-          <button type="button" id="close-my-links-x" class="btn-neu btn-icon" title="ပိတ်မည်">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
+        <h3>Confirm Action</h3>
       </div>
-      <div id="my-links-list" class="answers-list">
-        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+      <p id="confirm-message" style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:18px;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="confirm-cancel" class="btn-neu">Cancel</button>
+        <button type="button" id="confirm-ok" class="btn-danger" style="padding:9px 16px;">Delete</button>
       </div>
     </div>
   </div>
 
-  <!-- User's My Drafts Modal -->
-  <div id="my-drafts-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width: 540px;">
-      <div class="modal-head">
-        <div>
-          <h3>My Draft</h3>
-          <p id="my-drafts-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
-        </div>
-        <button type="button" id="close-my-drafts-x" class="btn-neu btn-icon" title="ပိတ်မည်">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div id="my-drafts-list" class="answers-list">
-        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Crush Answers / My Message Modal -->
+  <!-- Responses Modal -->
   <div id="answers-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width: 540px;">
       <div class="modal-head">
         <div>
-          <h3>My Message</h3>
+          <h3>Received Responses</h3>
           <p id="answers-owner-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" id="btn-refresh-answers" class="btn-neu btn-icon" title="ပြန်စစ်မည်">
+          <button type="button" id="btn-refresh-answers" class="btn-neu btn-icon" title="Refresh">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           </button>
-          <button type="button" id="close-answers-x" class="btn-neu btn-icon" title="ပိတ်မည်">
+          <button type="button" id="close-answers-x" class="btn-neu btn-icon" title="Close">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
-      <div id="answers-list" class="answers-list">
-        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- In-page Confirm Modal (z-index: 95) -->
-  <div id="confirm-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:380px;">
-      <div class="modal-head">
-        <h3>အတည်ပြုပါ</h3>
-      </div>
-      <p id="confirm-message" style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:18px;"></p>
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button type="button" id="confirm-cancel" class="btn-neu">မလုပ်တော့ပါ</button>
-        <button type="button" id="confirm-ok" class="btn-danger" style="padding:9px 16px;">ဖျက်မည်</button>
-      </div>
+      <div id="answers-list" class="answers-list"></div>
     </div>
   </div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- Firebase SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
@@ -1427,8 +1535,10 @@
       measurementId: "G-RBZKELP0ZZ"
     };
 
-    const OWNER_EMAIL = "kyikhantkyaw167298@gmail.com";
-    const PUBLIC_BASE_URL = "https://epostcardmm.github.io/order";
+    const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const PUBLIC_BASE_URL = (window.location.origin && window.location.origin.startsWith("http"))
+      ? window.location.origin + (window.location.pathname.startsWith("/order") ? "/order" : "")
+      : "https://epost.cards/order";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1438,54 +1548,23 @@
     let currentUser = null;
     let isOwnerUser = false;
     let allTemplates = [];
-    let generatedLinks = [];
-    let allLinkRequests = [];
-    let myLinkRequests = [];
-    let myDrafts = [];
-    let templateStatsMap = {};
-    let activeApproveFilter = "pending";
+    let userResponses = [];
+    let activeMainView = "templates";
     let activeCategory = "All";
-    let userViewMode = "template"; // "template" | "popular" | "profile"
     let searchQuery = "";
     let selectedTemplate = null;
-    let pendingActionAfterLogin = null;
-    let ownerTelegramUrl = "";
+    let pendingOrderAfterLogin = null;
+    let adminTelegramUrl = "";
     let currentSiteLogo = "";
     let currentSiteName = "Epostcard MM";
 
-    // Upload & Inline Edit State
     let rawUploadedHtml = "";
     let editedUploadedHtml = "";
-    let editorModeContext = "upload"; // "upload" | "card"
-    let editingSourceTemplate = null;
-    let activeDraftId = null;
 
-    const PANE_TITLES = {
-      "tab-upload": "Template Upload",
-      "tab-approvals": "Approve Requests",
-      "tab-links": "Generated Links",
-      "tab-branding": "Website Logo & Name",
-      "tab-telegram": "Telegram Info"
-    };
-
-    // Elements
-    const ownerPanelWrap = document.getElementById("owner-panel-wrap");
-    const ownerPanelActiveTitle = document.getElementById("owner-panel-active-title");
-    const catalogSection = document.getElementById("catalog-section");
-    const catalogHeading = document.getElementById("catalog-heading");
-    const profileSection = document.getElementById("profile-section");
-    const userDynamicBar = document.getElementById("user-dynamic-bar");
-    const udynTemplateBtn = document.getElementById("udyn-template");
-    const udynPopularBtn = document.getElementById("udyn-popular");
-    const udynProfileBtn = document.getElementById("udyn-profile");
-    const ownerDynamicBar = document.getElementById("owner-dynamic-bar");
-    const dynTogglePanel = document.getElementById("dyn-toggle-panel");
-    const dynToggleLabel = document.getElementById("dyn-toggle-label");
-    const dynApprovalsBtn = document.getElementById("dyn-approvals");
-    const dynPendingBadge = document.getElementById("dyn-pending-badge");
-    const dynLinksBtn = document.getElementById("dyn-links");
-    const dynBrandingBtn = document.getElementById("dyn-branding");
-    const dynTelegramBtn = document.getElementById("dyn-telegram");
+    const adminPanelWrap = document.getElementById("admin-panel-wrap");
+    const ownerLeftDock = document.getElementById("owner-left-dock");
+    const dockCollapseBtn = document.getElementById("dock-collapse-btn");
+    const dockCollapseIcon = document.getElementById("dock-collapse-icon");
     const ownerBadge = document.getElementById("owner-badge");
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
@@ -1495,23 +1574,29 @@
     const templateListEl = document.getElementById("template-list");
     const categoryBarEl = document.getElementById("category-bar");
     const searchInputEl = document.getElementById("search-input");
+    const catalogViewEl = document.getElementById("catalog-view");
+    const profileViewEl = document.getElementById("profile-view");
+    const catalogHeadingEl = document.getElementById("catalog-heading");
+    const tgStatusEl = document.getElementById("tg-status");
+    const brandingStatusEl = document.getElementById("branding-status");
+    const generatedLinkBox = document.getElementById("generated-link-box");
+    const generatedLinkInput = document.getElementById("generated-link-input");
     const tplFileInput = document.getElementById("tpl-file");
+    const tplFileNameEl = document.getElementById("tpl-file-name");
     const btnOpenFileEditor = document.getElementById("btn-open-file-editor");
     const editedStatusPill = document.getElementById("edited-status-pill");
     const uploadEditorModal = document.getElementById("upload-editor-modal");
     const uploadEditorFrame = document.getElementById("upload-editor-frame");
-    const cardEditorMetaBar = document.getElementById("card-editor-meta-bar");
-    const btnSaveDraft = document.getElementById("btn-save-draft");
-    const btnApplyEditedHtml = document.getElementById("btn-apply-edited-html");
-    const uploadEditorTitle = document.getElementById("upload-editor-title");
-    const generatedLinksListEl = document.getElementById("generated-links-list");
-    const linksCountPill = document.getElementById("links-count-pill");
-    const approvalsListEl = document.getElementById("approvals-list");
-    const linkResultModal = document.getElementById("link-result-modal");
-    const modalGeneratedLinkInput = document.getElementById("modal-generated-link-input");
 
-    function getActiveOwnerEmail() {
-      return (currentUser && currentUser.email ? currentUser.email : OWNER_EMAIL).trim().toLowerCase();
+    function waveLoadingMarkup(subtext = "Loading Please Wait...") {
+      return `
+        <div class="wave-loading-box">
+          <div class="wave-brand" aria-label="EPOSTCARDMM">
+            <span style="--i:0">E</span><span style="--i:1">P</span><span style="--i:2">O</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">C</span><span style="--i:6">A</span><span style="--i:7">R</span><span style="--i:8">D</span><span style="--i:9">M</span><span style="--i:10">M</span>
+          </div>
+          <p class="wave-subtext">${escapeHtml(subtext)}</p>
+        </div>
+      `;
     }
 
     function generateShortSlug(length = 7) {
@@ -1523,29 +1608,16 @@
       return out;
     }
 
-    function buildPublicUrl(slug) {
-      return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
+    function sanitizeSlug(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]+/g, "-")
+        .replace(/^-+|-+$/g, "");
     }
 
-    function prepareHtmlForInlineEditor(htmlStr) {
-      try {
-        const parser = new DOMParser();
-        const parsedDoc = parser.parseFromString(htmlStr, "text/html");
-        if (parsedDoc.documentElement.dataset && parsedDoc.documentElement.dataset.selfEditable === "true") {
-          parsedDoc.documentElement.removeAttribute("data-published");
-          if (parsedDoc.body) {
-            parsedDoc.body.classList.remove("published-mode");
-            parsedDoc.body.classList.add("edit-mode");
-          }
-          parsedDoc.querySelectorAll(".editable-text").forEach((el) => {
-            el.setAttribute("contenteditable", "true");
-          });
-          return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
-        }
-        return htmlStr;
-      } catch {
-        return htmlStr;
-      }
+    function buildPublicUrl(slug) {
+      return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
     }
 
     function cleanUploadedHtml(rawHtml) {
@@ -1553,14 +1625,12 @@
         const parser = new DOMParser();
         const parsedDoc = parser.parseFromString(rawHtml, "text/html");
         parsedDoc.documentElement.setAttribute("data-published", "true");
-
         parsedDoc.querySelectorAll('[data-editor-only="true"]').forEach((el) => el.remove());
 
         if (parsedDoc.body) {
           parsedDoc.body.classList.remove("edit-mode");
           parsedDoc.body.classList.add("published-mode");
         }
-
         parsedDoc.querySelectorAll("[contenteditable]").forEach((el) => {
           el.removeAttribute("contenteditable");
         });
@@ -1571,12 +1641,12 @@
         if (p2) p2.style.display = "none";
 
         return "<!DOCTYPE html>\n" + parsedDoc.documentElement.outerHTML;
-      } catch (err) {
+      } catch {
         return rawHtml;
       }
     }
 
-    async function copyText(text, successMsg = "Link ကို Copy ကူးပြီးပါပြီ!") {
+    async function copyText(text, successMsg = "Link copied to clipboard!") {
       try {
         await navigator.clipboard.writeText(text);
         showToast(successMsg, "success");
@@ -1623,64 +1693,66 @@
       });
     }
 
-    // User Dynamic Bar Switching (Template / Popular / My Profile)
-    function setUserViewMode(mode) {
-      if (mode === "profile" && !currentUser) {
-        pendingActionAfterLogin = { type: "profile" };
-        handleLogin();
-        return;
-      }
-      userViewMode = mode;
-      udynTemplateBtn.classList.toggle("active", mode === "template");
-      udynPopularBtn.classList.toggle("active", mode === "popular");
-      udynProfileBtn.classList.toggle("active", mode === "profile");
+    // Main View Switching (Templates | Popular | My Profile)
+    document.querySelectorAll(".main-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMainView = btn.dataset.view;
+        document.querySelectorAll(".main-nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.view === activeMainView);
+        });
 
-      if (mode === "profile") {
-        catalogSection.classList.add("hidden");
-        profileSection.classList.remove("hidden");
-        updateProfileCardHeader();
-      } else {
-        profileSection.classList.add("hidden");
-        catalogSection.classList.remove("hidden");
-        catalogHeading.textContent = mode === "popular" ? "လူသုံးများသော Template များ" : "Template များ ရွေးချယ်ရန်";
-        renderTemplateGrid();
+        if (activeMainView === "profile") {
+          catalogViewEl.classList.add("hidden");
+          profileViewEl.classList.remove("hidden");
+          renderProfileView();
+        } else {
+          profileViewEl.classList.add("hidden");
+          catalogViewEl.classList.remove("hidden");
+          catalogHeadingEl.textContent = activeMainView === "popular" ? "Popular Templates" : "Browse Templates";
+          renderTemplateGrid();
+        }
+      });
+    });
+
+    // Left Vertical Owner Dock Collapse / Expand
+    dockCollapseBtn.addEventListener("click", () => {
+      const collapsed = ownerLeftDock.classList.toggle("collapsed");
+      dockCollapseIcon.innerHTML = collapsed
+        ? `<path d="m9 18 6-6-6-6"/>`
+        : `<path d="m15 18-6-6 6-6"/>`;
+    });
+
+    function setAdminPanelOpen(open, tabId = null) {
+      adminPanelWrap.classList.toggle("open", open);
+      if (tabId) {
+        switchAdminTab(tabId);
+        if (open) window.scrollTo({ top: 0, behavior: "smooth" });
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    udynTemplateBtn.addEventListener("click", () => setUserViewMode("template"));
-    udynPopularBtn.addEventListener("click", () => setUserViewMode("popular"));
-    udynProfileBtn.addEventListener("click", () => setUserViewMode("profile"));
-
-    function updateProfileCardHeader() {
-      if (!currentUser) return;
-      const email = currentUser.email || "";
-      document.getElementById("profile-email").textContent = email;
-      document.getElementById("profile-avatar").textContent = (email[0] || "U").toUpperCase();
+    function switchAdminTab(tabId) {
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".admin-tab-pane").forEach((pane) => {
+        pane.classList.toggle("active", pane.id === tabId);
+      });
+      if (tabId === "tab-approve") renderApproveList();
+      if (tabId === "tab-links") renderLinksList();
     }
 
-    // Profile Menu Buttons
-    document.getElementById("pf-btn-my-links").addEventListener("click", async () => {
-      if (!currentUser) return;
-      document.getElementById("my-links-email").textContent = `Gmail: ${currentUser.email}`;
-      document.getElementById("my-links-modal").classList.add("open");
-      await loadMyLinkRequests();
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
     });
-    document.getElementById("pf-btn-my-drafts").addEventListener("click", async () => {
-      if (!currentUser) return;
-      document.getElementById("my-drafts-email").textContent = `Gmail: ${currentUser.email}`;
-      document.getElementById("my-drafts-modal").classList.add("open");
-      await loadMyDrafts();
-    });
-    document.getElementById("pf-btn-my-messages").addEventListener("click", async () => {
-      if (!currentUser) return;
-      document.getElementById("answers-owner-email").textContent = `Gmail: ${currentUser.email}`;
-      document.getElementById("answers-modal").classList.add("open");
-      await loadCrushAnswers();
-    });
-    document.getElementById("pf-btn-logout").addEventListener("click", () => signOut(auth));
 
-    // Upload File Selection & Live Editor Modal
+    document.getElementById("btn-hide-admin").addEventListener("click", () => setAdminPanelOpen(false));
+    document.getElementById("dock-upload-plus").addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
+    document.getElementById("dock-approve").addEventListener("click", () => setAdminPanelOpen(true, "tab-approve"));
+    document.getElementById("dock-links").addEventListener("click", () => setAdminPanelOpen(true, "tab-links"));
+    document.getElementById("dock-branding").addEventListener("click", () => setAdminPanelOpen(true, "tab-branding"));
+    document.getElementById("dock-telegram").addEventListener("click", () => setAdminPanelOpen(true, "tab-telegram"));
+
+    // Upload File Picker & Live Editor Modal
     tplFileInput.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       rawUploadedHtml = "";
@@ -1688,273 +1760,69 @@
       editedStatusPill.classList.add("hidden");
 
       if (!file) {
+        tplFileNameEl.textContent = "No file chosen";
         btnOpenFileEditor.classList.add("hidden");
         return;
       }
 
       if (file.size > 900 * 1024) {
-        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။", "error");
+        showToast("HTML file exceeds 900KB. Please reduce file size and try again.", "error");
         e.target.value = "";
+        tplFileNameEl.textContent = "No file chosen";
         btnOpenFileEditor.classList.add("hidden");
         return;
       }
 
+      tplFileNameEl.textContent = file.name;
       rawUploadedHtml = await file.text();
       btnOpenFileEditor.classList.remove("hidden");
-      openUploadEditor(rawUploadedHtml, "upload");
+      openUploadEditor(rawUploadedHtml);
     });
 
-    function openUploadEditor(htmlStr, mode = "upload", tpl = null, draftId = null) {
+    document.getElementById("edit-tpl-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      document.getElementById("edit-tpl-file-name").textContent = file ? file.name : "Keep existing file";
+    });
+
+    function openUploadEditor(htmlStr) {
       if (!htmlStr) return;
-      if (mode === "card" && !currentUser) {
-        pendingActionAfterLogin = { type: "edit", tpl };
-        handleLogin();
-        return;
-      }
-
-      editorModeContext = mode;
-      editingSourceTemplate = tpl;
-      activeDraftId = draftId;
-
-      if (mode === "card" && tpl) {
-        uploadEditorTitle.textContent = isOwnerUser
-          ? `"${tpl.title}" ကို Edit လုပ်ပြီး Link ထုတ်ရန်`
-          : `"${tpl.title}" ကို Edit လုပ်ပြီး Approve တောင်းခံရန်`;
-        cardEditorMetaBar.classList.remove("hidden");
-        btnSaveDraft.classList.remove("hidden");
-        document.getElementById("card-link-title").value = tpl.title;
-        btnApplyEditedHtml.textContent = isOwnerUser ? "Edit ပြီးသား Link ထုတ်မည်" : "Approve တောင်းခံမည်";
-        uploadEditorFrame.srcdoc = prepareHtmlForInlineEditor(tpl.rawHtmlContent || tpl.htmlContent);
-      } else {
-        uploadEditorTitle.textContent = "Upload HTML ကို တိုက်ရိုက်ပြင်ဆင်ရန်";
-        cardEditorMetaBar.classList.add("hidden");
-        btnSaveDraft.classList.add("hidden");
-        btnApplyEditedHtml.textContent = "Edit ပြီးပြီ (သိမ်းမည်)";
-        uploadEditorFrame.srcdoc = htmlStr;
-      }
-
+      uploadEditorFrame.srcdoc = htmlStr;
       uploadEditorModal.classList.add("open");
     }
 
     btnOpenFileEditor.addEventListener("click", () => {
-      openUploadEditor(editedUploadedHtml || rawUploadedHtml, "upload");
+      openUploadEditor(editedUploadedHtml || rawUploadedHtml);
     });
 
     document.getElementById("btn-close-upload-editor").addEventListener("click", () => {
       uploadEditorModal.classList.remove("open");
     });
 
-    function extractEditedHtmlFromFrame() {
-      const win = uploadEditorFrame.contentWindow;
-      if (win && typeof win.getSelfEditedHTML === "function") {
-        return win.getSelfEditedHTML();
-      }
-      if (uploadEditorFrame.contentDocument) {
-        return cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
-      }
-      return "";
-    }
-
-    // Save Draft (for Users & Owner)
-    btnSaveDraft.addEventListener("click", async () => {
-      if (!currentUser || !editingSourceTemplate) return;
-      btnSaveDraft.disabled = true;
-      btnSaveDraft.textContent = "သိမ်းနေပါသည်...";
+    document.getElementById("btn-apply-edited-html").addEventListener("click", () => {
       try {
-        const finalHtml = extractEditedHtmlFromFrame();
-        const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
-        const ownerEmail = getActiveOwnerEmail();
-        const draftDocId = activeDraftId || `${editingSourceTemplate.id}_${Date.now()}`;
-
-        await setDoc(doc(db, "user_drafts", draftDocId), {
-          ownerEmail,
-          templateId: editingSourceTemplate.templateId || editingSourceTemplate.id,
-          title: titleVal,
-          category: editingSourceTemplate.category || "Other",
-          price: editingSourceTemplate.price || "",
-          desc: editingSourceTemplate.desc || "",
-          htmlContent: finalHtml,
-          updatedAt: serverTimestamp()
-        });
-
-        activeDraftId = draftDocId;
-        showToast("My Draft ထဲသို့ သိမ်းဆည်းပြီးပါပြီ!", "success");
-        await loadMyDrafts();
-      } catch (err) {
-        showToast("Draft Error: " + err.message, "error");
-      } finally {
-        btnSaveDraft.disabled = false;
-        btnSaveDraft.textContent = "Draft သိမ်းမည်";
-      }
-    });
-
-    async function incrementTemplateUsage(templateId) {
-      if (!templateId) return;
-      try {
-        await setDoc(doc(db, "template_stats", templateId), {
-          usageCount: increment(1),
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        templateStatsMap[templateId] = (templateStatsMap[templateId] || 0) + 1;
-      } catch (err) {
-        console.error("Stats update skipped:", err);
-      }
-    }
-
-    btnApplyEditedHtml.addEventListener("click", async () => {
-      try {
-        const finalHtml = extractEditedHtmlFromFrame();
-
-        if (editorModeContext === "upload") {
-          editedUploadedHtml = finalHtml;
-          editedStatusPill.classList.remove("hidden");
-          uploadEditorModal.classList.remove("open");
-          showToast("Edit လုပ်ထားသော HTML ကို သိမ်းဆည်းပြီးပါပြီ!", "success");
-          return;
+        const win = uploadEditorFrame.contentWindow;
+        if (win && typeof win.getSelfEditedHTML === "function") {
+          editedUploadedHtml = win.getSelfEditedHTML();
+        } else if (uploadEditorFrame.contentDocument) {
+          editedUploadedHtml = cleanUploadedHtml("<!DOCTYPE html>\n" + uploadEditorFrame.contentDocument.documentElement.outerHTML);
         }
-
-        if (!currentUser || !editingSourceTemplate) return;
-        btnApplyEditedHtml.disabled = true;
-        btnApplyEditedHtml.textContent = isOwnerUser ? "Link ထုတ်နေပါသည်..." : "ပေးပို့နေပါသည်...";
-
-        const titleVal = document.getElementById("card-link-title").value.trim() || editingSourceTemplate.title;
-        const ownerEmailVal = getActiveOwnerEmail();
-        const sourceTplId = editingSourceTemplate.templateId || editingSourceTemplate.id;
-        let slug = generateShortSlug(7);
-        const existingSnap = await getDoc(doc(db, "templates", slug));
-        if (existingSnap.exists()) {
-          slug = `${slug}-${generateShortSlug(3)}`;
-        }
-        const publicUrl = buildPublicUrl(slug);
-
-        if (isOwnerUser) {
-          await setDoc(doc(db, "templates", slug), {
-            title: titleVal,
-            category: editingSourceTemplate.category || "Other",
-            price: editingSourceTemplate.price || "",
-            desc: editingSourceTemplate.desc || "",
-            slug,
-            publicUrl,
-            ownerEmail: ownerEmailVal,
-            htmlContent: finalHtml,
-            sourceTemplateId: sourceTplId,
-            isPublishedLink: true,
-            createdAt: serverTimestamp()
-          });
-          await incrementTemplateUsage(sourceTplId);
-
-          if (activeDraftId) {
-            await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
-            activeDraftId = null;
-          }
-
-          uploadEditorModal.classList.remove("open");
-          modalGeneratedLinkInput.value = publicUrl;
-          linkResultModal.classList.add("open");
-          await copyText(publicUrl, "Edit ပြီးသား Link ကို Copy ကူးပြီးပါပြီ!");
-          await loadTemplates();
-        } else {
-          await setDoc(doc(db, "link_requests", slug), {
-            title: titleVal,
-            category: editingSourceTemplate.category || "Other",
-            price: editingSourceTemplate.price || "",
-            desc: editingSourceTemplate.desc || "",
-            slug,
-            publicUrl,
-            ownerEmail: ownerEmailVal,
-            requesterEmail: ownerEmailVal,
-            sourceTemplateId: sourceTplId,
-            htmlContent: finalHtml,
-            status: "pending",
-            createdAt: serverTimestamp()
-          });
-          await incrementTemplateUsage(sourceTplId);
-
-          if (activeDraftId) {
-            await deleteDoc(doc(db, "user_drafts", activeDraftId)).catch(() => {});
-            activeDraftId = null;
-            await loadMyDrafts();
-          }
-
-          uploadEditorModal.classList.remove("open");
-          showToast("Owner ထံသို့ Approve တောင်းခံပြီးပါပြီ! My Profile → My Link ထဲတွင် ကြည့်နိုင်ပါသည်။", "success");
-          await loadMyLinkRequests();
-        }
+        editedStatusPill.classList.remove("hidden");
+        uploadEditorModal.classList.remove("open");
+        showToast("Edited HTML saved! Click Upload & Generate Link.", "success");
       } catch (err) {
-        showToast("Error: " + err.message, "error");
-      } finally {
-        btnApplyEditedHtml.disabled = false;
-        btnApplyEditedHtml.textContent = editorModeContext === "card"
-          ? (isOwnerUser ? "Edit ပြီးသား Link ထုတ်မည်" : "Approve တောင်းခံမည်")
-          : "Edit ပြီးပြီ (သိမ်းမည်)";
+        showToast("Editor Error: " + err.message, "error");
       }
     });
 
-    // Generated Link Result Modal Buttons
-    document.getElementById("close-link-result-x").addEventListener("click", () => {
-      linkResultModal.classList.remove("open");
+    document.getElementById("btn-copy-generated-link").addEventListener("click", () => {
+      const url = generatedLinkInput.value;
+      if (url) copyText(url);
     });
-    document.getElementById("btn-modal-copy-link").addEventListener("click", () => {
-      if (modalGeneratedLinkInput.value) copyText(modalGeneratedLinkInput.value);
-    });
-    document.getElementById("btn-modal-open-link").addEventListener("click", () => {
-      if (modalGeneratedLinkInput.value) window.open(modalGeneratedLinkInput.value, "_blank");
+    document.getElementById("btn-open-generated-link").addEventListener("click", () => {
+      const url = generatedLinkInput.value;
+      if (url) window.open(url, "_blank");
     });
 
-    // Owner Panel Control
-    function setOwnerPanelOpen(open, tabId = null) {
-      ownerPanelWrap.classList.toggle("open", open);
-      catalogSection.classList.toggle("hidden", open);
-      profileSection.classList.add("hidden");
-      dynTogglePanel.classList.toggle("active", open);
-      dynToggleLabel.textContent = open ? "Hide Panel" : "Owner Panel";
-
-      if (open && tabId) {
-        switchOwnerTab(tabId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      if (!open) {
-        dynApprovalsBtn.classList.remove("active");
-        dynLinksBtn.classList.remove("active");
-        dynBrandingBtn.classList.remove("active");
-        dynTelegramBtn.classList.remove("active");
-      }
-    }
-
-    function switchOwnerTab(tabId) {
-      document.querySelectorAll(".owner-tab-pane").forEach((pane) => {
-        pane.classList.toggle("active", pane.id === tabId);
-      });
-      ownerPanelActiveTitle.textContent = PANE_TITLES[tabId] || "Owner Panel";
-      dynApprovalsBtn.classList.toggle("active", tabId === "tab-approvals");
-      dynLinksBtn.classList.toggle("active", tabId === "tab-links");
-      dynBrandingBtn.classList.toggle("active", tabId === "tab-branding");
-      dynTelegramBtn.classList.toggle("active", tabId === "tab-telegram");
-    }
-
-    dynTogglePanel.addEventListener("click", () => {
-      const willOpen = !ownerPanelWrap.classList.contains("open");
-      setOwnerPanelOpen(willOpen, willOpen ? "tab-upload" : null);
-    });
-    document.getElementById("btn-hide-owner").addEventListener("click", () => setOwnerPanelOpen(false));
-    document.getElementById("dyn-upload-plus").addEventListener("click", () => setOwnerPanelOpen(true, "tab-upload"));
-    dynApprovalsBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-approvals"));
-    dynLinksBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-links"));
-    dynBrandingBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-branding"));
-    dynTelegramBtn.addEventListener("click", () => setOwnerPanelOpen(true, "tab-telegram"));
-
-    // Approve Filter Sub-tabs
-    document.querySelectorAll(".approve-filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeApproveFilter = btn.dataset.status;
-        document.querySelectorAll(".approve-filter-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.status === activeApproveFilter);
-        });
-        renderApprovalsList();
-      });
-    });
-
-    // Custom Category Toggle (Upload & Edit)
     function bindCategorySelect(selectId, wrapId) {
       const sel = document.getElementById(selectId);
       const wrap = document.getElementById(wrapId);
@@ -1974,7 +1842,6 @@
       return sel || "Other";
     }
 
-    // Login / Logout
     const handleLogin = async () => {
       try {
         await signInWithPopup(auth, provider);
@@ -1987,49 +1854,51 @@
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      isOwnerUser = !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+      isOwnerUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
       if (user) {
         btnLogin.classList.add("hidden");
-        btnLogout.classList.toggle("hidden", !isOwnerUser);
-        btnAnswers.classList.toggle("hidden", !isOwnerUser);
+        btnLogout.classList.remove("hidden");
+        btnAnswers.classList.remove("hidden");
         userEmailEl.textContent = user.email;
-        ownerDynamicBar.classList.toggle("hidden", !isOwnerUser);
-        userDynamicBar.classList.toggle("hidden", isOwnerUser);
+        ownerLeftDock.classList.toggle("hidden", !isOwnerUser);
         ownerBadge.classList.toggle("hidden", !isOwnerUser);
-        if (!isOwnerUser) setOwnerPanelOpen(false);
-        updateProfileCardHeader();
+        if (isOwnerUser) {
+          const ownerEmailInput = document.getElementById("tpl-owner-email");
+          if (ownerEmailInput && !ownerEmailInput.value) {
+            ownerEmailInput.value = user.email;
+          }
+        } else {
+          setAdminPanelOpen(false);
+        }
 
-        if (pendingActionAfterLogin) {
-          const act = pendingActionAfterLogin;
-          pendingActionAfterLogin = null;
-          if (act.type === "order") openOrderModal(act.tpl);
-          if (act.type === "edit") openUploadEditor(act.tpl.rawHtmlContent, "card", act.tpl);
-          if (act.type === "profile") setUserViewMode("profile");
+        if (pendingOrderAfterLogin) {
+          const tpl = pendingOrderAfterLogin;
+          pendingOrderAfterLogin = null;
+          openOrderModal(tpl);
         }
       } else {
         btnLogin.classList.remove("hidden");
         btnLogout.classList.add("hidden");
         btnAnswers.classList.add("hidden");
         answersCountEl.textContent = "0";
-        ownerDynamicBar.classList.add("hidden");
-        userDynamicBar.classList.remove("hidden");
-        setOwnerPanelOpen(false);
+        userResponses = [];
+        ownerLeftDock.classList.add("hidden");
+        setAdminPanelOpen(false);
         ownerBadge.classList.add("hidden");
         userEmailEl.textContent = "";
-        if (userViewMode === "profile") setUserViewMode("template");
       }
 
       await Promise.all([
         loadBranding(isOwnerUser),
         loadTelegramLink(isOwnerUser),
         loadTemplates(),
-        user ? loadCrushAnswers() : Promise.resolve(),
-        isOwnerUser ? loadAllLinkRequests() : (user ? Promise.all([loadMyLinkRequests(), loadMyDrafts()]) : Promise.resolve())
+        user ? loadCrushAnswers() : Promise.resolve()
       ]);
+
+      if (activeMainView === "profile") renderProfileView();
     });
 
-    // Website Branding (Logo & Name)
     function applyBrandingToUI(name, logo) {
       const finalName = (name || "Epostcard MM").trim();
       currentSiteName = finalName;
@@ -2051,19 +1920,21 @@
       }
     }
 
-    async function loadBranding(isOwner) {
+    async function loadBranding(isAdmin) {
       try {
         const snap = await getDoc(doc(db, "settings", "branding"));
         if (snap.exists()) {
           const d = snap.data();
           applyBrandingToUI(d.siteName, d.siteLogo);
-          if (isOwner) {
+          if (isAdmin) {
             document.getElementById("brand-name-input").value = d.siteName || "Epostcard MM";
             document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
+            brandingStatusEl.textContent = "Updated";
+            brandingStatusEl.className = "status-pill status-ok";
           }
         } else {
           applyBrandingToUI("Epostcard MM", "");
-          if (isOwner) {
+          if (isAdmin) {
             document.getElementById("brand-name-input").value = "Epostcard MM";
           }
         }
@@ -2104,19 +1975,21 @@
     document.getElementById("brand-logo-file").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      document.getElementById("brand-logo-name").textContent = file.name;
       try {
         const dataUrl = await compressLogoFile(file);
         currentSiteLogo = dataUrl;
         document.getElementById("brand-logo-url").value = "";
         applyBrandingToUI(document.getElementById("brand-name-input").value || currentSiteName, currentSiteLogo);
       } catch (err) {
-        showToast("Logo ပုံဖတ်မရပါ: " + err.message, "error");
+        showToast("Unable to read logo image: " + err.message, "error");
       }
     });
 
     document.getElementById("btn-clear-logo").addEventListener("click", () => {
       currentSiteLogo = "";
       document.getElementById("brand-logo-file").value = "";
+      document.getElementById("brand-logo-name").textContent = "No file chosen";
       document.getElementById("brand-logo-url").value = "";
       applyBrandingToUI(document.getElementById("brand-name-input").value || currentSiteName, "");
     });
@@ -2131,7 +2004,7 @@
 
       const btn = document.getElementById("btn-save-branding");
       btn.disabled = true;
-      btn.textContent = "သိမ်းနေပါသည်...";
+      btn.textContent = "Saving...";
 
       try {
         await setDoc(doc(db, "settings", "branding"), {
@@ -2140,12 +2013,14 @@
           updatedAt: serverTimestamp()
         });
         applyBrandingToUI(nameVal, logoToSave);
-        showToast("Website Logo & Name သိမ်းဆည်းပြီးပါပြီ!", "success");
+        brandingStatusEl.textContent = "Saved";
+        brandingStatusEl.className = "status-pill status-ok";
+        showToast("Website Logo & Name saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Website Info သိမ်းမည်";
+        btn.textContent = "Save Website Info";
       }
     });
 
@@ -2159,14 +2034,18 @@
       return val;
     }
 
-    async function loadTelegramLink(isOwner) {
+    async function loadTelegramLink(isAdmin) {
       try {
         const snap = await getDoc(doc(db, "settings", "telegram"));
         if (snap.exists()) {
           const rawLink = snap.data().teleLink || "";
-          ownerTelegramUrl = formatTelegramUrl(rawLink);
-          if (isOwner) {
+          adminTelegramUrl = formatTelegramUrl(rawLink);
+          if (isAdmin) {
             document.getElementById("tg-link").value = rawLink;
+            if (adminTelegramUrl) {
+              tgStatusEl.textContent = "Connected";
+              tgStatusEl.className = "status-pill status-ok";
+            }
           }
         }
       } catch (err) {
@@ -2181,24 +2060,25 @@
       const rawLink = document.getElementById("tg-link").value.trim();
       const btnSave = document.getElementById("btn-save-tg");
       btnSave.disabled = true;
-      btnSave.textContent = "သိမ်းနေပါသည်...";
+      btnSave.textContent = "Saving...";
 
       try {
         await setDoc(doc(db, "settings", "telegram"), {
           teleLink: rawLink,
           updatedAt: serverTimestamp()
         });
-        ownerTelegramUrl = formatTelegramUrl(rawLink);
-        showToast("Owner Telegram Info သိမ်းဆည်းပြီးပါပြီ!", "success");
+        adminTelegramUrl = formatTelegramUrl(rawLink);
+        tgStatusEl.textContent = "Connected";
+        tgStatusEl.className = "status-pill status-ok";
+        showToast("Telegram Info saved!", "success");
       } catch (err) {
         showToast("Save Error: " + err.message, "error");
       } finally {
         btnSave.disabled = false;
-        btnSave.textContent = "Telegram Info သိမ်းမည်";
+        btnSave.textContent = "Save Telegram Info";
       }
     });
 
-    // Upload Template (Owner Only)
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isOwnerUser) return;
@@ -2207,27 +2087,36 @@
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
       const price = document.getElementById("tpl-price").value.trim();
       const desc = document.getElementById("tpl-desc").value.trim();
-      const ownerEmail = getActiveOwnerEmail();
+      const rawSlug = document.getElementById("tpl-slug").value.trim();
+      const ownerEmail = (document.getElementById("tpl-owner-email").value.trim() || ADMIN_EMAIL).toLowerCase();
       const file = tplFileInput.files[0];
 
       if (!file && !editedUploadedHtml && !rawUploadedHtml) return;
 
       const btnUpload = document.getElementById("btn-upload");
       btnUpload.disabled = true;
-      btnUpload.textContent = "တင်နေပါသည်...";
+      btnUpload.textContent = "Generating Link...";
 
       try {
-        const sourceRaw = rawUploadedHtml || (await file.text());
-        const htmlContent = editedUploadedHtml || cleanUploadedHtml(sourceRaw);
+        let htmlContent = editedUploadedHtml;
+        if (!htmlContent) {
+          const sourceHtml = rawUploadedHtml || (await file.text());
+          htmlContent = cleanUploadedHtml(sourceHtml);
+        }
 
-        let slug = generateShortSlug(7);
+        let slug = rawSlug ? sanitizeSlug(rawSlug) : generateShortSlug(7);
+        if (!slug) slug = generateShortSlug(7);
+
         const existingSnap = await getDoc(doc(db, "templates", slug));
         if (existingSnap.exists()) {
+          if (rawSlug) {
+            showToast(`Slug "${slug}" already exists. Please choose another.`, "error");
+            return;
+          }
           slug = `${slug}-${generateShortSlug(3)}`;
         }
 
         const publicUrl = buildPublicUrl(slug);
-        const minOrder = allTemplates.reduce((min, t) => Math.min(min, typeof t.sortOrder === "number" ? t.sortOrder : 0), 0) - 1;
 
         await setDoc(doc(db, "templates", slug), {
           title,
@@ -2238,455 +2127,71 @@
           publicUrl,
           ownerEmail,
           htmlContent,
-          rawHtmlContent: sourceRaw,
-          isPublishedLink: false,
-          sortOrder: minOrder,
+          status: "approved",
+          approved: true,
+          likes: 0,
           createdAt: serverTimestamp()
         });
 
         e.target.reset();
         rawUploadedHtml = "";
         editedUploadedHtml = "";
+        tplFileNameEl.textContent = "No file chosen";
         btnOpenFileEditor.classList.add("hidden");
         editedStatusPill.classList.add("hidden");
+        document.getElementById("tpl-owner-email").value = currentUser ? currentUser.email : ADMIN_EMAIL;
         document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
 
-        showToast("Template အသစ်တင်ပြီးပါပြီ!", "success");
+        generatedLinkInput.value = publicUrl;
+        generatedLinkBox.classList.remove("hidden");
+
+        await copyText(publicUrl, "Link generated and copied to clipboard!");
         await loadTemplates();
       } catch (err) {
         showToast("Upload Error: " + err.message, "error");
       } finally {
         btnUpload.disabled = false;
-        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload တင်မည်`;
+        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload &amp; Generate Link`;
       }
     });
 
-    // Load Templates, Stats & Generated Links
     async function loadTemplates() {
-      templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Loading templates...</p>`;
+      templateListEl.innerHTML = waveLoadingMarkup("Loading Please Wait...");
       try {
-        const [snapshot, statsSnap] = await Promise.all([
-          getDocs(query(collection(db, "templates"), orderBy("createdAt", "desc"))),
-          getDocs(collection(db, "template_stats")).catch(() => null)
-        ]);
-
-        templateStatsMap = {};
-        if (statsSnap) {
-          statsSnap.forEach((d) => {
-            templateStatsMap[d.id] = d.data().usageCount || 0;
-          });
-        }
+        const q = query(collection(db, "templates"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
 
         allTemplates = [];
-        generatedLinks = [];
-
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           const slug = data.slug || docSnap.id;
-          const createdMs = data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : 0;
-          const item = {
+          allTemplates.push({
             id: docSnap.id,
             slug,
-            publicUrl: buildPublicUrl(slug),
-            ownerEmail: data.ownerEmail || OWNER_EMAIL,
+            publicUrl: data.publicUrl || buildPublicUrl(slug),
+            ownerEmail: data.ownerEmail || ADMIN_EMAIL,
             title: data.title || "Untitled",
             category: data.category || "Other",
             price: data.price || "",
             desc: data.desc || "",
-            htmlContent: data.htmlContent || "",
-            rawHtmlContent: data.rawHtmlContent || data.htmlContent || "",
-            isPublishedLink: !!data.isPublishedLink,
-            sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : -createdMs,
-            createdMs
-          };
-          if (item.isPublishedLink) {
-            generatedLinks.push(item);
-          } else {
-            allTemplates.push(item);
-          }
+            status: data.status || (data.approved === false ? "pending" : "approved"),
+            approved: data.approved !== false && data.status !== "pending",
+            likes: typeof data.likes === "number" ? data.likes : 0,
+            htmlContent: data.htmlContent || ""
+          });
         });
-
-        allTemplates.sort((a, b) => a.sortOrder - b.sortOrder);
 
         renderCategoryBar();
         renderTemplateGrid();
-        renderGeneratedLinksList();
-      } catch (err) {
-        templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    // Owner: Reorder Template Up/Down
-    async function moveTemplateOrder(tplIndex, direction) {
-      if (!isOwnerUser) return;
-      const targetIndex = tplIndex + direction;
-      if (targetIndex < 0 || targetIndex >= allTemplates.length) return;
-
-      // Normalize all sortOrders first so swaps are always clean
-      allTemplates.forEach((t, idx) => { t.sortOrder = idx * 10; });
-
-      const current = allTemplates[tplIndex];
-      const neighbor = allTemplates[targetIndex];
-      const tempOrder = current.sortOrder;
-      current.sortOrder = neighbor.sortOrder;
-      neighbor.sortOrder = tempOrder;
-
-      allTemplates.sort((a, b) => a.sortOrder - b.sortOrder);
-      renderTemplateGrid();
-
-      try {
-        await Promise.all([
-          updateDoc(doc(db, "templates", current.id), { sortOrder: current.sortOrder }),
-          updateDoc(doc(db, "templates", neighbor.id), { sortOrder: neighbor.sortOrder })
-        ]);
-      } catch (err) {
-        showToast("Order Error: " + err.message, "error");
-      }
-    }
-
-    function renderGeneratedLinksList() {
-      linksCountPill.textContent = `${generatedLinks.length} Links`;
-
-      if (generatedLinks.length === 0) {
-        generatedLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Link များ မရှိသေးပါ။</p>`;
-        return;
-      }
-
-      generatedLinksListEl.innerHTML = "";
-      generatedLinks.forEach((item) => {
-        const el = document.createElement("div");
-        el.className = "answer-item";
-        el.innerHTML = `
-          <div class="answer-top">
-            <span class="answer-title">${escapeHtml(item.title)}</span>
-            <span class="answer-time">${escapeHtml(item.ownerEmail)}</span>
-          </div>
-          <div class="generated-link-row">
-            <input type="text" value="${escapeAttr(item.publicUrl)}" readonly />
-            <button type="button" class="btn-primary btn-copy-item">Copy</button>
-            <button type="button" class="btn-neu btn-open-item">Open</button>
-            <button type="button" class="btn-danger btn-icon btn-del-item" title="ဖျက်မည်">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-            </button>
-          </div>
-        `;
-        el.querySelector(".btn-copy-item").addEventListener("click", () => copyText(item.publicUrl));
-        el.querySelector(".btn-open-item").addEventListener("click", () => window.open(item.publicUrl, "_blank"));
-        el.querySelector(".btn-del-item").addEventListener("click", async () => {
-          const ok = await askConfirm(`"${item.title}" Link ကို ဖျက်မှာ သေချာပါသလား?`);
-          if (!ok) return;
-          try {
-            await deleteDoc(doc(db, "templates", item.id));
-            showToast("Link ကို ဖျက်ပြီးပါပြီ", "success");
-            await loadTemplates();
-          } catch (err) {
-            showToast("Delete Error: " + err.message, "error");
-          }
-        });
-        generatedLinksListEl.appendChild(el);
-      });
-    }
-
-    // Owner: Load & Manage User Link Requests
-    async function loadAllLinkRequests() {
-      if (!isOwnerUser) return;
-      try {
-        const snap = await getDocs(collection(db, "link_requests"));
-        allLinkRequests = [];
-        snap.forEach((d) => {
-          allLinkRequests.push({ id: d.id, ...d.data() });
-        });
-        allLinkRequests.sort((a, b) => {
-          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-          return tb - ta;
-        });
-
-        const pendingCount = allLinkRequests.filter((r) => (r.status || "pending") === "pending").length;
-        const approvedCount = allLinkRequests.filter((r) => r.status === "approved").length;
-        const rejectedCount = allLinkRequests.filter((r) => r.status === "rejected").length;
-
-        document.getElementById("count-pending").textContent = `(${pendingCount})`;
-        document.getElementById("count-approved").textContent = `(${approvedCount})`;
-        document.getElementById("count-rejected").textContent = `(${rejectedCount})`;
-        dynPendingBadge.textContent = String(pendingCount);
-        dynPendingBadge.classList.toggle("hidden", pendingCount === 0);
-
-        renderApprovalsList();
-      } catch (err) {
-        approvalsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function renderApprovalsList() {
-      const filtered = allLinkRequests.filter((r) => (r.status || "pending") === activeApproveFilter);
-      if (filtered.length === 0) {
-        approvalsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">${escapeHtml(activeApproveFilter.toUpperCase())} ဖြစ်နေသော Request များ မရှိပါ။</p>`;
-        return;
-      }
-
-      approvalsListEl.innerHTML = "";
-      filtered.forEach((req) => {
-        const status = req.status || "pending";
-        const timeStr = req.createdAt && req.createdAt.toDate ? req.createdAt.toDate().toLocaleString() : "Just now";
-        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
-        const statusLabel = status === "approved" ? "Approved" : (status === "rejected" ? "Rejected" : "Pending");
-
-        const el = document.createElement("div");
-        el.className = "answer-item";
-        el.innerHTML = `
-          <div class="answer-top">
-            <div>
-              <span class="answer-title">${escapeHtml(req.title || "Card Request")}</span>
-              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">User: ${escapeHtml(req.requesterEmail || req.ownerEmail || "")}</div>
-            </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-              <span class="status-pill ${statusClass}">${statusLabel}</span>
-              <span class="answer-time">${escapeHtml(timeStr)}</span>
-            </div>
-          </div>
-          ${status === "approved" ? `
-            <div class="generated-link-row">
-              <input type="text" value="${escapeAttr(req.publicUrl || buildPublicUrl(req.slug || req.id))}" readonly />
-              <button type="button" class="btn-neu btn-copy-req">Copy</button>
-            </div>
-          ` : ""}
-          <div class="answer-foot">
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-neu btn-preview-req">Preview</button>
-              ${status !== "approved" ? `<button type="button" class="btn-success btn-approve-req">Approve</button>` : ""}
-              ${status !== "rejected" ? `<button type="button" class="btn-danger btn-reject-req" style="padding:8px 12px;">Reject</button>` : ""}
-            </div>
-            <button type="button" class="btn-danger btn-icon btn-del-req" title="ဖျက်မည်">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-            </button>
-          </div>
-        `;
-
-        el.querySelector(".btn-preview-req").addEventListener("click", () => {
-          previewFrame.srcdoc = req.htmlContent || "";
-          document.getElementById("preview-title").textContent = req.title || "Preview";
-          previewEditLinkBtn.classList.add("hidden");
-          document.getElementById("preview-order-btn").classList.add("hidden");
-          previewModal.classList.add("open");
-        });
-
-        const copyBtn = el.querySelector(".btn-copy-req");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => copyText(req.publicUrl || buildPublicUrl(req.slug || req.id)));
+        if (isOwnerUser) {
+          renderApproveList();
+          renderLinksList();
         }
-
-        const appBtn = el.querySelector(".btn-approve-req");
-        if (appBtn) {
-          appBtn.addEventListener("click", async () => {
-            appBtn.disabled = true;
-            try {
-              const slug = req.slug || req.id;
-              const publicUrl = req.publicUrl || buildPublicUrl(slug);
-              await setDoc(doc(db, "templates", slug), {
-                title: req.title || "Epostcard",
-                category: req.category || "Other",
-                price: req.price || "",
-                desc: req.desc || "",
-                slug,
-                publicUrl,
-                ownerEmail: (req.ownerEmail || req.requesterEmail || OWNER_EMAIL).toLowerCase(),
-                htmlContent: req.htmlContent || "",
-                isPublishedLink: true,
-                createdAt: serverTimestamp()
-              });
-              await updateDoc(doc(db, "link_requests", req.id), {
-                status: "approved",
-                publicUrl,
-                updatedAt: serverTimestamp()
-              });
-              showToast("Approve ပေးပြီးပါပြီ — Link အသုံးပြုနိုင်ပါပြီ!", "success");
-              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
-            } catch (err) {
-              showToast("Approve Error: " + err.message, "error");
-            }
-          });
-        }
-
-        const rejBtn = el.querySelector(".btn-reject-req");
-        if (rejBtn) {
-          rejBtn.addEventListener("click", async () => {
-            rejBtn.disabled = true;
-            try {
-              const slug = req.slug || req.id;
-              await updateDoc(doc(db, "link_requests", req.id), {
-                status: "rejected",
-                updatedAt: serverTimestamp()
-              });
-              await deleteDoc(doc(db, "templates", slug)).catch(() => {});
-              showToast("Request ကို Reject လုပ်ပြီးပါပြီ", "info");
-              await Promise.all([loadAllLinkRequests(), loadTemplates()]);
-            } catch (err) {
-              showToast("Reject Error: " + err.message, "error");
-            }
-          });
-        }
-
-        el.querySelector(".btn-del-req").addEventListener("click", async () => {
-          const ok = await askConfirm(`"${req.title || "Request"}" ကို ဖျက်မှာ သေချာပါသလား?`);
-          if (!ok) return;
-          try {
-            await deleteDoc(doc(db, "link_requests", req.id));
-            await deleteDoc(doc(db, "templates", req.slug || req.id)).catch(() => {});
-            showToast("ဖျက်ပြီးပါပြီ", "success");
-            await Promise.all([loadAllLinkRequests(), loadTemplates()]);
-          } catch (err) {
-            showToast("Delete Error: " + err.message, "error");
-          }
-        });
-
-        approvalsListEl.appendChild(el);
-      });
-    }
-
-    // User: My Links
-    const myLinksModal = document.getElementById("my-links-modal");
-    const myLinksListEl = document.getElementById("my-links-list");
-    document.getElementById("close-my-links-x").addEventListener("click", () => myLinksModal.classList.remove("open"));
-    document.getElementById("btn-refresh-my-links").addEventListener("click", async () => {
-      await loadMyLinkRequests();
-      showToast("Link အခြေအနေများကို ပြန်စစ်ပြီးပါပြီ", "success");
-    });
-
-    async function loadMyLinkRequests() {
-      if (!currentUser || !currentUser.email) return;
-      const myEmail = currentUser.email.trim().toLowerCase();
-      try {
-        const q = query(collection(db, "link_requests"), where("requesterEmail", "==", myEmail));
-        const snap = await getDocs(q);
-        myLinkRequests = [];
-        snap.forEach((d) => myLinkRequests.push({ id: d.id, ...d.data() }));
-        myLinkRequests.sort((a, b) => {
-          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-          return tb - ta;
-        });
-
-        document.getElementById("pf-links-count").textContent = String(myLinkRequests.length);
-        renderMyLinksList();
       } catch (err) {
-        myLinksListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+        templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem; grid-column:1/-1;">Error: ${escapeHtml(err.message)}</p>`;
       }
     }
 
-    function renderMyLinksList() {
-      if (myLinkRequests.length === 0) {
-        myLinksListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Link တောင်းခံထားခြင်း မရှိသေးပါ။</p>`;
-        return;
-      }
-
-      myLinksListEl.innerHTML = "";
-      myLinkRequests.forEach((req) => {
-        const status = req.status || "pending";
-        const statusClass = status === "approved" ? "status-approved" : (status === "rejected" ? "status-rejected" : "status-pending");
-        const statusText = status === "approved" ? "Approved (သုံးနိုင်ပါပြီ)" : (status === "rejected" ? "Rejected" : "Pending (Owner စစ်ဆေးနေပါသည်)");
-        const url = req.publicUrl || buildPublicUrl(req.slug || req.id);
-
-        const el = document.createElement("div");
-        el.className = "answer-item";
-        el.innerHTML = `
-          <div class="answer-top">
-            <span class="answer-title">${escapeHtml(req.title || "My Card")}</span>
-            <span class="status-pill ${statusClass}">${statusText}</span>
-          </div>
-          ${status === "approved" ? `
-            <div class="generated-link-row">
-              <input type="text" value="${escapeAttr(url)}" readonly />
-              <button type="button" class="btn-primary btn-copy-my">Copy</button>
-              <button type="button" class="btn-neu btn-open-my">Open</button>
-            </div>
-          ` : ""}
-        `;
-        if (status === "approved") {
-          el.querySelector(".btn-copy-my").addEventListener("click", () => copyText(url));
-          el.querySelector(".btn-open-my").addEventListener("click", () => window.open(url, "_blank"));
-        }
-        myLinksListEl.appendChild(el);
-      });
-    }
-
-    // User: My Drafts
-    const myDraftsModal = document.getElementById("my-drafts-modal");
-    const myDraftsListEl = document.getElementById("my-drafts-list");
-    document.getElementById("close-my-drafts-x").addEventListener("click", () => myDraftsModal.classList.remove("open"));
-
-    async function loadMyDrafts() {
-      if (!currentUser || !currentUser.email) return;
-      const myEmail = currentUser.email.trim().toLowerCase();
-      try {
-        const q = query(collection(db, "user_drafts"), where("ownerEmail", "==", myEmail));
-        const snap = await getDocs(q);
-        myDrafts = [];
-        snap.forEach((d) => myDrafts.push({ id: d.id, ...d.data() }));
-        myDrafts.sort((a, b) => {
-          const ta = a.updatedAt && a.updatedAt.toMillis ? a.updatedAt.toMillis() : 0;
-          const tb = b.updatedAt && b.updatedAt.toMillis ? b.updatedAt.toMillis() : 0;
-          return tb - ta;
-        });
-
-        document.getElementById("pf-drafts-count").textContent = String(myDrafts.length);
-        renderMyDraftsList();
-      } catch (err) {
-        myDraftsListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function renderMyDraftsList() {
-      if (myDrafts.length === 0) {
-        myDraftsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">သိမ်းထားသော Draft များ မရှိသေးပါ။</p>`;
-        return;
-      }
-
-      myDraftsListEl.innerHTML = "";
-      myDrafts.forEach((draft) => {
-        const timeStr = draft.updatedAt && draft.updatedAt.toDate ? draft.updatedAt.toDate().toLocaleString() : "Just now";
-        const el = document.createElement("div");
-        el.className = "answer-item";
-        el.innerHTML = `
-          <div class="answer-top">
-            <span class="answer-title">${escapeHtml(draft.title || "Draft")}</span>
-            <span class="answer-time">${escapeHtml(timeStr)}</span>
-          </div>
-          <div class="answer-foot">
-            <button type="button" class="btn-primary btn-continue-draft">ဆက်လက် Edit လုပ်မည်</button>
-            <button type="button" class="btn-danger btn-icon btn-del-draft" title="ဖျက်မည်">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-            </button>
-          </div>
-        `;
-        el.querySelector(".btn-continue-draft").addEventListener("click", () => {
-          myDraftsModal.classList.remove("open");
-          openUploadEditor(draft.htmlContent, "card", {
-            id: draft.templateId || draft.id,
-            templateId: draft.templateId || draft.id,
-            title: draft.title || "Draft",
-            category: draft.category || "Other",
-            price: draft.price || "",
-            desc: draft.desc || "",
-            rawHtmlContent: draft.htmlContent
-          }, draft.id);
-        });
-        el.querySelector(".btn-del-draft").addEventListener("click", async () => {
-          const ok = await askConfirm(`"${draft.title || "Draft"}" ကို ဖျက်မှာ သေချာပါသလား?`);
-          if (!ok) return;
-          try {
-            await deleteDoc(doc(db, "user_drafts", draft.id));
-            showToast("Draft ကို ဖျက်ပြီးပါပြီ", "success");
-            await loadMyDrafts();
-          } catch (err) {
-            showToast("Delete Error: " + err.message, "error");
-          }
-        });
-        myDraftsListEl.appendChild(el);
-      });
-    }
-
-    // Category Filter Bar
     function renderCategoryBar() {
       const counts = { All: allTemplates.length };
       allTemplates.forEach((tpl) => {
@@ -2728,33 +2233,27 @@
         return matchCat && matchSearch;
       });
 
-      if (userViewMode === "popular") {
-        filtered = [...filtered].sort((a, b) => {
-          const ca = templateStatsMap[a.id] || 0;
-          const cb = templateStatsMap[b.id] || 0;
-          if (cb !== ca) return cb - ca;
-          return a.sortOrder - b.sortOrder;
-        });
+      if (activeMainView === "popular") {
+        filtered = [...filtered].sort((a, b) => (b.likes || 0) - (a.likes || 0)).slice(0, 6);
       }
 
       if (filtered.length === 0) {
-        templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; grid-column:1/-1;">Template များ မတွေ့ရှိပါ။</p>`;
+        templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; grid-column:1/-1;">No templates found.</p>`;
         return;
       }
 
       templateListEl.innerHTML = "";
-      filtered.forEach((tpl) => {
-        const popCount = templateStatsMap[tpl.id] || 0;
-        const globalIndex = allTemplates.findIndex((t) => t.id === tpl.id);
+      filtered.forEach((tpl, idx) => {
         const card = document.createElement("div");
         card.className = "card";
+        const showPopularBadge = activeMainView === "popular" || idx < 3;
         card.innerHTML = `
-          <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းသုံးကြည့်ရန် နှိပ်ပါ">
+          <div class="card-preview-wrap" title="Click to preview">
             <iframe sandbox="allow-scripts" loading="lazy"></iframe>
             <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
-            ${popCount > 0 ? `<span class="card-pop-badge">🔥 ${popCount}</span>` : ""}
+            ${showPopularBadge ? `<span class="card-pop-badge">Popular</span>` : ""}
             <div class="preview-overlay">
-              <span class="preview-pill">အစမ်းကြည့်မည်</span>
+              <span class="preview-pill">Live Preview</span>
             </div>
           </div>
           <div class="card-body">
@@ -2768,20 +2267,14 @@
             <div class="card-actions">
               <button type="button" class="btn-neu btn-grow btn-preview">Preview</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
-              <button type="button" class="btn-neu btn-icon btn-visual-edit" title="${isOwnerUser ? "Edit လုပ်ပြီး Link ထုတ်မည်" : "Edit လုပ်ပြီး Approve တောင်းမည်"}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              </button>
               ${isOwnerUser ? `
-                <button type="button" class="btn-neu btn-icon btn-move-up" title="အပေါ်သို့ ရွှေ့မည်" ${globalIndex <= 0 ? "disabled" : ""}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+                <button type="button" class="btn-neu btn-icon btn-copy-link" title="Copy Link (${escapeAttr(tpl.publicUrl)})">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </button>
-                <button type="button" class="btn-neu btn-icon btn-move-down" title="အောက်သို့ ရွှေ့မည်" ${globalIndex >= allTemplates.length - 1 ? "disabled" : ""}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                <button type="button" class="btn-neu btn-icon btn-edit" title="Edit Template">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </button>
-                <button type="button" class="btn-neu btn-icon btn-edit" title="Template Info ပြင်ဆင်မည်">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                </button>
-                <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
+                <button type="button" class="btn-danger btn-icon btn-delete" title="Delete Template">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 </button>
               ` : ""}
@@ -2793,18 +2286,16 @@
         card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
-        card.querySelector(".btn-visual-edit").addEventListener("click", () => openUploadEditor(tpl.rawHtmlContent, "card", tpl));
 
         if (isOwnerUser) {
-          card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(globalIndex, -1));
-          card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(globalIndex, 1));
+          card.querySelector(".btn-copy-link").addEventListener("click", () => copyText(tpl.publicUrl));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
-            const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
+            const ok = await askConfirm(`Are you sure you want to delete "${tpl.title}"?`);
             if (ok) {
               try {
                 await deleteDoc(doc(db, "templates", tpl.id));
-                showToast("Template ကို ဖျက်ပြီးပါပြီ", "success");
+                showToast("Template deleted", "success");
                 await loadTemplates();
               } catch (err) {
                 showToast("Delete Error: " + err.message, "error");
@@ -2817,15 +2308,133 @@
       });
     }
 
-    // Edit Existing Template Metadata Modal
+    function renderApproveList() {
+      const listEl = document.getElementById("approve-list");
+      const summaryEl = document.getElementById("approve-summary");
+      summaryEl.textContent = `${allTemplates.length} Templates`;
+
+      if (allTemplates.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No templates uploaded yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      allTemplates.forEach((tpl) => {
+        const isApproved = tpl.approved !== false && tpl.status !== "pending";
+        const row = document.createElement("div");
+        row.className = "owner-row";
+        row.innerHTML = `
+          <div class="owner-row-info">
+            <span class="owner-row-title">${escapeHtml(tpl.title)}</span>
+            <span class="owner-row-sub">${escapeHtml(tpl.publicUrl)}</span>
+          </div>
+          <div class="owner-row-actions">
+            <span class="status-pill ${isApproved ? "status-ok" : "status-warn"}">${isApproved ? "Approved" : "Pending"}</span>
+            <button type="button" class="btn-neu btn-toggle-approve">${isApproved ? "Set Pending" : "Approve"}</button>
+          </div>
+        `;
+        row.querySelector(".btn-toggle-approve").addEventListener("click", async () => {
+          const nextApproved = !isApproved;
+          try {
+            await updateDoc(doc(db, "templates", tpl.id), {
+              approved: nextApproved,
+              status: nextApproved ? "approved" : "pending",
+              updatedAt: serverTimestamp()
+            });
+            showToast(nextApproved ? "Link approved!" : "Link set to pending", "success");
+            await loadTemplates();
+          } catch (err) {
+            showToast("Update Error: " + err.message, "error");
+          }
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderLinksList() {
+      const listEl = document.getElementById("links-list");
+      const summaryEl = document.getElementById("links-summary");
+      summaryEl.textContent = `${allTemplates.length} Links`;
+
+      if (allTemplates.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No generated links yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      allTemplates.forEach((tpl) => {
+        const row = document.createElement("div");
+        row.className = "owner-row";
+        row.innerHTML = `
+          <div class="owner-row-info">
+            <span class="owner-row-title">${escapeHtml(tpl.title)}</span>
+            <span class="owner-row-sub">${escapeHtml(tpl.publicUrl)}</span>
+          </div>
+          <div class="owner-row-actions">
+            <button type="button" class="btn-neu btn-copy">Copy</button>
+            <button type="button" class="btn-primary btn-open">Open</button>
+          </div>
+        `;
+        row.querySelector(".btn-copy").addEventListener("click", () => copyText(tpl.publicUrl));
+        row.querySelector(".btn-open").addEventListener("click", () => window.open(tpl.publicUrl, "_blank"));
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderProfileView() {
+      const box = document.getElementById("profile-card-content");
+      if (!currentUser) {
+        box.innerHTML = `
+          <div style="text-align:center; padding: 24px 12px;">
+            <h3 style="margin-bottom:8px;">My Profile</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">Sign in with Gmail to view your profile and received card responses.</p>
+            <button type="button" id="profile-login-btn" class="btn-primary">Gmail Login</button>
+          </div>
+        `;
+        document.getElementById("profile-login-btn").addEventListener("click", handleLogin);
+        return;
+      }
+
+      const initial = (currentUser.email || "U").charAt(0).toUpperCase();
+      box.innerHTML = `
+        <div class="profile-head">
+          <div class="profile-user">
+            <div class="profile-avatar">${escapeHtml(initial)}</div>
+            <div>
+              <h3 style="font-size:1.05rem;">${escapeHtml(currentUser.displayName || "Epostcard Member")}</h3>
+              <p style="color:var(--text-muted); font-size:0.84rem;">${escapeHtml(currentUser.email)}</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            ${isOwnerUser ? `<span class="badge-owner">Owner Account</span>` : ""}
+            <span class="status-pill status-ok">${userResponses.length} Responses</span>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:0.95rem; margin-bottom:10px;">Received Card Responses</h4>
+          <div id="profile-answers-list" class="answers-list"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById("profile-answers-list");
+      if (userResponses.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No responses received yet for ${escapeHtml(currentUser.email)}.</p>`;
+      } else {
+        renderAnswerItems(listEl, userResponses);
+      }
+    }
+
+    // Edit Existing Template Modal
     const editModal = document.getElementById("edit-modal");
 
     function openEditModal(tpl) {
       document.getElementById("edit-tpl-id").value = tpl.id;
       document.getElementById("edit-tpl-title").value = tpl.title;
       document.getElementById("edit-tpl-price").value = tpl.price;
+      document.getElementById("edit-tpl-owner-email").value = tpl.ownerEmail || ADMIN_EMAIL;
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
       document.getElementById("edit-tpl-file").value = "";
+      document.getElementById("edit-tpl-file-name").textContent = "Keep existing file";
 
       const sel = document.getElementById("edit-tpl-category-select");
       const customWrap = document.getElementById("edit-tpl-category-custom-wrap");
@@ -2859,64 +2468,60 @@
       const title = document.getElementById("edit-tpl-title").value.trim();
       const category = resolveCategoryValue("edit-tpl-category-select", "edit-tpl-category-custom");
       const price = document.getElementById("edit-tpl-price").value.trim();
+      const ownerEmail = (document.getElementById("edit-tpl-owner-email").value.trim() || ADMIN_EMAIL).toLowerCase();
       const desc = document.getElementById("edit-tpl-desc").value.trim();
       const file = document.getElementById("edit-tpl-file").files[0];
 
       if (file && file.size > 900 * 1024) {
-        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။", "error");
+        showToast("HTML file exceeds 900KB.", "error");
         return;
       }
 
       const btn = document.getElementById("btn-save-edit");
       btn.disabled = true;
-      btn.textContent = "သိမ်းနေပါသည်...";
+      btn.textContent = "Saving...";
 
       try {
         const payload = {
           title,
           category,
           price,
-          ownerEmail: getActiveOwnerEmail(),
+          ownerEmail,
           desc,
           updatedAt: serverTimestamp()
         };
         if (file) {
-          const raw = await file.text();
-          payload.rawHtmlContent = raw;
-          payload.htmlContent = cleanUploadedHtml(raw);
+          payload.htmlContent = cleanUploadedHtml(await file.text());
         }
         await updateDoc(doc(db, "templates", id), payload);
         closeEditModal();
-        showToast("Template ပြင်ဆင်ပြီးပါပြီ!", "success");
+        showToast("Template updated!", "success");
         await loadTemplates();
       } catch (err) {
         showToast("Update Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "ပြင်ဆင်မှု သိမ်းမည်";
+        btn.textContent = "Save Changes";
       }
     });
 
     // Full Screen Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
-    const previewEditLinkBtn = document.getElementById("preview-edit-link-btn");
-    const previewOrderBtn = document.getElementById("preview-order-btn");
+    const previewOpenLinkBtn = document.getElementById("preview-open-link-btn");
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
       previewFrame.srcdoc = tpl.htmlContent;
-      previewEditLinkBtn.classList.remove("hidden");
-      previewOrderBtn.classList.remove("hidden");
+      previewOpenLinkBtn.classList.toggle("hidden", !isOwnerUser);
       previewModal.classList.add("open");
     }
 
-    previewEditLinkBtn.addEventListener("click", () => {
-      if (!selectedTemplate) return;
-      previewModal.classList.remove("open");
-      previewFrame.srcdoc = "";
-      openUploadEditor(selectedTemplate.rawHtmlContent, "card", selectedTemplate);
+    previewOpenLinkBtn.addEventListener("click", () => {
+      if (selectedTemplate && selectedTemplate.publicUrl) {
+        window.open(selectedTemplate.publicUrl, "_blank");
+      }
     });
 
     document.getElementById("close-preview").addEventListener("click", () => {
@@ -2924,16 +2529,15 @@
       previewFrame.srcdoc = "";
     });
 
-    previewOrderBtn.addEventListener("click", () => {
+    document.getElementById("preview-order-btn").addEventListener("click", () => {
       previewModal.classList.remove("open");
       previewFrame.srcdoc = "";
       if (selectedTemplate) initiateOrder(selectedTemplate);
     });
 
-    // Order Flow
     function initiateOrder(tpl) {
       if (!currentUser) {
-        pendingActionAfterLogin = { type: "order", tpl };
+        pendingOrderAfterLogin = tpl;
         handleLogin();
         return;
       }
@@ -2955,27 +2559,28 @@
       e.preventDefault();
       if (!selectedTemplate || !currentUser) return;
 
-      if (!ownerTelegramUrl) {
-        showToast("Owner မှ Telegram Link မထည့်ရသေးပါ။", "error");
+      if (!adminTelegramUrl) {
+        showToast("Admin Telegram link is not configured yet.", "error");
         return;
       }
 
       const note = document.getElementById("order-note").value.trim();
       const orderText =
-        `မင်္ဂလာပါ Owner ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
-        `📌 Template: ${selectedTemplate.title}\n` +
-        `🏷️ Category: ${selectedTemplate.category}\n` +
-        `💰 Price: ${selectedTemplate.price}\n` +
-        `📧 Gmail: ${currentUser.email}\n` +
-        `📝 Note: ${note}`;
+        `Hello Admin, I would like to order a template.\n\n` +
+        `Template: ${selectedTemplate.title}\n` +
+        `Category: ${selectedTemplate.category}\n` +
+        `Price: ${selectedTemplate.price}\n` +
+        `Link: ${selectedTemplate.publicUrl}\n` +
+        `Gmail: ${currentUser.email}\n` +
+        `Note: ${note}`;
 
-      const targetUrl = `${ownerTelegramUrl}?text=${encodeURIComponent(orderText)}`;
+      const targetUrl = `${adminTelegramUrl}?text=${encodeURIComponent(orderText)}`;
       orderModal.classList.remove("open");
       e.target.reset();
       window.open(targetUrl, "_blank");
     });
 
-    // Crush Answers / My Message
+    // Responses Modal & Shared Renderer
     const answersModal = document.getElementById("answers-modal");
     const answersListEl = document.getElementById("answers-list");
 
@@ -2992,13 +2597,56 @@
 
     document.getElementById("btn-refresh-answers").addEventListener("click", async () => {
       await loadCrushAnswers();
-      showToast("အဖြေများကို ပြန်လည်စစ်ဆေးပြီးပါပြီ", "success");
+      showToast("Responses refreshed", "success");
     });
+
+    function renderAnswerItems(container, items) {
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const timeStr = item.createdAt && item.createdAt.toDate
+          ? item.createdAt.toDate().toLocaleString()
+          : (item.timeText || "Just now");
+        const cardTitle = item.cardTitle || "Crush Card";
+        const answerBody = item.answer || item.message || "Responded";
+        const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
+
+        const el = document.createElement("div");
+        el.className = "answer-item";
+        el.innerHTML = `
+          <div class="answer-top">
+            <span class="answer-title">${escapeHtml(cardTitle)}</span>
+            <span class="answer-time">${escapeHtml(timeStr)}</span>
+          </div>
+          <div class="answer-body">${escapeHtml(answerBody)}</div>
+          <div class="answer-foot">
+            <span>${escapeHtml(senderInfo)}</span>
+            <button type="button" class="btn-danger btn-icon btn-del-ans" title="Delete">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+
+        el.querySelector(".btn-del-ans").addEventListener("click", async () => {
+          const ok = await askConfirm("Are you sure you want to delete this response?");
+          if (!ok) return;
+          try {
+            await deleteDoc(doc(db, "crush_answers", item.id));
+            showToast("Response deleted", "success");
+            await loadCrushAnswers();
+            if (activeMainView === "profile") renderProfileView();
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        });
+
+        container.appendChild(el);
+      });
+    }
 
     async function loadCrushAnswers() {
       if (!currentUser || !currentUser.email) return;
       const myEmail = currentUser.email.trim().toLowerCase();
-      answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">အဖြေများ ရှာဖွေနေပါသည်...</p>`;
+      answersListEl.innerHTML = waveLoadingMarkup("Loading Please Wait...");
 
       try {
         const q = query(collection(db, "crush_answers"), where("ownerEmail", "==", myEmail));
@@ -3006,8 +2654,7 @@
 
         const items = [];
         snap.forEach((d) => {
-          const data = d.data();
-          items.push({ id: d.id, ...data });
+          items.push({ id: d.id, ...d.data() });
         });
 
         items.sort((a, b) => {
@@ -3016,53 +2663,15 @@
           return tb - ta;
         });
 
+        userResponses = items;
         answersCountEl.textContent = String(items.length);
-        document.getElementById("pf-messages-count").textContent = String(items.length);
 
         if (items.length === 0) {
-          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">ဤ Gmail (${escapeHtml(currentUser.email)}) အတွက် ဝင်ရောက်ထားသော အဖြေများ မရှိသေးပါ။</p>`;
+          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No responses found for ${escapeHtml(currentUser.email)}.</p>`;
           return;
         }
 
-        answersListEl.innerHTML = "";
-        items.forEach((item) => {
-          const timeStr = item.createdAt && item.createdAt.toDate
-            ? item.createdAt.toDate().toLocaleString()
-            : (item.timeText || "Just now");
-          const cardTitle = item.cardTitle || "Crush Card";
-          const answerBody = item.answer || item.message || "အဖြေပေးပြီးပါပြီ";
-          const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
-
-          const el = document.createElement("div");
-          el.className = "answer-item";
-          el.innerHTML = `
-            <div class="answer-top">
-              <span class="answer-title">${escapeHtml(cardTitle)}</span>
-              <span class="answer-time">${escapeHtml(timeStr)}</span>
-            </div>
-            <div class="answer-body">${escapeHtml(answerBody)}</div>
-            <div class="answer-foot">
-              <span>${escapeHtml(senderInfo)}</span>
-              <button type="button" class="btn-danger btn-icon btn-del-ans" title="ဖျက်မည်">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-              </button>
-            </div>
-          `;
-
-          el.querySelector(".btn-del-ans").addEventListener("click", async () => {
-            const ok = await askConfirm("ဤအဖြေကို ဖျက်မှာ သေချာပါသလား?");
-            if (!ok) return;
-            try {
-              await deleteDoc(doc(db, "crush_answers", item.id));
-              showToast("အဖြေကို ဖျက်ပြီးပါပြီ", "success");
-              await loadCrushAnswers();
-            } catch (err) {
-              showToast("Delete Error: " + err.message, "error");
-            }
-          });
-
-          answersListEl.appendChild(el);
-        });
+        renderAnswerItems(answersListEl, items);
       } catch (err) {
         answersListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
       }
