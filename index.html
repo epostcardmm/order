@@ -1678,6 +1678,90 @@
       return `${PUBLIC_BASE_URL}/${encodeURIComponent(slug)}/`;
     }
 
+    const CHUNK_SIZE = 250000;
+
+    function splitIntoChunks(str, size = CHUNK_SIZE) {
+      const out = [];
+      for (let i = 0; i < str.length; i += size) {
+        out.push(str.slice(i, i + size));
+      }
+      return out;
+    }
+
+    async function saveDocWithChunks(colName, docId, baseData, htmlContent, rawHtmlContent = "") {
+      const htmlStr = htmlContent || "";
+      const rawStr = rawHtmlContent || "";
+      const needHtmlChunk = htmlStr.length > CHUNK_SIZE;
+      const needRawChunk = rawStr && rawStr !== htmlStr && rawStr.length > CHUNK_SIZE;
+
+      if (!needHtmlChunk && !needRawChunk) {
+        const payload = { ...baseData, htmlContent: htmlStr, isChunked: false };
+        if (rawStr) payload.rawHtmlContent = rawStr;
+        await setDoc(doc(db, colName, docId), payload);
+        return;
+      }
+
+      const payload = {
+        ...baseData,
+        htmlContent: "",
+        isChunked: true
+      };
+      if (rawStr === htmlStr) {
+        payload.rawSameAsHtml = true;
+      } else if (rawStr && !needRawChunk) {
+        payload.rawHtmlContent = rawStr;
+      }
+
+      await setDoc(doc(db, colName, docId), payload);
+
+      const writes = [];
+      const htmlParts = splitIntoChunks(htmlStr);
+      htmlParts.forEach((chunkData, idx) => {
+        writes.push(setDoc(doc(db, colName, docId, "chunks", `html_${idx}`), {
+          part: "html",
+          index: idx,
+          data: chunkData
+        }));
+      });
+
+      if (needRawChunk) {
+        const rawParts = splitIntoChunks(rawStr);
+        rawParts.forEach((chunkData, idx) => {
+          writes.push(setDoc(doc(db, colName, docId, "chunks", `raw_${idx}`), {
+            part: "raw",
+            index: idx,
+            data: chunkData
+          }));
+        });
+      }
+
+      await Promise.all(writes);
+    }
+
+    async function resolveDocHtml(colName, docId, data) {
+      if (!data.isChunked) {
+        return {
+          htmlContent: data.htmlContent || "",
+          rawHtmlContent: data.rawHtmlContent || data.htmlContent || ""
+        };
+      }
+      const chunkSnap = await getDocs(collection(db, colName, docId, "chunks"));
+      const htmlParts = [];
+      const rawParts = [];
+      chunkSnap.forEach((c) => {
+        const cd = c.data();
+        if (cd.part === "raw") rawParts.push(cd);
+        else htmlParts.push(cd);
+      });
+      htmlParts.sort((a, b) => (a.index || 0) - (b.index || 0));
+      rawParts.sort((a, b) => (a.index || 0) - (b.index || 0));
+      const htmlContent = htmlParts.map((p) => p.data || "").join("");
+      const rawHtmlContent = rawParts.length > 0
+        ? rawParts.map((p) => p.data || "").join("")
+        : (data.rawHtmlContent || htmlContent);
+      return { htmlContent, rawHtmlContent };
+    }
+
     function prepareHtmlForInlineEditor(htmlStr) {
       try {
         const parser = new DOMParser();
@@ -1855,8 +1939,8 @@
         return;
       }
 
-      if (file.size > 900 * 1024) {
-        showToast("HTML file size exceeds 900KB. Please reduce file size.", "error");
+      if (file.size > 15 * 1024 * 1024) {
+        showToast("HTML file size exceeds 15MB. Please reduce file size.", "error");
         e.target.value = "";
         btnOpenFileEditor.classList.add("hidden");
         return;
@@ -1929,16 +2013,15 @@
         const ownerEmail = getActiveOwnerEmail();
         const draftDocId = activeDraftId || `${editingSourceTemplate.id}_${Date.now()}`;
 
-        await setDoc(doc(db, "user_drafts", draftDocId), {
+        await saveDocWithChunks("user_drafts", draftDocId, {
           ownerEmail,
           templateId: editingSourceTemplate.templateId || editingSourceTemplate.id,
           title: titleVal,
           category: editingSourceTemplate.category || "Other",
           price: editingSourceTemplate.price || "",
           desc: editingSourceTemplate.desc || "",
-          htmlContent: finalHtml,
           updatedAt: serverTimestamp()
-        });
+        }, finalHtml);
 
         activeDraftId = draftDocId;
         showToast("Saved to My Draft!", "success");
@@ -1991,7 +2074,7 @@
         const publicUrl = buildPublicUrl(slug);
 
         if (isOwnerUser) {
-          await setDoc(doc(db, "templates", slug), {
+          await saveDocWithChunks("templates", slug, {
             title: titleVal,
             category: editingSourceTemplate.category || "Other",
             price: editingSourceTemplate.price || "",
@@ -1999,11 +2082,10 @@
             slug,
             publicUrl,
             ownerEmail: ownerEmailVal,
-            htmlContent: finalHtml,
             sourceTemplateId: sourceTplId,
             isPublishedLink: true,
             createdAt: serverTimestamp()
-          });
+          }, finalHtml);
           await incrementTemplateUsage(sourceTplId);
 
           if (activeDraftId) {
@@ -2017,7 +2099,7 @@
           await copyText(publicUrl, "Link generated & copied!");
           await loadTemplates();
         } else {
-          await setDoc(doc(db, "link_requests", slug), {
+          await saveDocWithChunks("link_requests", slug, {
             title: titleVal,
             category: editingSourceTemplate.category || "Other",
             price: editingSourceTemplate.price || "",
@@ -2027,10 +2109,9 @@
             ownerEmail: ownerEmailVal,
             requesterEmail: ownerEmailVal,
             sourceTemplateId: sourceTplId,
-            htmlContent: finalHtml,
             status: "pending",
             createdAt: serverTimestamp()
-          });
+          }, finalHtml);
           await incrementTemplateUsage(sourceTplId);
 
           if (activeDraftId) {
@@ -2391,7 +2472,7 @@
         const publicUrl = buildPublicUrl(slug);
         const minOrder = allTemplates.reduce((min, t) => Math.min(min, typeof t.sortOrder === "number" ? t.sortOrder : 0), 0) - 1;
 
-        await setDoc(doc(db, "templates", slug), {
+        await saveDocWithChunks("templates", slug, {
           title,
           category,
           price,
@@ -2399,12 +2480,10 @@
           slug,
           publicUrl,
           ownerEmail,
-          htmlContent,
-          rawHtmlContent: sourceRaw,
           isPublishedLink: false,
           sortOrder: minOrder,
           createdAt: serverTimestamp()
-        });
+        }, htmlContent, sourceRaw);
 
         e.target.reset();
         rawUploadedHtml = "";
@@ -2442,12 +2521,17 @@
         allTemplates = [];
         generatedLinks = [];
 
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          const slug = data.slug || docSnap.id;
+        const docItems = [];
+        snapshot.forEach((docSnap) => docItems.push({ id: docSnap.id, data: docSnap.data() }));
+
+        const resolvedItems = await Promise.all(docItems.map(async ({ id, data }) => {
+          const slug = data.slug || id;
           const createdMs = data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : 0;
-          const item = {
-            id: docSnap.id,
+          const resolved = data.isPublishedLink
+            ? { htmlContent: data.htmlContent || "", rawHtmlContent: "" }
+            : await resolveDocHtml("templates", id, data);
+          return {
+            id,
             slug,
             publicUrl: buildPublicUrl(slug),
             ownerEmail: data.ownerEmail || OWNER_EMAIL,
@@ -2455,17 +2539,17 @@
             category: data.category || "Other",
             price: data.price || "",
             desc: data.desc || "",
-            htmlContent: data.htmlContent || "",
-            rawHtmlContent: data.rawHtmlContent || data.htmlContent || "",
+            htmlContent: resolved.htmlContent,
+            rawHtmlContent: resolved.rawHtmlContent,
             isPublishedLink: !!data.isPublishedLink,
             sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : -createdMs,
             createdMs
           };
-          if (item.isPublishedLink) {
-            generatedLinks.push(item);
-          } else {
-            allTemplates.push(item);
-          }
+        }));
+
+        resolvedItems.forEach((item) => {
+          if (item.isPublishedLink) generatedLinks.push(item);
+          else allTemplates.push(item);
         });
 
         allTemplates.sort((a, b) => a.sortOrder - b.sortOrder);
@@ -2624,8 +2708,11 @@
           </div>
         `;
 
-        el.querySelector(".btn-preview-req").addEventListener("click", () => {
-          previewFrame.srcdoc = req.htmlContent || "";
+        el.querySelector(".btn-preview-req").addEventListener("click", async () => {
+          const reqHtml = req.isChunked
+            ? (await resolveDocHtml("link_requests", req.id, req)).htmlContent
+            : (req.htmlContent || "");
+          previewFrame.srcdoc = reqHtml;
           document.getElementById("preview-title").textContent = req.title || "Preview";
           previewEditLinkBtn.classList.add("hidden");
           previewOrderBtn.classList.add("hidden");
@@ -2644,7 +2731,10 @@
             try {
               const slug = req.slug || req.id;
               const publicUrl = req.publicUrl || buildPublicUrl(slug);
-              await setDoc(doc(db, "templates", slug), {
+              const reqHtml = req.isChunked
+                ? (await resolveDocHtml("link_requests", req.id, req)).htmlContent
+                : (req.htmlContent || "");
+              await saveDocWithChunks("templates", slug, {
                 title: req.title || "EPOSTCARDMM",
                 category: req.category || "Other",
                 price: req.price || "",
@@ -2652,10 +2742,9 @@
                 slug,
                 publicUrl,
                 ownerEmail: (req.ownerEmail || req.requesterEmail || OWNER_EMAIL).toLowerCase(),
-                htmlContent: req.htmlContent || "",
                 isPublishedLink: true,
                 createdAt: serverTimestamp()
-              });
+              }, reqHtml);
               await updateDoc(doc(db, "link_requests", req.id), {
                 status: "approved",
                 publicUrl,
@@ -2843,16 +2932,19 @@
             </button>
           </div>
         `;
-        el.querySelector(".btn-continue-draft").addEventListener("click", () => {
+        el.querySelector(".btn-continue-draft").addEventListener("click", async () => {
           myDraftsModal.classList.remove("open");
-          openUploadEditor(draft.htmlContent, "card", {
+          const draftHtml = draft.isChunked
+            ? (await resolveDocHtml("user_drafts", draft.id, draft)).htmlContent
+            : (draft.htmlContent || "");
+          openUploadEditor(draftHtml, "card", {
             id: draft.templateId || draft.id,
             templateId: draft.templateId || draft.id,
             title: draft.title || "Draft",
             category: draft.category || "Other",
             price: draft.price || "",
             desc: draft.desc || "",
-            rawHtmlContent: draft.htmlContent
+            rawHtmlContent: draftHtml
           }, draft.id);
         });
         el.querySelector(".btn-del-draft").addEventListener("click", async () => {
@@ -3047,7 +3139,7 @@
       const file = document.getElementById("edit-tpl-file").files[0];
 
       if (file && file.size > 900 * 1024) {
-        showToast("HTML file size exceeds 900KB.", "error");
+        showToast("HTML file size exceeds 15MB.", "error");
         return;
       }
 
@@ -3066,10 +3158,11 @@
         };
         if (file) {
           const raw = await file.text();
-          payload.rawHtmlContent = raw;
-          payload.htmlContent = cleanUploadedHtml(raw);
+          const cleaned = cleanUploadedHtml(raw);
+          await saveDocWithChunks("templates", id, payload, cleaned, raw);
+        } else {
+          await updateDoc(doc(db, "templates", id), payload);
         }
-        await updateDoc(doc(db, "templates", id), payload);
         closeEditModal();
         showToast("Template updated!", "success");
         await loadTemplates();
