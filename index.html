@@ -217,7 +217,7 @@
       background: transparent;
     }
     button:active { transform: scale(0.96); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent-grad);
@@ -265,8 +265,8 @@
     }
 
     .btn-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       flex-shrink: 0;
     }
@@ -492,6 +492,24 @@
     .file-picker-name.selected {
       color: var(--text-main);
       font-weight: 600;
+    }
+
+    /* Multi-file Chips */
+    .multi-file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .multi-file-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      box-shadow: var(--glass-specular);
     }
 
     /* Smoked Liquid Glass HTML Code Preview Box */
@@ -1060,21 +1078,39 @@
 
     .card-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .card-actions .btn-grow {
       flex: 1;
-      padding: 8px 8px;
+      min-width: 64px;
+      padding: 8px 6px;
       font-size: 0.78rem;
       border-radius: 11px;
+    }
+    .owner-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding-top: 6px;
+      border-top: 1px solid var(--glass-border-subtle);
+    }
+    .owner-move-group {
+      display: flex;
+      gap: 5px;
+    }
+    .owner-edit-group {
+      display: flex;
+      gap: 5px;
     }
     @media (max-width: 640px) {
       .card h4 { font-size: 0.84rem; }
       .price-final-txt { font-size: 0.72rem; }
       .desc { font-size: 0.72rem; }
       .card-actions .btn-grow { padding: 7px 6px; font-size: 0.72rem; }
-      .card-actions .btn-icon { width: 30px; height: 30px; }
+      .btn-icon { width: 28px; height: 28px; }
     }
 
     /* EPOSTCARDMM Wave Loading Design */
@@ -1153,6 +1189,11 @@
       padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
+
+    /* Confirm modal MUST always sit on top of other open modals (like #answers-modal) */
+    #confirm-modal {
+      z-index: 75;
+    }
 
     .preview-box {
       background: rgba(255, 255, 255, 0.84);
@@ -1283,7 +1324,7 @@
       position: fixed;
       top: 74px;
       right: 16px;
-      z-index: 80;
+      z-index: 85;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1362,7 +1403,7 @@
 
   <main id="app-content">
 
-    <!-- VIEW 1: Template Upload (Templates Hidden Here) -->
+    <!-- VIEW 1: Template Upload (Templates Hidden Here, Supports Multi-File Select All) -->
     <section id="view-upload" class="hidden">
       <div class="glass-panel">
         <div class="admin-view-head">
@@ -1376,8 +1417,8 @@
         <form id="upload-form">
           <div class="form-grid">
             <div class="field">
-              <label class="field-label" for="tpl-title">Template အမည်</label>
-              <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+              <label class="field-label" for="tpl-title">Template အမည် (ဖိုင်အများကြီးတင်လျှင် ဖိုင်နာမည်အတိုင်း Auto ယူမည်)</label>
+              <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" />
             </div>
             <div class="field">
               <label class="field-label" for="tpl-category-select">Category</label>
@@ -1402,17 +1443,20 @@
               </div>
             </div>
             <div class="field">
-              <label class="field-label" for="tpl-file">HTML File ရွေးရန် (.html)</label>
+              <label class="field-label" for="tpl-file">HTML File ရွေးရန် (Select All ဖြင့် အများကြီးတင်နိုင်သည်)</label>
               <label class="file-picker" for="tpl-file">
                 <span class="file-picker-btn">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   Choose File
                 </span>
-                <span class="file-picker-name" id="tpl-file-name">HTML ဖိုင်ရွေးချယ်ပါ...</span>
-                <input type="file" id="tpl-file" accept=".html" required />
+                <span class="file-picker-name" id="tpl-file-name">HTML ဖိုင်(များ) ရွေးချယ်ပါ...</span>
+                <input type="file" id="tpl-file" accept=".html,.htm" multiple required />
               </label>
             </div>
           </div>
+
+          <!-- Selected Multi-File List -->
+          <div id="tpl-multi-files" class="multi-file-chips hidden"></div>
 
           <!-- HTML Code Preview Box (with Copy) -->
           <div id="tpl-code-preview" class="code-preview-box hidden">
@@ -1656,7 +1700,7 @@
               Choose File
             </span>
             <span class="file-picker-name" id="edit-tpl-file-name">မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်</span>
-            <input type="file" id="edit-tpl-file" accept=".html" />
+            <input type="file" id="edit-tpl-file" accept=".html,.htm" />
           </label>
         </div>
 
@@ -1680,7 +1724,7 @@
     </div>
   </div>
 
-  <!-- In-page Confirm Modal -->
+  <!-- In-page Confirm Modal (z-index: 75 so it stays above #answers-modal) -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
@@ -1748,8 +1792,8 @@
     ];
 
     const DEFAULT_EXTRA_SERVICES = [
-      { label: "🔖 စာပြောင်းသားတွေပြောင်ချင်တယ်", price: 1000 },
-      { label: "🔖 တစ်ဖက်ကဖြေတဲ့ အဖြေဝင်ချင်တယ်", price: 1000 }
+      { label: "🔖 စာပြောင်းရင်", price: 1000 },
+      { label: "🔖 တစ်ဖက်ကဖြေတဲ့ အဖြေဝင်ချင်တယ် (Gmail ထဲကိုအဖြေဝင်မှာပါ)", price: 1000 }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -2043,45 +2087,80 @@
       box.classList.remove("hidden");
     }
 
-    // HTML File Picker + Auto-Fill Template Name + Live Code Preview
-    function bindHtmlFilePicker(inputId, nameLabelId, defaultText, previewBoxId, metaId, codeElId, autoFillTitleId = null, codeTitleId = null) {
-      const input = document.getElementById(inputId);
-      const nameLabel = document.getElementById(nameLabelId);
+    // Multi-File Upload Picker (Select All Support)
+    const uploadFileInput = document.getElementById("tpl-file");
+    const uploadFileNameLabel = document.getElementById("tpl-file-name");
+    const uploadMultiChips = document.getElementById("tpl-multi-files");
 
-      input.addEventListener("change", async () => {
-        const file = input.files[0];
-        if (!file) {
-          nameLabel.textContent = defaultText;
-          nameLabel.classList.remove("selected");
-          if (!autoFillTitleId) return;
-          showCodeInBox("", "", previewBoxId, metaId, codeElId);
-          return;
-        }
-        nameLabel.textContent = file.name;
-        nameLabel.classList.add("selected");
+    uploadFileInput.addEventListener("change", async () => {
+      const files = Array.from(uploadFileInput.files || []);
+      const titleInput = document.getElementById("tpl-title");
 
-        // Auto-fill Template Name from uploaded filename
-        if (autoFillTitleId) {
-          const titleInput = document.getElementById(autoFillTitleId);
-          const cleanName = file.name.replace(/\.html?$/i, "").trim();
-          if (cleanName) titleInput.value = cleanName;
-        }
+      if (files.length === 0) {
+        uploadFileNameLabel.textContent = "HTML ဖိုင်(များ) ရွေးချယ်ပါ...";
+        uploadFileNameLabel.classList.remove("selected");
+        uploadMultiChips.classList.add("hidden");
+        uploadMultiChips.innerHTML = "";
+        showCodeInBox("", "", "tpl-code-preview", "tpl-code-meta", "tpl-code-content");
+        return;
+      }
 
-        if (codeTitleId) {
-          document.getElementById(codeTitleId).textContent = "New HTML Code Preview";
-        }
+      if (files.length === 1) {
+        const file = files[0];
+        uploadFileNameLabel.textContent = file.name;
+        uploadFileNameLabel.classList.add("selected");
+        uploadMultiChips.classList.add("hidden");
+        uploadMultiChips.innerHTML = "";
+
+        const cleanName = file.name.replace(/\.html?$/i, "").trim();
+        if (cleanName) titleInput.value = cleanName;
 
         try {
           const text = await file.text();
-          showCodeInBox(text, file.name, previewBoxId, metaId, codeElId);
+          showCodeInBox(text, file.name, "tpl-code-preview", "tpl-code-meta", "tpl-code-content");
         } catch (err) {
           showToast("HTML ဖိုင်ဖတ်မရပါ: " + err.message, "error");
         }
-      });
-    }
+      } else {
+        uploadFileNameLabel.textContent = `${files.length} files selected`;
+        uploadFileNameLabel.classList.add("selected");
+        titleInput.value = "";
+        titleInput.placeholder = `ဖိုင် ${files.length} ခုလုံး ကိုယ်ပိုင်နာမည်ဖြင့် တင်မည်`;
 
-    bindHtmlFilePicker("tpl-file", "tpl-file-name", "HTML ဖိုင်ရွေးချယ်ပါ...", "tpl-code-preview", "tpl-code-meta", "tpl-code-content", "tpl-title");
-    bindHtmlFilePicker("edit-tpl-file", "edit-tpl-file-name", "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်", "edit-code-preview", "edit-code-meta", "edit-code-content", null, "edit-code-title");
+        uploadMultiChips.innerHTML = files
+          .map((f) => `<span class="multi-file-chip">${escapeHtml(f.name)}</span>`)
+          .join("");
+        uploadMultiChips.classList.remove("hidden");
+
+        try {
+          const firstText = await files[0].text();
+          showCodeInBox(firstText, `${files[0].name} (1/${files.length})`, "tpl-code-preview", "tpl-code-meta", "tpl-code-content");
+        } catch (err) {
+          showToast("HTML ဖိုင်ဖတ်မရပါ: " + err.message, "error");
+        }
+      }
+    });
+
+    // Edit Modal Single File Picker
+    const editFileInput = document.getElementById("edit-tpl-file");
+    const editFileNameLabel = document.getElementById("edit-tpl-file-name");
+    editFileInput.addEventListener("change", async () => {
+      const file = editFileInput.files[0];
+      if (!file) {
+        editFileNameLabel.textContent = "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်";
+        editFileNameLabel.classList.remove("selected");
+        return;
+      }
+      editFileNameLabel.textContent = file.name;
+      editFileNameLabel.classList.add("selected");
+      document.getElementById("edit-code-title").textContent = "New HTML Code Preview";
+      try {
+        const text = await file.text();
+        showCodeInBox(text, file.name, "edit-code-preview", "edit-code-meta", "edit-code-content");
+      } catch (err) {
+        showToast("HTML ဖိုင်ဖတ်မရပါ: " + err.message, "error");
+      }
+    });
 
     // Toast Helper
     function showToast(msg, type = "info") {
@@ -2366,12 +2445,18 @@
       }
     });
 
-    // Upload New HTML Template
+    // Upload Single or Multiple HTML Templates (Select All Support)
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdminUser) return;
 
-      const title = document.getElementById("tpl-title").value.trim();
+      const files = Array.from(uploadFileInput.files || []);
+      if (files.length === 0) {
+        showToast("HTML ဖိုင် အနည်းဆုံး ၁ ခု ရွေးချယ်ပါ။", "error");
+        return;
+      }
+
+      const customTitle = document.getElementById("tpl-title").value.trim();
       const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
       const rawPrice = document.getElementById("tpl-price").value.trim();
       const discount = Math.min(100, Math.max(0, Math.round(Number(document.getElementById("tpl-discount").value) || 0)));
@@ -2379,43 +2464,66 @@
       const storedPrice = priceInfo.hasNumber ? priceInfo.originalText : rawPrice;
       const extraServices = readExtraRows("upload-extra-rows");
       const desc = document.getElementById("tpl-desc").value.trim();
-      const file = document.getElementById("tpl-file").files[0];
-
-      if (!file) return;
-      if (file.size > 900 * 1024) {
-        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။", "error");
-        return;
-      }
 
       const btnUpload = document.getElementById("btn-upload");
       btnUpload.disabled = true;
-      btnUpload.textContent = "တင်နေပါသည်...";
+
+      let uploadedCount = 0;
+      let skippedCount = 0;
+      const minSortOrder = allTemplates.reduce((min, t) => {
+        return typeof t.sortOrder === "number" && t.sortOrder < min ? t.sortOrder : min;
+      }, 0);
 
       try {
-        const htmlContent = await file.text();
-        await addDoc(collection(db, "templates"), {
-          title,
-          category,
-          price: storedPrice,
-          discount,
-          extraServices,
-          desc,
-          htmlContent,
-          createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        setExtraRows("upload-extra-rows", DEFAULT_EXTRA_SERVICES);
-        document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
-        document.getElementById("tpl-price-preview").classList.add("hidden");
-        document.getElementById("tpl-code-preview").classList.add("hidden");
-        document.getElementById("tpl-code-content").textContent = "";
-        const fName = document.getElementById("tpl-file-name");
-        fName.textContent = "HTML ဖိုင်ရွေးချယ်ပါ...";
-        fName.classList.remove("selected");
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          if (file.size > 900 * 1024) {
+            skippedCount++;
+            continue;
+          }
+          btnUpload.textContent = files.length > 1
+            ? `တင်နေပါသည် (${i + 1}/${files.length})...`
+            : "တင်နေပါသည်...";
 
-        showToast("Template အသစ်တင်ပြီးပါပြီ!", "success");
-        await loadTemplates();
-        switchMainView("catalog");
+          const htmlContent = await file.text();
+          const autoTitle = file.name.replace(/\.html?$/i, "").trim() || "Untitled";
+          const finalTitle = files.length === 1 ? (customTitle || autoTitle) : autoTitle;
+
+          await addDoc(collection(db, "templates"), {
+            title: finalTitle,
+            category,
+            price: storedPrice,
+            discount,
+            extraServices,
+            desc,
+            htmlContent,
+            sortOrder: minSortOrder - (files.length - i),
+            createdAt: serverTimestamp()
+          });
+          uploadedCount++;
+        }
+
+        if (uploadedCount > 0) {
+          e.target.reset();
+          document.getElementById("tpl-title").placeholder = "ဥပမာ - Anniversary Card";
+          setExtraRows("upload-extra-rows", DEFAULT_EXTRA_SERVICES);
+          document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
+          document.getElementById("tpl-price-preview").classList.add("hidden");
+          uploadMultiChips.classList.add("hidden");
+          uploadMultiChips.innerHTML = "";
+          showCodeInBox("", "", "tpl-code-preview", "tpl-code-meta", "tpl-code-content");
+          uploadFileNameLabel.textContent = "HTML ဖိုင်(များ) ရွေးချယ်ပါ...";
+          uploadFileNameLabel.classList.remove("selected");
+
+          const msg = skippedCount > 0
+            ? `Template ${uploadedCount} ခု တင်ပြီးပါပြီ (900KB ကျော် ${skippedCount} ခု ကျော်သွားသည်)`
+            : (uploadedCount > 1 ? `Template ${uploadedCount} ခုလုံး တင်ပြီးပါပြီ!` : "Template အသစ်တင်ပြီးပါပြီ!");
+          showToast(msg, "success");
+          await loadTemplates();
+          switchMainView("catalog");
+        } else {
+          showToast("900KB ထက် ကျော်နေသောကြောင့် ဖိုင်တင်မရပါ။", "error");
+        }
       } catch (err) {
         showToast("Upload Error: " + err.message, "error");
       } finally {
@@ -2424,7 +2532,7 @@
       }
     });
 
-    // Load Templates from Firestore
+    // Load Templates from Firestore (Sorted by sortOrder ascending, then createdAt desc)
     async function loadTemplates() {
       renderWaveLoader();
       try {
@@ -2442,8 +2550,20 @@
             discount: Number(data.discount) || 0,
             extraServices: Array.isArray(data.extraServices) ? data.extraServices : [],
             desc: data.desc || "",
-            htmlContent: data.htmlContent || ""
+            htmlContent: data.htmlContent || "",
+            sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : null,
+            createdMs: data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : 0
           });
+        });
+
+        // Sort: items with explicit sortOrder come in ascending sortOrder; fallback to createdMs desc
+        allTemplates.sort((a, b) => {
+          const hasA = a.sortOrder !== null;
+          const hasB = b.sortOrder !== null;
+          if (hasA && hasB) return a.sortOrder - b.sortOrder;
+          if (hasA) return -1;
+          if (hasB) return 1;
+          return b.createdMs - a.createdMs;
         });
 
         populateCategoryDropdowns();
@@ -2451,6 +2571,38 @@
         renderTemplateGrid();
       } catch (err) {
         templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    // Move Template Up or Down & Persist sortOrder
+    async function moveTemplateOrder(tplId, direction) {
+      if (!isAdminUser) return;
+      const idx = allTemplates.findIndex((t) => t.id === tplId);
+      const targetIdx = idx + direction;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= allTemplates.length) return;
+
+      // Swap in local array
+      const temp = allTemplates[idx];
+      allTemplates[idx] = allTemplates[targetIdx];
+      allTemplates[targetIdx] = temp;
+
+      // Re-assign clean sequential sortOrder across allTemplates
+      const updates = [];
+      allTemplates.forEach((t, i) => {
+        if (t.sortOrder !== i) {
+          t.sortOrder = i;
+          updates.push(updateDoc(doc(db, "templates", t.id), { sortOrder: i }));
+        }
+      });
+
+      renderTemplateGrid();
+
+      try {
+        await Promise.all(updates);
+        showToast(direction < 0 ? "အပေါ်သို့ ရွှေ့ပြီးပါပြီ" : "အောက်သို့ ရွှေ့ပြီးပါပြီ", "success");
+      } catch (err) {
+        showToast("Order Save Error: " + err.message, "error");
+        await loadTemplates();
       }
     }
 
@@ -2519,6 +2671,10 @@
 
       templateListEl.innerHTML = "";
       filtered.forEach((tpl) => {
+        const globalIdx = allTemplates.findIndex((t) => t.id === tpl.id);
+        const isFirst = globalIdx <= 0;
+        const isLast = globalIdx >= allTemplates.length - 1;
+
         const priceInfo = getPriceDetails(tpl.price, tpl.discount);
         const hasDiscount = priceInfo.discount > 0 && priceInfo.hasNumber;
         const extraCount = (tpl.extraServices || []).length;
@@ -2555,15 +2711,27 @@
             <div class="card-actions">
               <button type="button" class="btn-glass btn-grow btn-preview">ကြည့်မည်</button>
               <button type="button" class="btn-primary btn-grow btn-order-act">ဝယ်မယ်</button>
-              ${showOwnerActions ? `
-                <button type="button" class="btn-glass btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                </button>
-                <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                </button>
-              ` : ""}
             </div>
+            ${showOwnerActions ? `
+              <div class="owner-card-bar">
+                <div class="owner-move-group">
+                  <button type="button" class="btn-glass btn-icon btn-move-up" title="အပေါ်သို့ ရွှေ့မည်" ${isFirst ? "disabled" : ""}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+                  </button>
+                  <button type="button" class="btn-glass btn-icon btn-move-down" title="အောက်သို့ ရွှေ့မည်" ${isLast ? "disabled" : ""}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <div class="owner-edit-group">
+                  <button type="button" class="btn-glass btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </button>
+                  <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+            ` : ""}
           </div>
         `;
 
@@ -2582,6 +2750,8 @@
         }
 
         if (showOwnerActions) {
+          card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(tpl.id, -1));
+          card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(tpl.id, 1));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
             const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
@@ -2612,10 +2782,9 @@
       document.getElementById("edit-tpl-price").value = numPrice !== null ? numPrice : tpl.price;
       document.getElementById("edit-tpl-discount").value = tpl.discount > 0 ? tpl.discount : "";
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
-      document.getElementById("edit-tpl-file").value = "";
-      const editFileName = document.getElementById("edit-tpl-file-name");
-      editFileName.textContent = "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်";
-      editFileName.classList.remove("selected");
+      editFileInput.value = "";
+      editFileNameLabel.textContent = "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်";
+      editFileNameLabel.classList.remove("selected");
 
       // Show existing uploaded HTML code right away
       document.getElementById("edit-code-title").textContent = "လက်ရှိ HTML Code";
@@ -2661,7 +2830,7 @@
       const storedPrice = priceInfo.hasNumber ? priceInfo.originalText : rawPrice;
       const extraServices = readExtraRows("edit-extra-rows");
       const desc = document.getElementById("edit-tpl-desc").value.trim();
-      const file = document.getElementById("edit-tpl-file").files[0];
+      const file = editFileInput.files[0];
 
       if (file && file.size > 900 * 1024) {
         showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။", "error");
