@@ -1161,6 +1161,67 @@
       letter-spacing: 0.03em;
     }
 
+    /* Template Preview Wave Loader (Card & Fullscreen Modal) */
+    .card-preview-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(244, 247, 255, 0.92), rgba(255, 241, 246, 0.9));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+      pointer-events: none;
+    }
+    .card-preview-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .card-preview-loader .wave-letters {
+      font-size: clamp(0.72rem, 2.2vw, 0.94rem);
+      gap: 1.5px;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .card-preview-loader .wave-subtext {
+      font-size: 0.65rem;
+    }
+    @media (max-width: 640px) {
+      .card-preview-loader .wave-letters { font-size: 0.68rem; }
+      .card-preview-loader .wave-subtext { font-size: 0.6rem; }
+    }
+
+    .preview-frame-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background: #fff;
+    }
+    .preview-modal-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(244, 247, 255, 0.94), rgba(255, 241, 246, 0.92));
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .preview-modal-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     /* Empty State */
     .empty-state {
       grid-column: 1 / -1;
@@ -1590,7 +1651,10 @@
           <button type="button" id="close-preview" class="btn-glass">ပိတ်မည်</button>
         </div>
       </div>
-      <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+      <div class="preview-frame-wrap">
+        <div id="preview-loader" class="preview-modal-loader"></div>
+        <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+      </div>
     </div>
   </div>
 
@@ -1922,19 +1986,20 @@
     setExtraRows("upload-extra-rows", DEFAULT_EXTRA_SERVICES);
 
     // Wave Loader Markup (EPOSTCARDMM with red MM + loading please Wait)
-    function renderWaveLoader() {
+    function getWaveLoaderInnerHtml() {
       const letters = ["E", "P", "O", "S", "T", "C", "A", "R", "D", "M", "M"];
       const spans = letters.map((ch, idx) => {
         const isMM = idx >= 9;
         return `<span class="${isMM ? "mm-red" : ""}" style="--i:${idx}">${ch}</span>`;
       }).join("");
-
-      templateListEl.innerHTML = `
-        <div class="wave-loader-wrap">
-          <div class="wave-letters" aria-label="EPOSTCARDMM">${spans}</div>
-          <div class="wave-subtext">loading please Wait</div>
-        </div>
+      return `
+        <div class="wave-letters" aria-label="EPOSTCARDMM">${spans}</div>
+        <div class="wave-subtext">loading please Wait</div>
       `;
+    }
+
+    function renderWaveLoader() {
+      templateListEl.innerHTML = `<div class="wave-loader-wrap">${getWaveLoaderInnerHtml()}</div>`;
     }
 
     // Category Dropdown Sync (Includes any newly created categories automatically)
@@ -2685,6 +2750,7 @@
         card.className = "card";
         card.innerHTML = `
           <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းကြည့်ရန် နှိပ်ပါ">
+            <div class="card-preview-loader">${getWaveLoaderInnerHtml()}</div>
             <iframe sandbox="allow-scripts" loading="lazy"></iframe>
             <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
             ${hasDiscount ? `<span class="card-discount-badge">-${priceInfo.discount}%</span>` : ""}
@@ -2735,7 +2801,12 @@
           </div>
         `;
 
-        card.querySelector("iframe").srcdoc = tpl.htmlContent;
+        const cardIframe = card.querySelector("iframe");
+        const cardLoader = card.querySelector(".card-preview-loader");
+        cardIframe.addEventListener("load", () => {
+          cardLoader.classList.add("hidden-loader");
+        }, { once: true });
+        cardIframe.srcdoc = tpl.htmlContent;
         card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
@@ -2869,17 +2940,38 @@
     // Full Screen Preview Modal
     const previewModal = document.getElementById("preview-modal");
     const previewFrame = document.getElementById("preview-frame");
+    const previewLoader = document.getElementById("preview-loader");
+    let previewLoaderTimer = null;
 
     function openPreview(tpl) {
       selectedTemplate = tpl;
       document.getElementById("preview-title").textContent = tpl.title;
+      previewLoader.innerHTML = getWaveLoaderInnerHtml();
+      previewLoader.classList.remove("hidden-loader");
+      if (previewLoaderTimer) clearTimeout(previewLoaderTimer);
+
+      const hideLoader = () => {
+        previewLoader.classList.add("hidden-loader");
+        if (previewLoaderTimer) {
+          clearTimeout(previewLoaderTimer);
+          previewLoaderTimer = null;
+        }
+      };
+
+      previewFrame.onload = hideLoader;
+      previewLoaderTimer = setTimeout(hideLoader, 4500);
       previewFrame.srcdoc = tpl.htmlContent;
       previewModal.classList.add("open");
     }
 
     function closePreviewModal() {
       previewModal.classList.remove("open");
+      previewFrame.onload = null;
       previewFrame.srcdoc = "";
+      if (previewLoaderTimer) {
+        clearTimeout(previewLoaderTimer);
+        previewLoaderTimer = null;
+      }
     }
 
     document.getElementById("close-preview").addEventListener("click", closePreviewModal);
