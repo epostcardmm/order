@@ -11,7 +11,7 @@
     :root {
       --bg-base: #eef6ff;
       --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.76);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
       --glass-bg-soft: rgba(255, 255, 255, 0.38);
       --glass-border: rgba(255, 255, 255, 0.78);
       --glass-border-subtle: rgba(148, 163, 184, 0.22);
@@ -100,11 +100,11 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-specular), var(--glass-shadow);
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     @media (max-width: 1210px) {
       header { margin: 10px 12px 0; }
@@ -117,8 +117,8 @@
       min-width: 0;
     }
     .brand-logo-wrap {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
       background: var(--glass-bg-strong);
       border: 1px solid var(--glass-border);
@@ -137,22 +137,41 @@
     }
     .brand-name {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: -0.02em;
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .badge-admin {
-      background: var(--accent-soft);
-      color: #0369a1;
-      border: 1px solid rgba(14, 165, 233, 0.25);
-      font-size: 0.7rem;
-      padding: 3px 9px;
+
+    /* Owner / User Mode Switch Pill */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
       border-radius: 999px;
-      font-weight: 700;
+      padding: 3px;
+      gap: 2px;
       flex-shrink: 0;
+    }
+    .mode-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: none;
+    }
+    .mode-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+    @media (max-width: 560px) {
+      .mode-btn { padding: 4px 8px; font-size: 0.68rem; }
     }
 
     .user-area {
@@ -166,12 +185,12 @@
       color: var(--text-muted);
       font-weight: 600;
       display: none;
-      max-width: 170px;
+      max-width: 160px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    @media (min-width: 720px) {
+    @media (min-width: 820px) {
       .user-email { display: inline-block; }
     }
 
@@ -317,7 +336,7 @@
       transition: padding-left 0.2s ease;
     }
     @media (min-width: 769px) {
-      body.is-admin main {
+      body.owner-mode main {
         padding-left: 84px;
       }
     }
@@ -386,7 +405,7 @@
       gap: 6px;
       margin-bottom: 12px;
     }
-    label {
+    label.field-label {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -408,9 +427,207 @@
       border-color: rgba(14, 165, 233, 0.65);
       box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
     }
-    input[type="file"] {
-      padding: 8px 10px;
+
+    /* Pretty Liquid Glass Custom File Picker */
+    .file-picker {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      background: var(--glass-bg-strong);
+      border: 1px dashed rgba(2, 132, 199, 0.35);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      min-height: 44px;
+    }
+    .file-picker:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+    .file-picker input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .file-picker-btn {
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+    .file-picker-name {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-picker-name.selected {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* HTML Code Preview Box */
+    .code-preview-box {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+    }
+    .code-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .code-preview-meta {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .code-preview-box pre {
+      max-height: 240px;
+      overflow: auto;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e2e8f0;
+    }
+
+    /* Extra Services Builder (Admin Upload/Edit) */
+    .extra-services-box {
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .extra-services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .extra-services-head span {
       font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .extra-service-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .extra-row {
+      display: grid;
+      grid-template-columns: 1fr 125px 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .extra-row {
+        grid-template-columns: 1fr 100px 32px;
+        gap: 6px;
+      }
+    }
+
+    /* Extra Services Interactive Selector (User Order Modal) */
+    .order-extras-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .order-extra-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .order-extra-item.selected {
+      background: var(--accent-soft);
+      border-color: rgba(2, 132, 199, 0.45);
+    }
+    .order-extra-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .order-extra-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .order-extra-price {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .btn-extra-toggle {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .order-extra-item.selected .btn-extra-toggle {
+      background: var(--accent-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .order-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .order-total-amount {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--accent);
     }
 
     /* Input with Suffix (Ks / %) */
@@ -663,7 +880,7 @@
       position: absolute;
       top: 7px;
       left: 7px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(8px);
       color: #0369a1;
       font-size: 0.66rem;
@@ -689,53 +906,63 @@
       box-shadow: 0 3px 8px rgba(220, 38, 38, 0.32);
     }
 
+    /* Price Bar Right Below Template Preview */
+    .card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 4px 2px;
+    }
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-tag {
+      background: var(--accent-soft);
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price-old {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .extra-hint-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .card-body {
-      padding: 10px 4px 2px;
+      padding: 4px 4px 2px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
       gap: 8px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
     .card h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       line-height: 1.3;
+      margin-bottom: 3px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
-    .price-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      flex-shrink: 0;
-    }
-    .price-old {
-      font-size: 0.66rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-      line-height: 1.1;
-    }
-    .price-tag {
-      background: var(--accent-soft);
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
     .desc {
       color: var(--text-muted);
       font-size: 0.76rem;
@@ -757,11 +984,59 @@
       border-radius: 11px;
     }
     @media (max-width: 640px) {
-      .card h4 { font-size: 0.82rem; }
-      .price-tag { font-size: 0.68rem; padding: 2px 6px; }
+      .card h4 { font-size: 0.84rem; }
+      .price-tag { font-size: 0.74rem; padding: 2px 8px; }
       .desc { font-size: 0.72rem; }
       .card-actions .btn-grow { padding: 7px 6px; font-size: 0.72rem; }
       .card-actions .btn-icon { width: 30px; height: 30px; }
+    }
+
+    /* EPOSTCARDMM Wave Loading Design */
+    .wave-loader-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .wave-letters {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .wave-letters span {
+      display: inline-block;
+      color: var(--text-main);
+      animation: waveJump 1.3s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+    .wave-letters span.mm-red {
+      color: #ef4444;
+    }
+    @keyframes waveJump {
+      0%, 60%, 100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-11px);
+      }
+    }
+    .wave-subtext {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
     }
 
     /* Empty State */
@@ -827,13 +1102,13 @@
     }
 
     .modal-box {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(26px) saturate(180%);
       -webkit-backdrop-filter: blur(26px) saturate(180%);
       box-shadow: var(--glass-specular), var(--glass-shadow-lg);
       border: 1px solid var(--glass-border);
       width: 100%;
-      max-width: 470px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 22px;
@@ -926,7 +1201,7 @@
       max-width: calc(100vw - 32px);
     }
     .toast {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-left: 4px solid var(--accent);
@@ -963,7 +1238,12 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
       </div>
       <span class="brand-name" id="header-site-name">Epostcard MM</span>
-      <span id="admin-badge" class="badge-admin hidden">Admin</span>
+
+      <!-- Owner Mode / User Mode Switch (Admin Only) -->
+      <div id="admin-mode-switch" class="mode-switch hidden" role="group" aria-label="View Mode">
+        <button type="button" id="btn-mode-owner" class="mode-btn active">Owner Mode</button>
+        <button type="button" id="btn-mode-user" class="mode-btn">User Mode</button>
+      </div>
     </div>
 
     <div class="user-area">
@@ -978,7 +1258,7 @@
     </div>
   </header>
 
-  <!-- Left-side Admin Floating Dock -->
+  <!-- Left-side Admin Floating Dock (Visible in Owner Mode) -->
   <aside id="admin-left-dock" class="admin-left-dock hidden" aria-label="Admin Controls">
     <button type="button" id="dock-catalog" class="dock-btn active" title="Template များကြည့်ရန်">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -1007,44 +1287,51 @@
         <form id="upload-form">
           <div class="form-grid">
             <div class="field">
-              <label for="tpl-title">Template အမည်</label>
+              <label class="field-label" for="tpl-title">Template အမည်</label>
               <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
             </div>
             <div class="field">
-              <label for="tpl-category-select">Category</label>
-              <select id="tpl-category-select">
-                <option value="Love & Romantic">Love &amp; Romantic</option>
-                <option value="Anniversary">Anniversary</option>
-                <option value="Birthday">Birthday</option>
-                <option value="Wedding">Wedding</option>
-                <option value="Invitation">Invitation</option>
-                <option value="Gift & Greeting">Gift &amp; Greeting</option>
-                <option value="Other">Other</option>
-                <option value="__custom__">+ Custom Category...</option>
-              </select>
+              <label class="field-label" for="tpl-category-select">Category</label>
+              <select id="tpl-category-select"></select>
             </div>
             <div class="field hidden" id="tpl-category-custom-wrap">
-              <label for="tpl-category-custom">Custom Category အမည်</label>
+              <label class="field-label" for="tpl-category-custom">Custom Category အမည်</label>
               <input type="text" id="tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
             </div>
             <div class="field">
-              <label for="tpl-price">ဈေးနှုန်း (Ks)</label>
+              <label class="field-label" for="tpl-price">ဈေးနှုန်း (Ks)</label>
               <div class="input-suffix-wrap">
                 <input type="text" id="tpl-price" placeholder="ဥပမာ - 5000" required />
                 <span class="input-suffix">Ks</span>
               </div>
             </div>
             <div class="field">
-              <label for="tpl-discount">Discount (%)</label>
+              <label class="field-label" for="tpl-discount">Discount (%)</label>
               <div class="input-suffix-wrap">
                 <input type="number" id="tpl-discount" min="0" max="100" step="1" placeholder="ဥပမာ - 10" />
                 <span class="input-suffix">%</span>
               </div>
             </div>
             <div class="field">
-              <label for="tpl-file">HTML File ရွေးရန် (.html)</label>
-              <input type="file" id="tpl-file" accept=".html" required />
+              <label class="field-label" for="tpl-file">HTML File ရွေးရန် (.html)</label>
+              <label class="file-picker" for="tpl-file">
+                <span class="file-picker-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Choose File
+                </span>
+                <span class="file-picker-name" id="tpl-file-name">HTML ဖိုင်ရွေးချယ်ပါ...</span>
+                <input type="file" id="tpl-file" accept=".html" required />
+              </label>
             </div>
+          </div>
+
+          <!-- HTML Code Preview Box -->
+          <div id="tpl-code-preview" class="code-preview-box hidden">
+            <div class="code-preview-head">
+              <span>HTML Code Preview</span>
+              <span class="code-preview-meta" id="tpl-code-meta"></span>
+            </div>
+            <pre><code id="tpl-code-content"></code></pre>
           </div>
 
           <div id="tpl-price-preview" class="price-calc-preview hidden">
@@ -1052,8 +1339,19 @@
             <div class="calc-values" id="tpl-price-preview-vals"></div>
           </div>
 
+          <!-- Extra Services Builder -->
+          <div class="extra-services-box">
+            <div class="extra-services-head">
+              <span>Extra Services များ (ထပ်တိုး ဝန်ဆောင်မှု +Ks)</span>
+              <button type="button" id="btn-add-upload-extra" class="btn-glass" style="padding:5px 11px; font-size:0.76rem;">
+                + Extra Service ထည့်မည်
+              </button>
+            </div>
+            <div id="upload-extra-rows" class="extra-service-rows"></div>
+          </div>
+
           <div class="field">
-            <label for="tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
+            <label class="field-label" for="tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
             <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
           </div>
 
@@ -1086,20 +1384,27 @@
             <div class="logo-preview-box" id="branding-logo-preview">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
             </div>
-            <div style="flex:1; min-width: 200px;">
-              <label for="brand-logo-file">Website Logo ပုံတင်ရန် (PNG / JPG / SVG)</label>
-              <input type="file" id="brand-logo-file" accept="image/*" style="margin-top:6px;" />
+            <div style="flex:1; min-width: 210px;">
+              <label class="field-label" for="brand-logo-file" style="display:block; margin-bottom:6px;">Website Logo ပုံတင်ရန် (PNG / JPG / SVG)</label>
+              <label class="file-picker" for="brand-logo-file">
+                <span class="file-picker-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  Choose File
+                </span>
+                <span class="file-picker-name" id="brand-logo-file-name">Logo ပုံရွေးချယ်ပါ...</span>
+                <input type="file" id="brand-logo-file" accept="image/*" />
+              </label>
             </div>
             <button type="button" id="btn-clear-logo" class="btn-glass">Logo ဖျက်မည်</button>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label for="brand-name-input">Website Name</label>
+              <label class="field-label" for="brand-name-input">Website Name</label>
               <input type="text" id="brand-name-input" placeholder="ဥပမာ - Epostcard MM" required />
             </div>
             <div class="field">
-              <label for="brand-logo-url">သို့မဟုတ် Logo Image URL (Optional)</label>
+              <label class="field-label" for="brand-logo-url">သို့မဟုတ် Logo Image URL (Optional)</label>
               <input type="text" id="brand-logo-url" placeholder="https://..." />
             </div>
           </div>
@@ -1112,7 +1417,7 @@
           </div>
 
           <div class="field">
-            <label for="tg-link">Admin Telegram Username သို့မဟုတ် Link (ဥပမာ - @epostcardmm သို့မဟုတ် https://t.me/epostcardmm)</label>
+            <label class="field-label" for="tg-link">Admin Telegram Username သို့မဟုတ် Link (ဥပမာ - @epostcardmm သို့မဟုတ် https://t.me/epostcardmm)</label>
             <input type="text" id="tg-link" placeholder="@username သို့မဟုတ် https://t.me/username" required />
           </div>
 
@@ -1134,9 +1439,7 @@
         <div id="category-bar" class="category-bar"></div>
       </div>
 
-      <div id="template-list" class="grid">
-        <p style="color:var(--text-muted); font-size:0.9rem;">Template များ ဖွင့်နေပါသည်...</p>
-      </div>
+      <div id="template-list" class="grid"></div>
     </section>
 
   </main>
@@ -1147,7 +1450,7 @@
       <div class="preview-header">
         <strong id="preview-title">Live Preview</strong>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" id="preview-order-btn" class="btn-primary">Order တင်မည်</button>
+          <button type="button" id="preview-order-btn" class="btn-primary">ဝယ်မယ်</button>
           <button type="button" id="close-preview" class="btn-glass">ပိတ်မည်</button>
         </div>
       </div>
@@ -1155,19 +1458,35 @@
     </div>
   </div>
 
-  <!-- Order Confirmation Modal -->
+  <!-- Order Confirmation Modal (Works with or without Login) -->
   <div id="order-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Telegram မှတစ်ဆင့် Order တင်မည်</h3>
+        <h3>Telegram မှတစ်ဆင့် ဝယ်ယူမည်</h3>
         <button type="button" id="close-order-x" class="btn-glass btn-icon" title="ပိတ်မည်">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <p id="order-tpl-name" style="color:var(--accent); font-weight:700; margin-bottom:14px; font-size:0.9rem;"></p>
+      <p id="order-tpl-name" style="color:var(--accent); font-weight:700; margin-bottom:12px; font-size:0.9rem;"></p>
+
+      <!-- Extra Services Selector (+ Toggle) -->
+      <div id="order-extras-wrap" class="hidden">
+        <label class="field-label" style="display:block; margin-bottom:7px;">Extra Services များ (+ နှိပ်ပြီး ထပ်ပေါင်းနိုင်ပါသည်)</label>
+        <div id="order-extras-list" class="order-extras-list"></div>
+      </div>
+
+      <div class="order-total-bar">
+        <span>စုစုပေါင်း ကျသင့်ငွေ</span>
+        <span id="order-total-amount" class="order-total-amount">0 Ks</span>
+      </div>
+
       <form id="order-form">
+        <div class="field hidden" id="order-guest-email-wrap">
+          <label class="field-label" for="order-guest-email">သင့် Gmail (အဖြေဝင်ရန် သို့မဟုတ် ဆက်သွယ်ရန် - Optional)</label>
+          <input type="email" id="order-guest-email" placeholder="example@gmail.com" />
+        </div>
         <div class="field">
-          <label for="order-note">ထည့်သွင်းလိုသည့် နာမည် / ရက်စွဲ / မှတ်ချက်</label>
+          <label class="field-label" for="order-note">ထည့်သွင်းလိုသည့် နာမည် / ရက်စွဲ / မှတ်ချက်</label>
           <textarea id="order-note" rows="3" placeholder="ဥပမာ - မောင်မောင် နဲ့ မမ အတွက် 2-4-2023 ရက်စွဲနဲ့ လုပ်ချင်ပါတယ်..." required></textarea>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
@@ -1190,36 +1509,27 @@
       <form id="edit-form">
         <input type="hidden" id="edit-tpl-id" />
         <div class="field">
-          <label for="edit-tpl-title">Template အမည်</label>
+          <label class="field-label" for="edit-tpl-title">Template အမည်</label>
           <input type="text" id="edit-tpl-title" required />
         </div>
         <div class="field">
-          <label for="edit-tpl-category-select">Category</label>
-          <select id="edit-tpl-category-select">
-            <option value="Love & Romantic">Love &amp; Romantic</option>
-            <option value="Anniversary">Anniversary</option>
-            <option value="Birthday">Birthday</option>
-            <option value="Wedding">Wedding</option>
-            <option value="Invitation">Invitation</option>
-            <option value="Gift & Greeting">Gift &amp; Greeting</option>
-            <option value="Other">Other</option>
-            <option value="__custom__">+ Custom Category...</option>
-          </select>
+          <label class="field-label" for="edit-tpl-category-select">Category</label>
+          <select id="edit-tpl-category-select"></select>
         </div>
         <div class="field hidden" id="edit-tpl-category-custom-wrap">
-          <label for="edit-tpl-category-custom">Custom Category အမည်</label>
+          <label class="field-label" for="edit-tpl-category-custom">Custom Category အမည်</label>
           <input type="text" id="edit-tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
         </div>
         <div class="form-grid">
           <div class="field">
-            <label for="edit-tpl-price">ဈေးနှုန်း (Ks)</label>
+            <label class="field-label" for="edit-tpl-price">ဈေးနှုန်း (Ks)</label>
             <div class="input-suffix-wrap">
               <input type="text" id="edit-tpl-price" required />
               <span class="input-suffix">Ks</span>
             </div>
           </div>
           <div class="field">
-            <label for="edit-tpl-discount">Discount (%)</label>
+            <label class="field-label" for="edit-tpl-discount">Discount (%)</label>
             <div class="input-suffix-wrap">
               <input type="number" id="edit-tpl-discount" min="0" max="100" step="1" placeholder="0" />
               <span class="input-suffix">%</span>
@@ -1230,14 +1540,42 @@
           <span class="calc-label">ကျသင့်ငွေ</span>
           <div class="calc-values" id="edit-price-preview-vals"></div>
         </div>
+
+        <!-- Edit Extra Services -->
+        <div class="extra-services-box">
+          <div class="extra-services-head">
+            <span>Extra Services များ (+Ks)</span>
+            <button type="button" id="btn-add-edit-extra" class="btn-glass" style="padding:5px 11px; font-size:0.76rem;">
+              + Extra Service
+            </button>
+          </div>
+          <div id="edit-extra-rows" class="extra-service-rows"></div>
+        </div>
+
         <div class="field">
-          <label for="edit-tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
+          <label class="field-label" for="edit-tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
           <textarea id="edit-tpl-desc" rows="2"></textarea>
         </div>
         <div class="field">
-          <label for="edit-tpl-file">HTML File အသစ်လဲလိုပါက ရွေးပါ (မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်)</label>
-          <input type="file" id="edit-tpl-file" accept=".html" />
+          <label class="field-label" for="edit-tpl-file">HTML File အသစ်လဲလိုပါက ရွေးပါ</label>
+          <label class="file-picker" for="edit-tpl-file">
+            <span class="file-picker-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Choose File
+            </span>
+            <span class="file-picker-name" id="edit-tpl-file-name">မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်</span>
+            <input type="file" id="edit-tpl-file" accept=".html" />
+          </label>
         </div>
+
+        <div id="edit-code-preview" class="code-preview-box hidden">
+          <div class="code-preview-head">
+            <span>New HTML Code Preview</span>
+            <span class="code-preview-meta" id="edit-code-meta"></span>
+          </div>
+          <pre><code id="edit-code-content"></code></pre>
+        </div>
+
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
           <button type="button" id="close-edit" class="btn-glass">မလုပ်တော့ပါ</button>
           <button type="submit" id="btn-save-edit" class="btn-primary">ပြင်ဆင်မှု သိမ်းမည်</button>
@@ -1303,6 +1641,20 @@
     };
 
     const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+    const DEFAULT_CATEGORIES = [
+      "Love & Romantic",
+      "Anniversary",
+      "Birthday",
+      "Wedding",
+      "Invitation",
+      "Gift & Greeting",
+      "Other"
+    ];
+
+    const DEFAULT_EXTRA_SERVICES = [
+      { label: "🔖 စာပြောင်းရင်", price: 1000 },
+      { label: "🔖 တစ်ဖက်ကဖြေတဲ့ အဖြေဝင်ချင်တယ် (Gmail ထဲကိုအဖြေဝင်မှာပါ)", price: 1000 }
+    ];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1311,11 +1663,12 @@
 
     let currentUser = null;
     let isAdminUser = false;
+    let adminViewMode = "owner"; // "owner" | "user"
     let allTemplates = [];
     let activeCategory = "All";
     let searchQuery = "";
     let selectedTemplate = null;
-    let pendingOrderAfterLogin = null;
+    let selectedOrderExtras = new Set();
     let adminTelegramUrl = "";
     let currentSiteLogo = "";
     let currentSiteName = "Epostcard MM";
@@ -1329,7 +1682,10 @@
     const dockUpload = document.getElementById("dock-upload");
     const dockInfo = document.getElementById("dock-info");
 
-    const adminBadge = document.getElementById("admin-badge");
+    const adminModeSwitch = document.getElementById("admin-mode-switch");
+    const btnModeOwner = document.getElementById("btn-mode-owner");
+    const btnModeUser = document.getElementById("btn-mode-user");
+
     const userEmailEl = document.getElementById("user-email");
     const btnLogin = document.getElementById("btn-login");
     const btnLogout = document.getElementById("btn-logout");
@@ -1340,6 +1696,110 @@
     const searchInputEl = document.getElementById("search-input");
     const tgStatusEl = document.getElementById("tg-status");
     const brandingStatusEl = document.getElementById("branding-status");
+
+    function isOwnerActive() {
+      return isAdminUser && adminViewMode === "owner";
+    }
+
+    // Extra Service Row Builder (for Upload & Edit Forms)
+    function createExtraRow(containerId, label = "", price = "") {
+      const container = document.getElementById(containerId);
+      const row = document.createElement("div");
+      row.className = "extra-row";
+      row.innerHTML = `
+        <input type="text" class="extra-label-input" placeholder="ဥပမာ - 🔖 စာပြောင်းရင်" value="${escapeAttr(label)}" />
+        <div class="input-suffix-wrap">
+          <input type="number" class="extra-price-input" min="0" step="100" placeholder="1000" value="${price !== "" && price !== undefined ? escapeAttr(String(price)) : ""}" />
+          <span class="input-suffix">Ks</span>
+        </div>
+        <button type="button" class="btn-danger btn-icon btn-remove-extra" title="ဖယ်ရှားမည်">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      `;
+      row.querySelector(".btn-remove-extra").addEventListener("click", () => row.remove());
+      container.appendChild(row);
+    }
+
+    function setExtraRows(containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      (list || []).forEach((item) => createExtraRow(containerId, item.label, item.price));
+    }
+
+    function readExtraRows(containerId) {
+      const rows = document.querySelectorAll(`#${containerId} .extra-row`);
+      const result = [];
+      rows.forEach((row) => {
+        const label = row.querySelector(".extra-label-input").value.trim();
+        const price = Math.max(0, Math.round(Number(row.querySelector(".extra-price-input").value) || 0));
+        if (label) {
+          result.push({ label, price });
+        }
+      });
+      return result;
+    }
+
+    document.getElementById("btn-add-upload-extra").addEventListener("click", () => {
+      createExtraRow("upload-extra-rows", "", "");
+    });
+    document.getElementById("btn-add-edit-extra").addEventListener("click", () => {
+      createExtraRow("edit-extra-rows", "", "");
+    });
+
+    // Pre-populate default extra services in Upload form
+    setExtraRows("upload-extra-rows", DEFAULT_EXTRA_SERVICES);
+
+    // Wave Loader Markup (EPOSTCARDMM with red MM + loading please Wait)
+    function renderWaveLoader() {
+      const letters = ["E", "P", "O", "S", "T", "C", "A", "R", "D", "M", "M"];
+      const spans = letters.map((ch, idx) => {
+        const isMM = idx >= 9;
+        return `<span class="${isMM ? "mm-red" : ""}" style="--i:${idx}">${ch}</span>`;
+      }).join("");
+
+      templateListEl.innerHTML = `
+        <div class="wave-loader-wrap">
+          <div class="wave-letters" aria-label="EPOSTCARDMM">${spans}</div>
+          <div class="wave-subtext">loading please Wait</div>
+        </div>
+      `;
+    }
+
+    // Category Dropdown Sync (Includes any newly created categories automatically)
+    function getKnownCategories() {
+      const set = new Set(DEFAULT_CATEGORIES);
+      allTemplates.forEach((tpl) => {
+        if (tpl.category && tpl.category.trim()) {
+          set.add(tpl.category.trim());
+        }
+      });
+      return Array.from(set);
+    }
+
+    function populateCategoryDropdowns(selectedUploadVal = null, selectedEditVal = null) {
+      const cats = getKnownCategories();
+      const fill = (selectId, chosenVal) => {
+        const sel = document.getElementById(selectId);
+        const prev = chosenVal || sel.value || cats[0];
+        sel.innerHTML = "";
+        cats.forEach((cat) => {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          sel.appendChild(opt);
+        });
+        const customOpt = document.createElement("option");
+        customOpt.value = "__custom__";
+        customOpt.textContent = "+ Custom Category...";
+        sel.appendChild(customOpt);
+
+        if (cats.includes(prev)) {
+          sel.value = prev;
+        }
+      };
+      fill("tpl-category-select", selectedUploadVal);
+      fill("edit-tpl-category-select", selectedEditVal);
+    }
 
     // Price & Discount Helpers (Ks)
     function parsePriceNumber(raw) {
@@ -1418,6 +1878,61 @@
       btn.addEventListener("click", () => switchMainView("catalog"));
     });
 
+    // Owner Mode / User Mode Switch
+    function setAdminViewMode(mode) {
+      adminViewMode = mode;
+      const ownerActive = isOwnerActive();
+
+      btnModeOwner.classList.toggle("active", mode === "owner");
+      btnModeUser.classList.toggle("active", mode === "user");
+      adminLeftDock.classList.toggle("hidden", !ownerActive);
+      document.body.classList.toggle("owner-mode", ownerActive);
+
+      if (!ownerActive) {
+        switchMainView("catalog");
+      }
+      renderTemplateGrid();
+    }
+
+    btnModeOwner.addEventListener("click", () => setAdminViewMode("owner"));
+    btnModeUser.addEventListener("click", () => setAdminViewMode("user"));
+
+    // HTML File Picker + Live Code Preview
+    function bindHtmlFilePicker(inputId, nameLabelId, defaultText, previewBoxId, metaId, codeElId) {
+      const input = document.getElementById(inputId);
+      const nameLabel = document.getElementById(nameLabelId);
+      const previewBox = document.getElementById(previewBoxId);
+      const metaEl = document.getElementById(metaId);
+      const codeEl = document.getElementById(codeElId);
+
+      input.addEventListener("change", async () => {
+        const file = input.files[0];
+        if (!file) {
+          nameLabel.textContent = defaultText;
+          nameLabel.classList.remove("selected");
+          previewBox.classList.add("hidden");
+          codeEl.textContent = "";
+          return;
+        }
+        nameLabel.textContent = file.name;
+        nameLabel.classList.add("selected");
+
+        try {
+          const text = await file.text();
+          const lines = text.split(/\r\n|\r|\n/).length;
+          const kb = (file.size / 1024).toFixed(1);
+          metaEl.textContent = `${file.name} • ${lines} lines • ${kb} KB`;
+          codeEl.textContent = text;
+          previewBox.classList.remove("hidden");
+        } catch (err) {
+          showToast("HTML ဖိုင်ဖတ်မရပါ: " + err.message, "error");
+        }
+      });
+    }
+
+    bindHtmlFilePicker("tpl-file", "tpl-file-name", "HTML ဖိုင်ရွေးချယ်ပါ...", "tpl-code-preview", "tpl-code-meta", "tpl-code-content");
+    bindHtmlFilePicker("edit-tpl-file", "edit-tpl-file-name", "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်", "edit-code-preview", "edit-code-meta", "edit-code-content");
+
     // Toast Helper
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
@@ -1492,24 +2007,23 @@
         btnLogout.classList.remove("hidden");
         btnAnswers.classList.remove("hidden");
         userEmailEl.textContent = user.email;
-        adminLeftDock.classList.toggle("hidden", !isAdminUser);
-        adminBadge.classList.toggle("hidden", !isAdminUser);
-        document.body.classList.toggle("is-admin", isAdminUser);
-        if (!isAdminUser) switchMainView("catalog");
+        adminModeSwitch.classList.toggle("hidden", !isAdminUser);
 
-        if (pendingOrderAfterLogin) {
-          const tpl = pendingOrderAfterLogin;
-          pendingOrderAfterLogin = null;
-          openOrderModal(tpl);
+        if (isAdminUser) {
+          setAdminViewMode(adminViewMode);
+        } else {
+          adminLeftDock.classList.add("hidden");
+          document.body.classList.remove("owner-mode");
+          switchMainView("catalog");
         }
       } else {
         btnLogin.classList.remove("hidden");
         btnLogout.classList.add("hidden");
         btnAnswers.classList.add("hidden");
         answersCountEl.textContent = "0";
+        adminModeSwitch.classList.add("hidden");
         adminLeftDock.classList.add("hidden");
-        adminBadge.classList.add("hidden");
-        document.body.classList.remove("is-admin");
+        document.body.classList.remove("owner-mode");
         switchMainView("catalog");
         userEmailEl.textContent = "";
       }
@@ -1598,7 +2112,14 @@
 
     document.getElementById("brand-logo-file").addEventListener("change", async (e) => {
       const file = e.target.files[0];
-      if (!file) return;
+      const logoNameLabel = document.getElementById("brand-logo-file-name");
+      if (!file) {
+        logoNameLabel.textContent = "Logo ပုံရွေးချယ်ပါ...";
+        logoNameLabel.classList.remove("selected");
+        return;
+      }
+      logoNameLabel.textContent = file.name;
+      logoNameLabel.classList.add("selected");
       try {
         const dataUrl = await compressLogoFile(file);
         currentSiteLogo = dataUrl;
@@ -1612,6 +2133,9 @@
     document.getElementById("btn-clear-logo").addEventListener("click", () => {
       currentSiteLogo = "";
       document.getElementById("brand-logo-file").value = "";
+      const logoNameLabel = document.getElementById("brand-logo-file-name");
+      logoNameLabel.textContent = "Logo ပုံရွေးချယ်ပါ...";
+      logoNameLabel.classList.remove("selected");
       document.getElementById("brand-logo-url").value = "";
       applyBrandingToUI(document.getElementById("brand-name-input").value || currentSiteName, "");
     });
@@ -1703,6 +2227,7 @@
       const discount = Math.min(100, Math.max(0, Math.round(Number(document.getElementById("tpl-discount").value) || 0)));
       const priceInfo = getPriceDetails(rawPrice, discount);
       const storedPrice = priceInfo.hasNumber ? priceInfo.originalText : rawPrice;
+      const extraServices = readExtraRows("upload-extra-rows");
       const desc = document.getElementById("tpl-desc").value.trim();
       const file = document.getElementById("tpl-file").files[0];
 
@@ -1723,13 +2248,21 @@
           category,
           price: storedPrice,
           discount,
+          extraServices,
           desc,
           htmlContent,
           createdAt: serverTimestamp()
         });
         e.target.reset();
+        setExtraRows("upload-extra-rows", DEFAULT_EXTRA_SERVICES);
         document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
         document.getElementById("tpl-price-preview").classList.add("hidden");
+        document.getElementById("tpl-code-preview").classList.add("hidden");
+        document.getElementById("tpl-code-content").textContent = "";
+        const fName = document.getElementById("tpl-file-name");
+        fName.textContent = "HTML ဖိုင်ရွေးချယ်ပါ...";
+        fName.classList.remove("selected");
+
         showToast("Template အသစ်တင်ပြီးပါပြီ!", "success");
         await loadTemplates();
         switchMainView("catalog");
@@ -1743,7 +2276,7 @@
 
     // Load Templates from Firestore
     async function loadTemplates() {
-      templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Template များ ဖွင့်နေပါသည်...</p>`;
+      renderWaveLoader();
       try {
         const q = query(collection(db, "templates"), orderBy("createdAt", "desc"));
         const snapshot = await getDocs(q);
@@ -1757,11 +2290,13 @@
             category: data.category || "Other",
             price: data.price || "",
             discount: Number(data.discount) || 0,
+            extraServices: Array.isArray(data.extraServices) ? data.extraServices : [],
             desc: data.desc || "",
             htmlContent: data.htmlContent || ""
           });
         });
 
+        populateCategoryDropdowns();
         renderCategoryBar();
         renderTemplateGrid();
       } catch (err) {
@@ -1801,6 +2336,7 @@
     });
 
     function renderTemplateGrid() {
+      const showOwnerActions = isOwnerActive();
       const filtered = allTemplates.filter((tpl) => {
         const matchCat = activeCategory === "All" || tpl.category === activeCategory;
         const matchSearch =
@@ -1835,6 +2371,7 @@
       filtered.forEach((tpl) => {
         const priceInfo = getPriceDetails(tpl.price, tpl.discount);
         const hasDiscount = priceInfo.discount > 0 && priceInfo.hasNumber;
+        const extraCount = (tpl.extraServices || []).length;
 
         const card = document.createElement("div");
         card.className = "card";
@@ -1847,21 +2384,24 @@
               <span class="preview-pill">အစမ်းကြည့်မည်</span>
             </div>
           </div>
+
+          <div class="card-price-row">
+            <div class="price-wrap">
+              <span class="price-tag">${escapeHtml(priceInfo.finalText || "Free")}</span>
+              ${hasDiscount ? `<span class="price-old">${escapeHtml(priceInfo.originalText)}</span>` : ""}
+            </div>
+            ${extraCount > 0 ? `<span class="extra-hint-pill">+${extraCount} Extra</span>` : ""}
+          </div>
+
           <div class="card-body">
             <div>
-              <div class="card-top">
-                <h4>${escapeHtml(tpl.title)}</h4>
-                <div class="price-wrap">
-                  ${hasDiscount ? `<span class="price-old">${escapeHtml(priceInfo.originalText)}</span>` : ""}
-                  <span class="price-tag">${escapeHtml(priceInfo.finalText || "Free")}</span>
-                </div>
-              </div>
+              <h4>${escapeHtml(tpl.title)}</h4>
               <p class="desc">${escapeHtml(tpl.desc || "Interactive HTML Template")}</p>
             </div>
             <div class="card-actions">
               <button type="button" class="btn-glass btn-grow btn-preview">ကြည့်မည်</button>
-              <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
-              ${isAdminUser ? `
+              <button type="button" class="btn-primary btn-grow btn-order-act">ဝယ်မယ်</button>
+              ${showOwnerActions ? `
                 <button type="button" class="btn-glass btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </button>
@@ -1878,7 +2418,7 @@
         card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
         card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
 
-        if (isAdminUser) {
+        if (showOwnerActions) {
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
           card.querySelector(".btn-delete").addEventListener("click", async () => {
             const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
@@ -1902,6 +2442,7 @@
     const editModal = document.getElementById("edit-modal");
 
     function openEditModal(tpl) {
+      populateCategoryDropdowns(null, tpl.category);
       document.getElementById("edit-tpl-id").value = tpl.id;
       document.getElementById("edit-tpl-title").value = tpl.title;
       const numPrice = parsePriceNumber(tpl.price);
@@ -1909,6 +2450,13 @@
       document.getElementById("edit-tpl-discount").value = tpl.discount > 0 ? tpl.discount : "";
       document.getElementById("edit-tpl-desc").value = tpl.desc || "";
       document.getElementById("edit-tpl-file").value = "";
+      const editFileName = document.getElementById("edit-tpl-file-name");
+      editFileName.textContent = "မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်";
+      editFileName.classList.remove("selected");
+      document.getElementById("edit-code-preview").classList.add("hidden");
+      document.getElementById("edit-code-content").textContent = "";
+
+      setExtraRows("edit-extra-rows", tpl.extraServices || []);
 
       const sel = document.getElementById("edit-tpl-category-select");
       const customWrap = document.getElementById("edit-tpl-category-custom-wrap");
@@ -1946,6 +2494,7 @@
       const discount = Math.min(100, Math.max(0, Math.round(Number(document.getElementById("edit-tpl-discount").value) || 0)));
       const priceInfo = getPriceDetails(rawPrice, discount);
       const storedPrice = priceInfo.hasNumber ? priceInfo.originalText : rawPrice;
+      const extraServices = readExtraRows("edit-extra-rows");
       const desc = document.getElementById("edit-tpl-desc").value.trim();
       const file = document.getElementById("edit-tpl-file").files[0];
 
@@ -1964,6 +2513,7 @@
           category,
           price: storedPrice,
           discount,
+          extraServices,
           desc,
           updatedAt: serverTimestamp()
         };
@@ -2005,25 +2555,81 @@
       if (selectedTemplate) initiateOrder(selectedTemplate);
     });
 
-    // Order Flow
+    // Order Flow (No Login Required!)
     function initiateOrder(tpl) {
-      if (!currentUser) {
-        pendingOrderAfterLogin = tpl;
-        handleLogin();
-        return;
-      }
       openOrderModal(tpl);
     }
 
     const orderModal = document.getElementById("order-modal");
+    const orderExtrasWrap = document.getElementById("order-extras-wrap");
+    const orderExtrasList = document.getElementById("order-extras-list");
+    const orderTotalAmountEl = document.getElementById("order-total-amount");
+    const orderGuestEmailWrap = document.getElementById("order-guest-email-wrap");
+
+    function updateOrderTotals() {
+      if (!selectedTemplate) return;
+      const priceInfo = getPriceDetails(selectedTemplate.price, selectedTemplate.discount);
+      const baseNum = priceInfo.hasNumber ? priceInfo.finalNum : 0;
+      let extraSum = 0;
+      const extras = selectedTemplate.extraServices || [];
+      selectedOrderExtras.forEach((idx) => {
+        if (extras[idx]) extraSum += Number(extras[idx].price) || 0;
+      });
+      const total = baseNum + extraSum;
+      orderTotalAmountEl.textContent = priceInfo.hasNumber || extraSum > 0 ? formatKs(total) : (priceInfo.finalText || "Free");
+    }
 
     function openOrderModal(tpl) {
       selectedTemplate = tpl;
+      selectedOrderExtras = new Set();
+
       const priceInfo = getPriceDetails(tpl.price, tpl.discount);
       const priceLabel = priceInfo.discount > 0 && priceInfo.hasNumber
         ? `${priceInfo.finalText} (မူရင်း ${priceInfo.originalText}, -${priceInfo.discount}%)`
         : priceInfo.finalText;
       document.getElementById("order-tpl-name").textContent = `${tpl.title} (${tpl.category}) — ${priceLabel}`;
+
+      // Show guest Gmail field only if not logged in
+      orderGuestEmailWrap.classList.toggle("hidden", !!currentUser);
+      if (!currentUser) {
+        document.getElementById("order-guest-email").value = "";
+      }
+
+      // Render Extra Services with + Toggle
+      const extras = tpl.extraServices || [];
+      orderExtrasList.innerHTML = "";
+      if (extras.length > 0) {
+        orderExtrasWrap.classList.remove("hidden");
+        extras.forEach((ex, idx) => {
+          const item = document.createElement("div");
+          item.className = "order-extra-item";
+          item.innerHTML = `
+            <div class="order-extra-info">
+              <span class="order-extra-name">${escapeHtml(ex.label)}</span>
+              <span class="order-extra-price">+${formatKs(ex.price)}</span>
+            </div>
+            <button type="button" class="btn-extra-toggle">+ ထည့်မည်</button>
+          `;
+          const toggleBtn = item.querySelector(".btn-extra-toggle");
+          toggleBtn.addEventListener("click", () => {
+            if (selectedOrderExtras.has(idx)) {
+              selectedOrderExtras.delete(idx);
+              item.classList.remove("selected");
+              toggleBtn.textContent = "+ ထည့်မည်";
+            } else {
+              selectedOrderExtras.add(idx);
+              item.classList.add("selected");
+              toggleBtn.textContent = "✓ ထည့်ပြီး";
+            }
+            updateOrderTotals();
+          });
+          orderExtrasList.appendChild(item);
+        });
+      } else {
+        orderExtrasWrap.classList.add("hidden");
+      }
+
+      updateOrderTotals();
       orderModal.classList.add("open");
     }
 
@@ -2032,7 +2638,7 @@
 
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!selectedTemplate || !currentUser) return;
+      if (!selectedTemplate) return;
 
       if (!adminTelegramUrl) {
         showToast("Admin မှ Telegram Link မထည့်ရသေးပါ။", "error");
@@ -2040,17 +2646,43 @@
       }
 
       const priceInfo = getPriceDetails(selectedTemplate.price, selectedTemplate.discount);
-      const priceText = priceInfo.discount > 0 && priceInfo.hasNumber
+      const baseNum = priceInfo.hasNumber ? priceInfo.finalNum : 0;
+      const extras = selectedTemplate.extraServices || [];
+      const chosenExtras = [];
+      let extraSum = 0;
+
+      selectedOrderExtras.forEach((idx) => {
+        if (extras[idx]) {
+          chosenExtras.push(`${extras[idx].label} (+${formatKs(extras[idx].price)})`);
+          extraSum += Number(extras[idx].price) || 0;
+        }
+      });
+
+      const basePriceText = priceInfo.discount > 0 && priceInfo.hasNumber
         ? `${priceInfo.finalText} (Discount -${priceInfo.discount}%, မူရင်း ${priceInfo.originalText})`
         : priceInfo.finalText;
+      const totalPriceText = priceInfo.hasNumber || extraSum > 0
+        ? formatKs(baseNum + extraSum)
+        : priceInfo.finalText;
+
+      const userGmail = currentUser
+        ? currentUser.email
+        : (document.getElementById("order-guest-email").value.trim() || "Guest (Login မဝင်ထားပါ)");
 
       const note = document.getElementById("order-note").value.trim();
-      const orderText =
-        `မင်္ဂလာပါ Admin ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
+      let orderText =
+        `မင်္ဂလာပါ Admin ခင်ဗျာ၊ Template ဝယ်ယူချင်လို့ပါ။\n\n` +
         `📌 Template: ${selectedTemplate.title}\n` +
         `🏷️ Category: ${selectedTemplate.category}\n` +
-        `💰 Price: ${priceText}\n` +
-        `📧 Gmail: ${currentUser.email}\n` +
+        `💰 Base Price: ${basePriceText}\n`;
+
+      if (chosenExtras.length > 0) {
+        orderText += `✨ Extra Services:\n` + chosenExtras.map((x) => `  • ${x}`).join("\n") + `\n`;
+      }
+
+      orderText +=
+        `💵 Total Price: ${totalPriceText}\n` +
+        `📧 Gmail: ${userGmail}\n` +
         `📝 Note: ${note}`;
 
       const targetUrl = `${adminTelegramUrl}?text=${encodeURIComponent(orderText)}`;
@@ -2176,6 +2808,9 @@
     function escapeAttr(str) {
       return String(str).replace(/"/g, "&quot;");
     }
+
+    // Initialize default categories right away
+    populateCategoryDropdowns();
   </script>
 </body>
 </html>
