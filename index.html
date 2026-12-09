@@ -2819,6 +2819,133 @@
       }
     });
 
+    const templateCardCache = new Map();
+
+    function createTemplateCard(tpl) {
+      const priceInfo = getPriceDetails(tpl.price, tpl.discount);
+      const hasDiscount = priceInfo.discount > 0 && priceInfo.hasNumber;
+      const extraCount = (tpl.extraServices || []).length;
+      const descText = tpl.desc || "Interactive HTML Template";
+      const needsSeeMore = descText.length > 55 || descText.includes("\n");
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.tplId = tpl.id;
+      card.innerHTML = `
+        <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းကြည့်ရန် နှိပ်ပါ">
+          <div class="card-preview-loader">${getWaveLoaderInnerHtml()}</div>
+          <iframe sandbox="allow-scripts" loading="lazy"></iframe>
+          <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
+          ${hasDiscount ? `<span class="card-discount-badge">-${priceInfo.discount}%</span>` : ""}
+          <div class="preview-overlay">
+            <span class="preview-pill">အစမ်းကြည့်မည်</span>
+          </div>
+          <div class="preview-bottom-bar">
+            <div class="preview-price-pill">
+              <span class="price-final-txt">${escapeHtml(priceInfo.finalText || "Free")}</span>
+              ${hasDiscount ? `<span class="price-old-txt">${escapeHtml(priceInfo.originalText)}</span>` : ""}
+            </div>
+            ${extraCount > 0 ? `<span class="extra-hint-pill">+${extraCount} Extra</span>` : ""}
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div>
+            <h4>${escapeHtml(tpl.title)}</h4>
+            <div class="desc-wrap">
+              <p class="desc">${escapeHtml(descText)}</p>
+              ${needsSeeMore ? `<button type="button" class="btn-see-more">See more</button>` : ""}
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-glass btn-grow btn-preview">ကြည့်မည်</button>
+            <button type="button" class="btn-primary btn-grow btn-order-act">ဝယ်မယ်</button>
+          </div>
+          <div class="owner-card-bar hidden">
+            <div class="owner-move-group" style="align-items:center;">
+              <input type="checkbox" class="owner-check-input btn-select-card" title="ဖျက်ရန် ရွေးချယ်မည်" />
+              <button type="button" class="btn-glass btn-icon btn-move-up" title="အပေါ်သို့ ရွှေ့မည်">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+              <button type="button" class="btn-glass btn-icon btn-move-down" title="အောက်သို့ ရွှေ့မည်">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+            <div class="owner-edit-group">
+              <button type="button" class="btn-glass btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cardIframe = card.querySelector("iframe");
+      const cardLoader = card.querySelector(".card-preview-loader");
+      cardIframe.addEventListener("load", () => {
+        cardLoader.classList.add("hidden-loader");
+      }, { once: true });
+      cardIframe.srcdoc = tpl.htmlContent;
+
+      card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
+      card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
+      card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
+
+      if (needsSeeMore) {
+        const descEl = card.querySelector(".desc");
+        const seeMoreBtn = card.querySelector(".btn-see-more");
+        seeMoreBtn.addEventListener("click", () => {
+          const expanded = descEl.classList.toggle("expanded");
+          seeMoreBtn.textContent = expanded ? "See less" : "See more";
+        });
+      }
+
+      const cardSelectCb = card.querySelector(".btn-select-card");
+      cardSelectCb.addEventListener("change", () => {
+        if (cardSelectCb.checked) {
+          selectedTemplateIds.add(tpl.id);
+          card.classList.add("card-selected");
+        } else {
+          selectedTemplateIds.delete(tpl.id);
+          card.classList.remove("card-selected");
+        }
+        updateOwnerBulkBar();
+      });
+
+      card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(tpl.id, -1));
+      card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(tpl.id, 1));
+      card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
+      card.querySelector(".btn-delete").addEventListener("click", async () => {
+        const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
+        if (ok) {
+          try {
+            await deleteDoc(doc(db, "templates", tpl.id));
+            showToast("Template ကို ဖျက်ပြီးပါပြီ", "success");
+            await loadTemplates();
+          } catch (err) {
+            showToast("Delete Error: " + err.message, "error");
+          }
+        }
+      });
+
+      return card;
+    }
+
+    function getTemplateMetaSig(tpl) {
+      return JSON.stringify([
+        tpl.title,
+        tpl.category,
+        tpl.price,
+        tpl.discount,
+        tpl.desc,
+        tpl.extraServices,
+        tpl.htmlContent
+      ]);
+    }
+
     function renderTemplateGrid() {
       const showOwnerActions = isOwnerActive();
       const filtered = allTemplates.filter((tpl) => {
@@ -2833,13 +2960,72 @@
       currentFilteredTemplates = filtered;
       updateOwnerBulkBar();
 
+      // Remove any initial wave loader or stale empty-state before syncing cards
+      const waveEl = templateListEl.querySelector(".wave-loader-wrap");
+      if (waveEl) waveEl.remove();
+      const oldEmpty = templateListEl.querySelector(".empty-state");
+      if (oldEmpty) oldEmpty.remove();
+
+      const validIds = new Set(allTemplates.map((t) => t.id));
+      Array.from(templateCardCache.keys()).forEach((id) => {
+        if (!validIds.has(id)) {
+          const entry = templateCardCache.get(id);
+          if (entry && entry.card && entry.card.parentNode) {
+            entry.card.remove();
+          }
+          templateCardCache.delete(id);
+        }
+      });
+
+      const filteredIds = new Set(filtered.map((t) => t.id));
+
+      allTemplates.forEach((tpl, globalIdx) => {
+        const sig = getTemplateMetaSig(tpl);
+        let entry = templateCardCache.get(tpl.id);
+        let card;
+
+        if (entry && entry.sig === sig && entry.card.parentNode === templateListEl) {
+          card = entry.card;
+        } else {
+          if (entry && entry.card && entry.card.parentNode) {
+            entry.card.remove();
+          }
+          card = createTemplateCard(tpl);
+          templateCardCache.set(tpl.id, { card, sig });
+          templateListEl.appendChild(card);
+        }
+
+        // Reorder only if DOM order differs (e.g. after moveTemplateOrder)
+        const expectedNode = templateListEl.children[globalIdx];
+        if (expectedNode !== card) {
+          templateListEl.insertBefore(card, expectedNode || null);
+        }
+
+        // Toggle visibility without destroying/reloading iframe
+        const isVisible = filteredIds.has(tpl.id);
+        card.classList.toggle("hidden", !isVisible);
+
+        // Sync owner bar, up/down disabled state, and selection state
+        const ownerBar = card.querySelector(".owner-card-bar");
+        ownerBar.classList.toggle("hidden", !showOwnerActions);
+        const isFirst = globalIdx <= 0;
+        const isLast = globalIdx >= allTemplates.length - 1;
+        card.querySelector(".btn-move-up").disabled = isFirst;
+        card.querySelector(".btn-move-down").disabled = isLast;
+
+        const isSelected = showOwnerActions && selectedTemplateIds.has(tpl.id);
+        card.classList.toggle("card-selected", isSelected);
+        card.querySelector(".btn-select-card").checked = isSelected;
+      });
+
       if (filtered.length === 0) {
-        templateListEl.innerHTML = `
-          <div class="empty-state">
-            <p>Template များ မတွေ့ရှိပါ။</p>
-            ${(activeCategory !== "All" || searchQuery) ? `<button type="button" id="btn-reset-filter" class="btn-glass">အားလုံးပြန်ကြည့်မည်</button>` : ""}
-          </div>
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "empty-state";
+        emptyEl.innerHTML = `
+          <p>Template များ မတွေ့ရှိပါ။</p>
+          ${(activeCategory !== "All" || searchQuery) ? `<button type="button" id="btn-reset-filter" class="btn-glass">အားလုံးပြန်ကြည့်မည်</button>` : ""}
         `;
+        templateListEl.appendChild(emptyEl);
         const resetBtn = document.getElementById("btn-reset-filter");
         if (resetBtn) {
           resetBtn.addEventListener("click", () => {
@@ -2850,128 +3036,7 @@
             renderTemplateGrid();
           });
         }
-        return;
       }
-
-      templateListEl.innerHTML = "";
-      filtered.forEach((tpl) => {
-        const globalIdx = allTemplates.findIndex((t) => t.id === tpl.id);
-        const isFirst = globalIdx <= 0;
-        const isLast = globalIdx >= allTemplates.length - 1;
-
-        const priceInfo = getPriceDetails(tpl.price, tpl.discount);
-        const hasDiscount = priceInfo.discount > 0 && priceInfo.hasNumber;
-        const extraCount = (tpl.extraServices || []).length;
-        const descText = tpl.desc || "Interactive HTML Template";
-        const needsSeeMore = descText.length > 55 || descText.includes("\n");
-
-        const isSelected = showOwnerActions && selectedTemplateIds.has(tpl.id);
-        const card = document.createElement("div");
-        card.className = `card${isSelected ? " card-selected" : ""}`;
-        card.innerHTML = `
-          <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းကြည့်ရန် နှိပ်ပါ">
-            <div class="card-preview-loader">${getWaveLoaderInnerHtml()}</div>
-            <iframe sandbox="allow-scripts" loading="lazy"></iframe>
-            <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
-            ${hasDiscount ? `<span class="card-discount-badge">-${priceInfo.discount}%</span>` : ""}
-            <div class="preview-overlay">
-              <span class="preview-pill">အစမ်းကြည့်မည်</span>
-            </div>
-            <div class="preview-bottom-bar">
-              <div class="preview-price-pill">
-                <span class="price-final-txt">${escapeHtml(priceInfo.finalText || "Free")}</span>
-                ${hasDiscount ? `<span class="price-old-txt">${escapeHtml(priceInfo.originalText)}</span>` : ""}
-              </div>
-              ${extraCount > 0 ? `<span class="extra-hint-pill">+${extraCount} Extra</span>` : ""}
-            </div>
-          </div>
-
-          <div class="card-body">
-            <div>
-              <h4>${escapeHtml(tpl.title)}</h4>
-              <div class="desc-wrap">
-                <p class="desc">${escapeHtml(descText)}</p>
-                ${needsSeeMore ? `<button type="button" class="btn-see-more">See more</button>` : ""}
-              </div>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn-glass btn-grow btn-preview">ကြည့်မည်</button>
-              <button type="button" class="btn-primary btn-grow btn-order-act">ဝယ်မယ်</button>
-            </div>
-            ${showOwnerActions ? `
-              <div class="owner-card-bar">
-                <div class="owner-move-group" style="align-items:center;">
-                  <input type="checkbox" class="owner-check-input btn-select-card" title="ဖျက်ရန် ရွေးချယ်မည်" ${isSelected ? "checked" : ""} />
-                  <button type="button" class="btn-glass btn-icon btn-move-up" title="အပေါ်သို့ ရွှေ့မည်" ${isFirst ? "disabled" : ""}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
-                  </button>
-                  <button type="button" class="btn-glass btn-icon btn-move-down" title="အောက်သို့ ရွှေ့မည်" ${isLast ? "disabled" : ""}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-                  </button>
-                </div>
-                <div class="owner-edit-group">
-                  <button type="button" class="btn-glass btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  </button>
-                  <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                  </button>
-                </div>
-              </div>
-            ` : ""}
-          </div>
-        `;
-
-        const cardIframe = card.querySelector("iframe");
-        const cardLoader = card.querySelector(".card-preview-loader");
-        cardIframe.addEventListener("load", () => {
-          cardLoader.classList.add("hidden-loader");
-        }, { once: true });
-        cardIframe.srcdoc = tpl.htmlContent;
-        card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
-        card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
-        card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
-
-        if (needsSeeMore) {
-          const descEl = card.querySelector(".desc");
-          const seeMoreBtn = card.querySelector(".btn-see-more");
-          seeMoreBtn.addEventListener("click", () => {
-            const expanded = descEl.classList.toggle("expanded");
-            seeMoreBtn.textContent = expanded ? "See less" : "See more";
-          });
-        }
-
-        if (showOwnerActions) {
-          const cardSelectCb = card.querySelector(".btn-select-card");
-          cardSelectCb.addEventListener("change", () => {
-            if (cardSelectCb.checked) {
-              selectedTemplateIds.add(tpl.id);
-              card.classList.add("card-selected");
-            } else {
-              selectedTemplateIds.delete(tpl.id);
-              card.classList.remove("card-selected");
-            }
-            updateOwnerBulkBar();
-          });
-          card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(tpl.id, -1));
-          card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(tpl.id, 1));
-          card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
-          card.querySelector(".btn-delete").addEventListener("click", async () => {
-            const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
-            if (ok) {
-              try {
-                await deleteDoc(doc(db, "templates", tpl.id));
-                showToast("Template ကို ဖျက်ပြီးပါပြီ", "success");
-                await loadTemplates();
-              } catch (err) {
-                showToast("Delete Error: " + err.message, "error");
-              }
-            }
-          });
-        }
-
-        templateListEl.appendChild(card);
-      });
     }
 
     // Edit Existing Template Modal (Shows Existing Uploaded HTML Code + Copy)
