@@ -1105,6 +1105,52 @@
       display: flex;
       gap: 5px;
     }
+
+    /* Owner Bulk Select & Delete Bar */
+    .owner-bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), 0 6px 20px rgba(15, 23, 42, 0.06);
+      border-radius: 16px;
+    }
+    .owner-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+    .owner-check-input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .bulk-selected-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card.card-selected {
+      border-color: rgba(239, 68, 68, 0.65);
+      box-shadow: var(--glass-specular), 0 0 0 2px rgba(239, 68, 68, 0.22), var(--glass-shadow);
+    }
     @media (max-width: 640px) {
       .card h4 { font-size: 0.84rem; }
       .price-final-txt { font-size: 0.72rem; }
@@ -1634,6 +1680,18 @@
           </div>
         </div>
         <div id="category-bar" class="category-bar"></div>
+        <div id="owner-bulk-bar" class="owner-bulk-bar hidden">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label class="owner-check-label" for="select-all-templates">
+              <input type="checkbox" id="select-all-templates" class="owner-check-input" />
+              <span>Select All (အားလုံးရွေးမည်)</span>
+            </label>
+            <span id="bulk-selected-count" class="bulk-selected-count">0 ခု ရွေးထားသည်</span>
+          </div>
+          <button type="button" id="btn-delete-selected" class="btn-danger" style="padding:7px 14px; font-size:0.8rem;" disabled>
+            ရွေးထားသည်များ ဖျက်မည်
+          </button>
+        </div>
       </div>
 
       <div id="template-list" class="grid"></div>
@@ -2702,6 +2760,65 @@
       renderTemplateGrid();
     });
 
+    const selectedTemplateIds = new Set();
+    const ownerBulkBar = document.getElementById("owner-bulk-bar");
+    const selectAllCheckbox = document.getElementById("select-all-templates");
+    const bulkSelectedCountEl = document.getElementById("bulk-selected-count");
+    const btnDeleteSelected = document.getElementById("btn-delete-selected");
+    let currentFilteredTemplates = [];
+
+    function updateOwnerBulkBar() {
+      const showOwner = isOwnerActive();
+      if (!showOwner || currentFilteredTemplates.length === 0) {
+        ownerBulkBar.classList.add("hidden");
+        if (!showOwner) selectedTemplateIds.clear();
+        return;
+      }
+
+      ownerBulkBar.classList.remove("hidden");
+      const validIds = new Set(allTemplates.map((t) => t.id));
+      Array.from(selectedTemplateIds).forEach((id) => {
+        if (!validIds.has(id)) selectedTemplateIds.delete(id);
+      });
+
+      const selectedInView = currentFilteredTemplates.filter((t) => selectedTemplateIds.has(t.id)).length;
+      const totalSelected = selectedTemplateIds.size;
+
+      selectAllCheckbox.checked = currentFilteredTemplates.length > 0 && selectedInView === currentFilteredTemplates.length;
+      selectAllCheckbox.indeterminate = selectedInView > 0 && selectedInView < currentFilteredTemplates.length;
+      bulkSelectedCountEl.textContent = `${totalSelected} ခု ရွေးထားသည်`;
+      btnDeleteSelected.disabled = totalSelected === 0;
+      btnDeleteSelected.textContent = totalSelected > 0 ? `ရွေးထားသည်များ ဖျက်မည် (${totalSelected})` : "ရွေးထားသည်များ ဖျက်မည်";
+    }
+
+    selectAllCheckbox.addEventListener("change", () => {
+      if (selectAllCheckbox.checked) {
+        currentFilteredTemplates.forEach((tpl) => selectedTemplateIds.add(tpl.id));
+      } else {
+        currentFilteredTemplates.forEach((tpl) => selectedTemplateIds.delete(tpl.id));
+      }
+      renderTemplateGrid();
+    });
+
+    btnDeleteSelected.addEventListener("click", async () => {
+      const ids = Array.from(selectedTemplateIds);
+      if (ids.length === 0 || !isOwnerActive()) return;
+      const ok = await askConfirm(`ရွေးချယ်ထားသော Template (${ids.length}) ခုကို ဖျက်မှာ သေချာပါသလား?`);
+      if (!ok) return;
+
+      btnDeleteSelected.disabled = true;
+      btnDeleteSelected.textContent = "ဖျက်နေသည်...";
+      try {
+        await Promise.all(ids.map((id) => deleteDoc(doc(db, "templates", id))));
+        selectedTemplateIds.clear();
+        showToast(`Template ${ids.length} ခုကို ဖျက်ပြီးပါပြီ`, "success");
+        await loadTemplates();
+      } catch (err) {
+        showToast("Bulk Delete Error: " + err.message, "error");
+        updateOwnerBulkBar();
+      }
+    });
+
     function renderTemplateGrid() {
       const showOwnerActions = isOwnerActive();
       const filtered = allTemplates.filter((tpl) => {
@@ -2713,6 +2830,8 @@
           tpl.category.toLowerCase().includes(searchQuery);
         return matchCat && matchSearch;
       });
+      currentFilteredTemplates = filtered;
+      updateOwnerBulkBar();
 
       if (filtered.length === 0) {
         templateListEl.innerHTML = `
@@ -2746,8 +2865,9 @@
         const descText = tpl.desc || "Interactive HTML Template";
         const needsSeeMore = descText.length > 55 || descText.includes("\n");
 
+        const isSelected = showOwnerActions && selectedTemplateIds.has(tpl.id);
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = `card${isSelected ? " card-selected" : ""}`;
         card.innerHTML = `
           <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းကြည့်ရန် နှိပ်ပါ">
             <div class="card-preview-loader">${getWaveLoaderInnerHtml()}</div>
@@ -2780,7 +2900,8 @@
             </div>
             ${showOwnerActions ? `
               <div class="owner-card-bar">
-                <div class="owner-move-group">
+                <div class="owner-move-group" style="align-items:center;">
+                  <input type="checkbox" class="owner-check-input btn-select-card" title="ဖျက်ရန် ရွေးချယ်မည်" ${isSelected ? "checked" : ""} />
                   <button type="button" class="btn-glass btn-icon btn-move-up" title="အပေါ်သို့ ရွှေ့မည်" ${isFirst ? "disabled" : ""}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
                   </button>
@@ -2821,6 +2942,17 @@
         }
 
         if (showOwnerActions) {
+          const cardSelectCb = card.querySelector(".btn-select-card");
+          cardSelectCb.addEventListener("change", () => {
+            if (cardSelectCb.checked) {
+              selectedTemplateIds.add(tpl.id);
+              card.classList.add("card-selected");
+            } else {
+              selectedTemplateIds.delete(tpl.id);
+              card.classList.remove("card-selected");
+            }
+            updateOwnerBulkBar();
+          });
           card.querySelector(".btn-move-up").addEventListener("click", () => moveTemplateOrder(tpl.id, -1));
           card.querySelector(".btn-move-down").addEventListener("click", () => moveTemplateOrder(tpl.id, 1));
           card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
